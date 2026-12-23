@@ -1,0 +1,2 @@
+// Obrázek pro sdílení odkazu: icons/og.png, 1200×630.  node nastroje/nahled.cjs   (server na 8123)
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 }, locale: 'en-GB' }); await p.goto('http://localhost:8123/'); await p.waitForSelector('.hl'); await p.waitForTimeout(900); await p.addStyleTag({ content: '#okno>*:not(h1):not(.pod){display:none!important}' }); await p.screenshot({ path: 'icons/og.png' }); await b.close(); })();

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unruled</title>
+<meta name="claude:search" content="Unruled je pixelartový sandbox v prohlížeči o osadě bez vlády, česky a anglicky. Hráč si vytvoří postavu a postaví dům, ostatní lidé přicházejí sami, staví, obchodují, kradou, domlouvají se a hádají. Velká krajina s řekou, lesem a vyšlapanými cestami, střídání dne a ročních období. Simulace vesnice a společných zdrojů, strategická hra bez skóre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Build a house. Others will come on their own. A free pixel art sandbox about a settlement where nobody rules. English and Czech, no account, works offline.">
+<meta name="theme-color" content="#121815">
+<!-- web -->
+<link rel="canonical" href="https://unruled.hrot.org/">
+<meta property="og:title" content="Unruled">
+<meta property="og:description" content="Build a house. Others will come on their own. A free pixel art sandbox about a settlement where nobody rules.">
+<meta property="og:image" content="https://unruled.hrot.org/icons/og.png">
+<meta property="og:url" content="https://unruled.hrot.org/">
+<meta property="og:site_name" content="Hrot">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Unruled">
+<link rel="manifest" href="manifest.webmanifest">
+<script>(() => { let l = ""; try { l = JSON.parse(localStorage.getItem("unruled:nastaveni") || "{}").jazyk || ""; } catch (_) {} if (l ? l === "cs" : /^(cs|sk)\b/i.test(navigator.language || "")) document.querySelector('link[rel="manifest"]').href = "manifest.cs.webmanifest"; })();</script>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- /web -->
+<link rel="preload" href="pisma/unruled.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="unruled.css">
+</head>
+<body class="uvod">
+<noscript>Unruled needs JavaScript. / Unruled potřebuje JavaScript.</noscript>
+<canvas id="svet" role="img" aria-label="Unruled"></canvas>
+<header id="lista">
+  <div id="cas"><b id="kdy"></b><i><u id="rokp"></u></i></div>
+  <div id="mam"></div>
+  <div id="rych" role="group"><button type="button" data-l="stop">❚❚</button><button type="button" data-l="rychlost" data-n=" 1" aria-pressed="true">▶</button><button type="button" data-l="rychlost" data-n=" 2">▶▶</button><button type="button" data-l="rychlost" data-n=" 3">▶▶▶</button></div>
+</header>
+<div id="rec" aria-hidden="true"></div>
+<ul id="deni" aria-live="polite"></ul>
+<div id="roh"><canvas id="mapka" width="112" height="84"></canvas><div><button type="button" id="plus" data-l="priblizit">+</button><button type="button" id="minus" data-l="oddalit">−</button><button type="button" id="me" data-l="najdiMe">◎</button></div></div>
+<aside id="okno" hidden></aside>
+<nav id="dole"><button type="button" data-o="ja" data-t="ja"></button><button type="button" data-o="stavet" data-t="stavet"></button><button type="button" data-o="navrh" data-t="navrh"></button><button type="button" data-o="dohody" data-t="dohody"></button><button type="button" data-o="kronika" data-t="kronika"></button><button type="button" data-o="menu" data-l="menu">≡</button></nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

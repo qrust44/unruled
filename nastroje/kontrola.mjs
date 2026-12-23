@@ -1,0 +1,7 @@
+// Kontrola před vydáním: stejná verze všude, sw.js zná všechny soubory hry a žádný odkaz nevede do prázdna.  node nastroje/kontrola.mjs
+import fs from 'node:fs'; const R = new URL('..', import.meta.url).pathname, c = (f) => fs.readFileSync(R + f, 'utf8'), zle = [], V = JSON.parse(c('version.json')).version;
+if (JSON.parse(c('package.json')).version !== V) zle.push('verze v package.json'); if (!c('js/texty.js').includes(`Prototype ${V}'`) || !c('js/texty.js').includes(`Prototyp ${V}'`)) zle.push('verze v js/texty.js'); const sw = c('sw.js'); if (!sw.includes(`"unruled-${V}"`)) zle.push('verze v sw.js');
+const J = [...sw.split('const CORE')[1].split('];')[0].matchAll(/"([^"]+)"/g)].map((m) => m[1]); for (const f of J) if (f !== './' && !fs.existsSync(R + f)) zle.push('sw.js: chybí soubor ' + f);
+for (const d of ['js', 'pisma']) for (const f of fs.readdirSync(R + d)) if (/\.(js|woff2)$/.test(f) && !J.includes(`${d}/${f}`)) zle.push('sw.js nezná ' + d + '/' + f);
+for (const m of c('index.html').matchAll(/(?:href|src)="((?!https?:)[^"#]+)"/g)) if (!fs.existsSync(R + m[1])) zle.push('index.html: ' + m[1]); for (const f of ['manifest.webmanifest', 'manifest.cs.webmanifest']) for (const i of JSON.parse(c(f)).icons) if (!fs.existsSync(R + i.src)) zle.push(f + ': ' + i.src); if (!fs.existsSync(R + 'icons/og.png')) zle.push('chybí icons/og.png'); if (c('CNAME').trim() !== 'unruled.hrot.org') zle.push('CNAME');
+console.log(zle.length ? 'ZLE\n' + zle.join('\n') : `ok  stránka ${V}, offline souborů ${J.length}`); process.exit(zle.length ? 1 : 0);

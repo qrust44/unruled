@@ -1,0 +1,9 @@
+// Živý svět bez grafiky. node test/svet.mjs [počet světů] [let] : jak se osady vyvíjejí a jak rychle to počítá.
+import * as S from '../js/sim.js';
+const N = +process.argv[2] || 6, LET = +process.argv[3] || 4, nast = JSON.parse(process.argv[4] || '{}'); const roky = {}, kon = {}, ud = {}; let ms = 0, kr = 0; const pr = [];
+for (let i = 0; i < N; i++) {
+  const s = S.novySvet(100 + i * 37, nast, { jm: 'Robin' }); s.autoHlas = true; s.navrhujSam = true; const t0 = performance.now(); const r = [];
+  for (let d = 0; d < LET * S.ROK; d++) { for (let k = 0; k < S.DEN; k++) { S.krok(s); kr++; } s.nove.forEach((e) => { ud[e.typ] = (ud[e.typ] || 0) + 1; }); s.nove = []; if (S.denR(s) % 12 === 0) r.push(s.lide.filter((p) => p.role === 'osadnik').length); for (const p of s.lide) if (!(p.jidlo >= -1e-6) || isNaN(p.x) || !(p.drevo >= -1e-6)) throw new Error('rozbitý člověk ' + JSON.stringify(p));  }
+  s.kronika.forEach((k) => { roky[k.stav] = (roky[k.stav] || 0) + 1; }); ms += performance.now() - t0; const q = S.stavOsady(s); kon[q.klic] = (kon[q.klic] || 0) + 1; pr.push(q.n); const L = s.lide.filter((p) => p.role === 'osadnik'); if (N < 9) console.log(String(100 + i * 37).padStart(5), 'lidí', r.join(' ').padEnd(28), q.klic.padEnd(8), 'víra', q.vi.toFixed(2), 'jídlo', (L.reduce((a, p) => a + p.jidlo, 0) / L.length).toFixed(0), 'studen', s.studny.length, 'stavby', s.stavby.map((b) => b.typ + (b.hot < 1 ? '…' : '')).join(','), '| dohody', s.dohody.map((d) => d.typ + (d.res ? ':' + d.res : '') + d.kdo.length).join(' '), s.odchod ? 'hráč: ' + s.odchod.jak : '');
+}
+console.log('lidí', pr.sort((a, b) => a - b).join(' ')); console.log('stavy', kon, 'krok', (ms / kr).toFixed(3), 'ms'); console.log(Object.entries(ud).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ':' + (n / N / LET).toFixed(1)).join(' '), '(na svět a rok)'); console.log('stav na konci každého roku', roky);

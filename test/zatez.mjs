@@ -1,0 +1,3 @@
+// Kolik lidí to unese: čas jednoho kroku při různém počtu obyvatel.
+import * as S from '../js/sim.js'; const s = S.novySvet(500, { pocatek: 2 }); s.autoHlas = s.navrhujSam = true; s.strop = 160; let z = 20; const t0 = Date.now();
+while (Date.now() - t0 < 45000 && S.den(s) < 420) { const a = performance.now(); for (let i = 0; i < S.DEN; i++) S.krok(s); const ms = performance.now() - a; s.nove = []; const n = s.lide.filter((p) => p.role === 'osadnik').length; if (n >= z) { console.log(n, 'lidí, den', S.den(s), 'krok', (ms / S.DEN).toFixed(2), 'ms, uložení', Math.round(JSON.stringify(S.uloz(s)).length / 1024), 'kB'); z += 20; } } console.log('konec', s.lide.length, 'lidí, den', S.den(s));
