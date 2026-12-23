@@ -41,6 +41,8 @@ export function teren(seed, verze = 3, chci = 0) {
 const g = new Float32Array(MW * MH), od = new Int32Array(MW * MH), znam = new Int32Array(MW * MH); let kolo = 0; const hx = new Int32Array(MW * MH * 2), hf = new Float32Array(MW * MH * 2);
 export function volno(k, x, y) { if (!uvnitr(x, y)) return false; const i = ix(x, y), t = k.ter[i]; return t !== VODA && t !== SKALA && !k.dum[i]; }
 function primka(k, x0, y0, x1, y1) { const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2); for (let i = 1; i < n; i++) if (!volno(k, Math.floor(x0 + (x1 - x0) * i / n), Math.floor(y0 + (y1 - y0) * i / n))) return false; return true; }
+// Nejbližší volné políčko (jeho střed), nebo null.
+export function vedle(k, x, y, R = 12) { x |= 0; y |= 0; if (volno(k, x, y)) return [x + .5, y + .5]; for (let r = 1; r < R; r++) for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (Math.max(Math.abs(a), Math.abs(b)) === r && volno(k, x + a, y + b)) return [x + a + .5, y + b + .5]; return null; }
 export function cesta(k, x0, y0, x1, y1) {
   const tx = Math.max(0, Math.min(MW - 1, Math.floor(x1))), ty = Math.max(0, Math.min(MH - 1, Math.floor(y1))), d0 = Math.hypot(x1 - x0, y1 - y0); if (d0 < 5 && primka(k, x0, y0, x1, y1)) return [[x1, y1]];
   const s = ix(Math.floor(x0), Math.floor(y0)), c = ix(tx, ty); if (s === c) return [[x1, y1]]; kolo++; let n = 0; const h = (i) => Math.hypot(i % MW - tx, (i / MW | 0) - ty) * .72;

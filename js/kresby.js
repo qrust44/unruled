@@ -1,4 +1,5 @@
 // Unruled – kresby krajů, druhů domů, novějších staveb a divů. Jen kreslení, nic nemění.
+import { div2, SVETLA2 } from './kresby2.js';
 import { mk, PAL, mix, hs, vn, R, RT, obrys, tony } from './svet.js';
 const I = '#0f1412', SV = '#f3d48a', SN = '#dfe5e2';
 
@@ -54,7 +55,7 @@ export function dumStyl(g, c, x, y, o, d, pust, barva) {
     RT(g, '#5a4433', x + 25, y - 15, 20, 15, 3); for (let e = 0; e < 8; e++) for (let a = 0; a < 22 - e; a++) R(g, e % 4 === 3 || (a + (e >> 2) * 3) % 6 === 0 ? mix(B, I, .6) : mix(B, I, .1 + hs(a >> 2, e) * .25), x + 25 + a, y - 14 - 8 + e + (a >> 2)); valec(g, x + 1, y - 38, 26, 38, '#7f847a', d.id, kameny('#7f847a')); R(g, '#a5a99c', x, y - 39, 28, 2); for (let e = 0; e < 21; e++) { const w = 1 + e * .74; for (let a = -Math.round(w); a <= w; a++) { const u = a / w; R(g, e % 4 === 3 || (a + 60 + (e >> 2) * 3) % 5 === 0 ? mix(B, I, u < 0 ? .5 : .7) : u < -.25 ? mix(B, SV, .16) : u < .3 ? B : mix(B, I, .38), x + 14 + a, y - 59 + e); } } R(g, '#8a6b4a', x + 13, y - 63, 2, 5); RT(g, PAL.cihla, x + 15, y - 63, 6, 3, 1); dvere(g, x + 14, y, '#59432f', 1); okno(c, g, x + 11, y - 32, pust, '#474d4b'); okno(c, g, x + 34, y - 10, pust); return true;
   } return false;
 }
-export { snih };
+export { snih, koule, valec, kabat, okno, dvere, kameny };
 
 /* ---------- novější stavby ---------- */
 export function novaStavba(g, c, typ, x, y, W, o, cas0 = 0) {
@@ -75,7 +76,7 @@ export function drobnost2(g, typ, id, x, y, o) {
   if (typ === 'robot') { const M = ['#7d8a86', '#a8643f', '#6f7f5a'][id % 3]; RT(g, mix(M, I, .3), x + 4, y - 6, 3, 6, 2); RT(g, mix(M, I, .45), x + 9, y - 6, 3, 6, 2); kabat(g, x + 2, y - 17, 12, 11, M, id % 5 + 1, 99); RT(g, mix(M, SV, .1), x + 4, y - 25, 8, 7, 3); R(g, '#1d2a2b', x + 5, y - 23, 6, 2); R(g, '#ffcf78', x + 6, y - 23); R(g, '#ffcf78', x + 9, y - 23); R(g, '#8a8e88', x + 8, y - 29, 1, 4); R(g, '#c4422f', x + 7, y - 30, 3, 2); RT(g, M, x, y - 16, 2, 8, 2); RT(g, mix(M, I, .3), x + 14, y - 16, 2, 8, 2); R(g, '#c9973a', x + 5, y - 14, 3, 3); }
   if (o === 3 && typ !== 'neon') { if (typ === 'houpacka') R(g, SN, x - 1, y - 28, 18, 1); if (typ === 'robot') R(g, SN, x + 4, y - 26, 8, 1); }
 }
-export const SVETLA = { lucerna: '#ffc070', lampiony: '#ffa468', neon: '#ff7ab8' };
+export const SVETLA = { lucerna: '#ffc070', lampiony: '#ffa468', neon: '#ff7ab8', ...SVETLA2 };
 
 /* ---------- divy ---------- */
 const DV = new Map();
@@ -94,7 +95,7 @@ export function divSprite(typ, w, o) {
   if (typ === 'prastrom') { for (let e = 0; e < 38; e++) { const w = 6 + Math.pow(1 - e / 38, 3) * 15 + (e > 30 ? (e - 30) * .7 : 0); for (let a = -Math.round(w); a <= w; a++) { const l = -a / w * .7 + (hs((a + 40) >> 1, e >> 3, 2) - .5); R(g, vn((a + 30) / 3, e / 6, 5) > .72 ? '#5d7538' : l > .4 ? '#8a6b4a' : l > -.1 ? '#6b4f38' : l > -.5 ? '#4a3527' : '#2d2019', m + a, y - e); } } R(g, I, m - 4, y - 13, 8, 13); R(g, '#c4642a', m - 1, y - 8, 3, 6); const P = o === 3 ? '#8a9c9f' : o === 2 ? '#b0702c' : '#4d7034'; for (const [a, b, r] of [[-16, -44, 15], [16, -45, 15], [0, -56, 18], [-24, -36, 9], [25, -37, 9], [0, -41, 14]]) koule(g, m + a, y + b, r, r * .82, P, a + 40, 1e9, -1e9, (X, Y) => (vn(X / 3, Y / 2.4, 8) > .64 ? mix(P, I, .35) : null)); for (let i = 0; i < 7; i++) R(g, ['#e8c36a', '#d9553a', '#a5d8d8'][i % 3], m - 26 + i * 9, y - 34 + hs(i, 4) * 8, 1, 5 + hs(i, 5) * 5); c.zare.push([m, y - 6, 24, '#ffa050', .5]); }
   if (typ === 'hlava') { koule(g, m, y - 16, 15, 26, '#7f847a', 3, y, -1e9, (X, Y) => (vn(X / 4, Y / 4, 6) > .67 ? '#5d7538' : null)); RT(g, '#5e6460', m - 11, y - 28, 22, 4, 3); R(g, I, m - 9, y - 24, 6, 4); R(g, I, m + 3, y - 24, 6, 4); RT(g, '#9a9e92', m - 3, y - 27, 6, 15, 2); R(g, '#33393a', m - 7, y - 8, 14, 2); R(g, '#a5a99c', m - 7, y - 9, 14, 1); for (let a = 0; a < W; a += 2) R(g, '#5d7538', x + a, y - hs(a, 6) * 5, 1, 5); }
   if (typ === 'krater') { for (let b = -11; b < 6; b++) for (let a = -26; a < 27; a++) { const d = Math.hypot(a / 25, (b + 3) / 8.5) + (hs(a >> 1, b, 3) - .5) * .12; if (d > 1) continue; R(g, d > .8 ? (b < -3 ? '#6b5a4a' : '#8a7560') : d > .62 ? '#3a302a' : d > .4 ? '#1f1a18' : hs(a >> 1, b) > .4 ? '#e07a2a' : '#8f3524', m + a, y + b); } koule(g, m, y - 6, 8, 6, '#4a4048', 3, 1e9, -1e9, (X, Y) => (hs(X >> 1, Y >> 1, 5) > .8 ? '#ffb53c' : null)); c.zare.push([m, y - 6, 50, '#ff7a30', .9]); c.para.push([m - 3, y - 12]); }
-  if (typ !== 'krater') obrys(c, 0); if (o === 3 && !['krater', 'prastrom', 'krystal'].includes(typ)) snih(g, c, c.width, c.height, 0); DV.set(q, c); return c;
+  const novy = div2(g, c, typ, x, y, W, o); if (typ !== 'krater') obrys(c, 0); if (o === 3 && !(novy && ['ufo', 'dvere', 'chapadla'].includes(typ)) && !['krater', 'prastrom', 'krystal'].includes(typ)) snih(g, c, c.width, c.height, 0); DV.set(q, c); return c;
 }
 
 /* ---------- porost a kameny krajů ---------- */

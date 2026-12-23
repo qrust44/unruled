@@ -1,4 +1,4 @@
-"""Logo Unruled: tmavý broušený kámen, velké krajní U a D, mezi nimi čára s čepelí. Patří na světlý podklad (--bg).
+"""Logo Unruled: broušený šedozelený kámen, velké krajní U a D, mezi nimi čára s čepelí. Patří na tmavý podklad, bez pruhu pod ním.
 Výstup: icons/logo.svg.  python3 nastroje/logo.py   (potřebuje Pillow)"""
 import os
 from PIL import Image, ImageDraw
@@ -71,6 +71,6 @@ def svg(o, w, h):
     return s + '</svg>'
 # pět odstínů (stín až hrana) v pěti pásech shora dolů
 rada = lambda c: [mix(c, '#1a100a', .62), mix(c, '#1a100a', .36), c, mix(c, '#fff3cf', .38), mix(c, '#fffaf0', .75)]
-KOV = [rada(c) for c in ('#4c5a52', '#425049', '#38453f', '#2f3b35', '#26302b')]
+KOV = [rada(c) for c in ('#7d8b80', '#6c7a70', '#5b6a61', '#4c5a52', '#3f4b45')]
 if __name__ == '__main__':
-    o, w, h = barvy(mrizka(), KOV, '#121815', '#a89f86'); open(f'{K}/logo.svg', 'w').write(svg(o, w, h)); print(w, '×', h)
+    o, w, h = barvy(mrizka(), KOV, '#070a09', '#000000'); open(f'{K}/logo.svg', 'w').write(svg(o, w, h)); print(w, '×', h)
