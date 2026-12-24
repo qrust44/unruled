@@ -15,6 +15,8 @@ export const DEN = 240, VYCHOZI = { povahy: 1, duvera: 1, voda: 1, sila: 1, poca
 export const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const den = (s) => Math.floor(s.t / DEN), hod = (s) => (s.t % DEN) / DEN, kal = (s) => den(s) + (s.posun || 0), denR = (s) => kal(s) % ROK, rok = (s) => Math.floor(kal(s) / ROK) + 1, obdobi = (s) => (s.mrazDo > den(s) ? 3 : s.nast.rok === 1 ? 1 : s.nast.rok === 2 ? 3 : s.nast.rok === 3 ? Math.floor(sum(Math.floor(den(s) / 3), s.seed % 9973, 91) * 4) : Math.floor(denR(s) / ROK * 4));
 // Rok a období zápisu v kronice
+// Den v roce od jedné, pro zprávy a zápletky.
+export const denV = (s, d) => ((d + (s.posun || 0)) % ROK + ROK) % ROK + 1;
 export const rokZ = (s, t) => Math.max(1, Math.floor((t / DEN + (s.posun || 0)) / ROK) + 1), obdobiZ = (s, t) => { const d = (t / DEN + (s.posun || 0)) % ROK; return clamp(Math.floor((d < 0 ? d + ROK : d) / ROK * 4), 0, 3); };
 // Tma na dosah: noc, zatmění, nebo svět bez slunce.
 export const temno = (s) => s.nast.tma === 1 || s.tmaDo > s.t || s.nast.tma !== 2 && (hod(s) > .88 || hod(s) < .2);

@@ -4,7 +4,7 @@ Pixelartové pískoviště v prohlížeči: osada, kde nikdo nevládne. Hráč j
 
 Hra nic neobhajuje a nemá skóre. Každý způsob soužití v ní může vyjít i selhat. Předpoklady modelu jdou na začátku změnit a hra otevřeně píše, co neumí.
 
-**Stav:** verze 1.4.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
+**Stav:** verze 1.4.1. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
 **Adresa:** https://unruled.hrot.org/
 
 ## Spuštění
@@ -42,7 +42,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `nastroje/` | písmo, logo, ikony, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), zápletky (`test/zapletky.mjs`), okolí a výpravy (`test/okoli.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/cas.cjs` (čas se po kartě zase rozběhne), `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
+`npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), zápletky (`test/zapletky.mjs`), okolí a výpravy (`test/okoli.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/cas.cjs` (čas se po kartě zase rozběhne), `test/displeje.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari), `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spustit `node nastroje/uvod.mjs` (jen když se měnila simulace) a `node nastroje/kontrola.mjs`.
