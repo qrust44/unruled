@@ -134,7 +134,7 @@ const vhod = (s, p, c, q, h) => {
   if (q) { const w = S.vztah(p, q); if (e.od !== undefined) { if (w < e.od) return -9; v += (w - e.od) * .3; } if (e.do !== undefined) { if (w > e.do) return -9; v += (e.do - w) * .35; } if (e.v[0] >= 0 && c.g !== 'lest') { v += w * .35; if (w < -.35 && !['omluvit', 'odpustit', 'hadat', 'pravdu'].includes(c.k)) v -= .5; } if (c.laska && p.par && p.par !== q.id && !['kos'].includes(c.k)) v -= .15 + at(p, 'vernost') / 220; if (c.laska && p.par === q.id) v += .12; if (c.k === 'zPartyPryc') v -= .3; if (c.k === 'zarlit') v += q.mil || p.cit?.zavist ? .2 : -.15; }
   return v;
 };
-const okoli = (s, p, r = 13) => s.lide.filter((q) => q !== p && ['osadnik', 'dite'].includes(q.role) && !q.spi && S.vz2(p, q) < r);
+const okoli = (s, p, r = 13) => s.lide.filter((q) => q !== p && ['osadnik', 'dite'].includes(q.role) && !q.spi && !q.pryc && S.vz2(p, q) < r);
 export function vyber(s, p, prah = .2) {
   const D = p.role === 'dite', L = okoli(s, p), h = hlavniCit(p); let b = null, bv = prah; const Q = []; if (L.length) { Q.push(S.kus(s, L), S.kus(s, L), S.kus(s, L)); let n = null, a = null; for (const q of L) { const v = S.vztah(p, q); if (!n || v > S.vztah(p, n)) n = q; if (!a || v < S.vztah(p, a)) a = q; } Q.push(n, a); }
   const zv = s.zvD?.[0] === S.den(s) && p.zvH !== s.zvD[0] ? s.zvD[1] : null; if (zv && S.rnd(s) < .5 && jdeCin(s, p, zv) && vhod(s, p, CIN_D[zv], null, h) + (at(p, 'poradek') - at(p, 'samota')) / 260 > .1) return { k: zv, q: null, v: 1.5 }; if (S.rnd(s) < .22) { const k = LIB[S.kus(s, libP(p))], c = CIN_D[k]; if (c.s && jdeCin(s, p, k)) { const v = vhod(s, p, c, null, h) + .15; if (v > bv) { bv = v; b = { k, q: null, v }; } } }
@@ -148,7 +148,7 @@ export function detsky(s, c) { if (S.rnd(s) > [.05, .22, .6][s.nast.ciny]) retur
 export function vecer(s, p) { if (S.rnd(s) > [.1, .3, .7][s.nast.ciny]) return false; const n = vyber(s, p, .2); return !!n && jdiNa(s, p, n.k, n.q, 12); }
 // Když se dojde na místo: druhý chvíli postojí, nebo se za ním ještě popojde.
 export function zacni(s, p) {
-  const c = p.co; if (c.z) return true; const q = c.q && S.cl(s, c.q); if (!c.q) { c.z = s.t; return true; } if (!q || !smiCin(p, c.k, q)) { p.co = null; p.cek = 0; return false; }
+  const c = p.co; if (c.z) return true; const q = c.q && S.cl(s, c.q); if (!c.q) { c.z = s.t; return true; } if (!q || q.pryc || !smiCin(p, c.k, q)) { p.co = null; p.cek = 0; return false; }
   if (S.vz2(p, q) > 1.9 && (c.n || 0) < 4) { const n = (c.n || 0) + 1, cek = p.cek; if (S.jdi(s, p, q.x + (p.x > q.x ? .8 : -.8), q.y + .15, { ...c, n }, cek)) return false; } c.z = s.t; p.dir = q.x >= p.x ? 1 : -1; if (q.id !== s.ja && s.t > (q.drz || 0) + 30 && !(q.co?.typ === 'cin' && q.co.z)) { q.drz = s.t + p.cek; if (!q.kam) q.dir = -p.dir; } return true;
 }
 

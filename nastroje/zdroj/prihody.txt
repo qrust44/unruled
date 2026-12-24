@@ -694,3 +694,205 @@ Wish for something big>Something stirred.>The star went out first.
 + zvedavost bystrost 60|ve:kaminek c:uzas|j-1 c:unava
 Jít hledat, kam spadla>V trávě leží teplý kámen.>Spadla daleko.
 Go and find where it fell>A warm stone lies in the grass.>It fell far away.
+# --- na cestě: potkají jen toho, kdo je zrovna na výpravě ---
+@c_brod k - cesta kapka svet
+Řeka přes cestu|Voda je po pás a most nikde.
+A river in the way|The water is waist deep and there is no bridge.
++ vydrz odolnost 60|c:pycha a:odolnost+2|c:unava s:zablaceny
+Přebrodit>Přešlo se to s mokrýma nohama.>Proud byl silnější, než se zdálo.
+Wade across>Crossed, with wet feet.>The current was stronger than it looked.
++ trpelivost 100|zd c:klid
+Hledat jiné místo>O den dál byla mělčina.
+Look for another way>There was a shallow spot a day further on.
++ fantazie pracovitost 55|c:nadseni a:fantazie+2 t+8|c:trapas zd
+Postavit vor>Vor plul.>Vor se rozpadl pod nohama.
+Build a raft>The raft floated.>The raft fell apart underfoot.
+@c_mlha k - cesta mlha svet
+Mlha na cestě|Není vidět na krok.
+Fog on the road|You cannot see a step ahead.
++ smysly pozornost 55|c:klid a:smysly+2|zd c:strach
+Jít dál po hmatu>Cesta se neztratila.>Kruh se uzavřel u stejného kamene.
+Feel the way forward>The path was not lost.>The circle closed at the same stone.
++ trpelivost 100|zd c:nuda
+Počkat, až se zvedne>Zvedla se až druhý den.
+Wait for it to lift>It lifted the next day.
+@c_rozcesti k - cesta otaznik svet
+Rozcestí|Ukazatel leží v trávě a míří do nebe.
+A crossroads|The signpost lies in the grass, pointing at the sky.
++ bystrost pamet 62|c:pycha a:bystrost+2|zd c:trapas
+Rozhodnout podle hvězd>Směr byl správný.>Hvězdy se spletly, nebo ten, kdo je četl.
+Go by the stars>The direction was right.>Either the stars were wrong or the reader was.
++ stesti 50|ob c:uzas|zd c:zmatek
+Hodit si mincí>Na konci cesty stála osada, o které nikdo nevěděl.>Cesta skončila v křoví.
+Flip a coin>At the end of the road stood a settlement nobody knew about.>The road ended in a thicket.
+@c_vuz k - cesta kolo prace
+Převrácený vůz|U cesty leží vůz bez kola a vedle něj sedí cizí člověk.
+An overturned cart|A cart with a missing wheel lies by the road, a stranger sitting next to it.
++ pracovitost soucit 70|k+8 c:pycha j+3|zd c:unava
+Pomoct s opravou>Vůz zase jede a na cestu přibylo jídlo.>Kolo drželo sto kroků.
+Help with the repair>The cart rolls again, and there was food as thanks.>The wheel held for a hundred steps.
++ tajemnost -svedomi 50|ve c:nervozita|k-10 c:strach
+Prohrabat náklad>Něco se hodilo.>Někdo to viděl a povídá se o tom.
+Rummage through the load>Something came in handy.>Someone saw it, and word gets around.
++ samota 100|c:klid
+Jít dál>Vůz zůstal za zatáčkou.
+Walk on>The cart was left behind the bend.
+@c_poutnik k - cesta lide mluv
+Společník na cestu|Stejným směrem jde někdo, kdo hodně mluví.
+Company on the road|Someone who talks a lot is walking the same way.
++ vyrecnost pohodli 70|c:pobaveni a:vyrecnost+2 k+4|c:unava
+Povídat si>Cesta utekla.>Řeč byla pořád o tomtéž.
+Chat along>The road went by quickly.>It was the same story over and over.
++ zvedavost 60|ob c:zvedavost|c:podezreni
+Vyptávat se na kraj>Prozradil cestu k osadě, kterou tu nikdo nezná.>Odpovědi si odporovaly.
+Ask about the land>They gave away the road to a settlement unknown here.>The answers contradicted each other.
++ samota 100|a:samota+2 c:klid
+Zpomalit a nechat ho jít>Bylo zase ticho.
+Slow down and let them go>It was quiet again.
+@c_most k - cesta kladivo prace
+Stržený most|Z mostu zbyly dva trámy.
+A broken bridge|Two beams are all that is left of the bridge.
++ hbitost odolnost 55|c:vzdor a:hbitost+3|Z25 c:strach
+Přejít po trámu>Trám se prohnul a vydržel.>Trám nevydržel.
+Walk the beam>The beam bent and held.>The beam gave way.
++ pracovitost 80|k+12 zd c:pycha|zd c:unava
+Opravit ho pro všechny>Po mostě se zase chodí.>Do večera zase spadl.
+Mend it for everyone>People use the bridge again.>By evening it had fallen again.
+@c_medved d - cesta tlapa zver
+Medvěd na cestě|Stojí uprostřed cesty a nikam nespěchá.
+A bear on the road|It stands in the middle of the road, in no hurry.
++ klidnost trpelivost 72|c:uleva a:klidnost+3|Z20 c:strach
+Stát a čekat>Odešel sám.>Přišel se podívat zblízka.
+Stand still and wait>It left on its own.>It came for a closer look.
++ hlas sebejistota 55|c:pycha m+3|Z35 c:strach
+Zahnat ho křikem>Zmizel v lese.>Křik se mu nelíbil.
+Shout it away>It vanished into the forest.>It did not like the shouting.
++ velkorysost 100|j-3 c:uleva
+Hodit mu jídlo>Jídlo mu stačilo.
+Throw it some food>The food was enough for it.
+@c_hvezdy k - cesta hvezda klid
+Noc pod širým nebem|Oheň dohořívá a nebe je plné hvězd.
+A night in the open|The fire is dying down and the sky is full of stars.
++ fantazie duchovno 78|c:uzas t+10|c:osameni
+Vyprávět si příběhy>Nikomu se nechtělo spát.>Příběh nějak nedopadl.
+Tell stories>Nobody wanted to sleep.>The story somehow went nowhere.
++ zvedavost 60|a:zvedavost+2 sen|c:stesk
+Přemýšlet, co bude dál>Do rána bylo jasno.>Do rána nebylo jasno v ničem.
+Think about what comes next>By morning it was clear.>By morning nothing was clear.
++ pohodli 100|s:vyspaly
+Spát>Spalo se dobře.
+Sleep>It was a good sleep.
+@c_ztrata k - cesta pytel zle
+Děravý vak|Jídlo cestou vypadávalo dírou ve vaku.
+A hole in the bag|Food has been falling out through a hole in the bag.
++ trpelivost pozornost 65|zd c:uleva|j-3 zd
+Vrátit se po stopách>Skoro všechno se našlo.>Ptáci byli rychlejší.
+Go back along the trail>Nearly everything was found.>The birds were faster.
++ optimismus 100|j-3 a:optimismus+1
+Nechat to být>Zbytek musí stačit.
+Let it go>The rest will have to do.
+@c_ruina k - cesta lupa divne
+Prázdná osada|Domy stojí, dveře jsou otevřené a nikdo tu není.
+An empty settlement|The houses stand, the doors are open, and nobody is here.
++ zvedavost 60|ve c:uzas|c:strach s:snovy
+Projít domy>Jedna truhla nebyla prázdná.>V posledním domě hořela svíčka.
+Look through the houses>One chest was not empty.>A candle was burning in the last house.
++ opatrnost 100|c:klid
+Obejít to>Cesta vedla i kolem.
+Go around it>There was a path around it as well.
++ duchovno 70|c:dojeti a:duchovno+2|c:nervozita
+Přespat tam>Noc byla tichá.>Celou noc něco vrzalo.
+Stay the night>The night was quiet.>Something creaked all night.
+@c_hudebnik k - cesta nota zabava
+Hudba za kopcem|Někdo hraje a zní to, jako by na někoho čekal.
+Music behind the hill|Someone is playing as if waiting for company.
++ hlas humor 68|c:radost t+8 a:hlas+2|c:trapas
+Přidat se>Hrálo se do setmění.>Každý hrál něco jiného.
+Join in>The music went on until dark.>Everyone played something different.
++ hromadeni 55|j+3 c:pobaveni|c:stud
+Hrát za jídlo>Kolemjdoucí nešetřili.>Kolemjdoucí šli kolem.
+Play for food>Passers-by were generous.>Passers-by passed by.
++ soustredeni 100|c:soustred
+Nezdržovat se>Hudba zněla ještě dlouho.
+Keep going>The music could be heard for a long time.
+@c_zavora k - cesta zakaz tlak
+Závora přes cestu|Dva lidé natáhli přes cestu provaz a chtějí jídlo za průchod.
+A rope across the road|Two people have strung a rope across the road and want food for passage.
++ pohodli 100|j-2 c:nuda
+Zaplatit>Provaz šel dolů.
+Pay>The rope came down.
++ vyrecnost bystrost 55|c:pycha a:vyrecnost+2|j-3 c:vztek
+Smlouvat>Nakonec se i zasmáli.>Cena stoupla.
+Haggle>In the end they even laughed.>The price went up.
++ hbitost opatrnost 58|c:nervozita a:tajemnost+2|zd c:strach
+Projít v noci lesem>Nikdo nic neslyšel.>Praskla větev.
+Slip through the forest at night>Nobody heard a thing.>A branch snapped.
++ dravost sebejistota 45|c:vzdor m+4|zd c:trapas
+Provaz přeříznout>Dívali se a nic neřekli.>Měli náhradní.
+Cut the rope>They watched and said nothing.>They had a spare one.
+@c_zraneny k - cesta nemoc dar
+Zraněný u cesty|Někdo sedí u cesty a drží si nohu.
+Someone hurt by the road|Someone is sitting by the road, holding their leg.
++ soucit 74|zd k+10 c:dojeti|zd c:unava
+Doprovodit domů>Doma o tom ještě dlouho mluvili.>Do vesnice to bylo dál, než říkali.
+See them home>They talked about it for a long time.>It was further than they said.
++ velkorysost 100|j-2 k+4 c:klid
+Nechat jídlo a jít dál>Jídlo se hodilo.
+Leave some food and go on>The food was welcome.
++ opatrnost 100|c:vina
+Projít kolem>Cesta byla najednou delší.
+Walk past>The road suddenly felt longer.
+@c_sad k - cesta jidlo dar
+Sad bez plotu|Stromy jsou plné ovoce a dům nikde.
+An orchard with no fence|The trees are full of fruit and there is no house in sight.
++ hromadeni 72|j+5 c:radost|k-8 j+2 c:trapas
+Nabrat, co se unese>Vak byl plný.>Majitel přišel, když byl vak plný.
+Take all you can carry>The bag was full.>The owner turned up once the bag was full.
++ uprimnost 65|j+3 k+5 c:vdecnost|zd c:nuda
+Počkat na majitele a zeptat se>Košík byl darem.>Nikdo nepřišel.
+Wait for the owner and ask>The basket was a gift.>Nobody came.
+@c_chata k - cesta dum klid
+Opuštěná chata|Prší, chata má střechu a na dveřích není zámek.
+An abandoned hut|It is raining, the hut has a roof and there is no lock on the door.
++ pohodli 80|s:vyspaly c:klid|c:strach
+Přespat uvnitř>Déšť bubnoval a uvnitř bylo sucho.>V noci přišel ten, komu patří.
+Sleep inside>Rain drummed on the roof, and it was dry inside.>The owner came home at night.
++ poradek 100|c:pycha a:poradek+2
+Přespat a uklidit po sobě>Chata zůstala hezčí, než byla.
+Sleep and tidy up after>The hut was left nicer than before.
++ vydrz 60|a:vydrz+3 c:vzdor|s:zablaceny c:unava
+Jít dál v dešti>Ráno bylo o kus blíž.>Voda byla i v botách.
+Walk on in the rain>By morning the goal was closer.>There was water even in the boots.
+@c_zkratka k - cesta sipka lest
+Zkratka přes skály|Ušetřila by půl dne. Možná.
+A shortcut over the rocks|It would save half a day. Perhaps.
++ odolnost stesti 55|c:nadseni a:sebejistota+2|Z20 zd c:strach
+Zkusit ji>Nahoře byl výhled na celý kraj.>Kameny se hýbaly.
+Try it>There was a view of the whole land from the top.>The stones moved.
++ opatrnost 100|a:opatrnost+1 c:klid
+Držet se cesty>Cesta vedla dál rovně.
+Stay on the road>The road went straight on.
+@c_stin d - cesta duch divne
+Stín za zády|Už druhý den jde někdo ve stejné vzdálenosti.
+A shadow behind|For two days someone has kept the same distance.
++ sebejistota 60|c:pobaveni pou|c:zmatek
+Otočit se a pozdravit>Šlo mu jen o společnost.>Na cestě nikdo nestál.
+Turn round and say hello>They only wanted company.>Nobody was standing on the road.
++ tajemnost 62|a:tajemnost+3 c:pycha|zd c:nervozita
+Schovat se a počkat>Prošel kolem a nic nepoznal.>Čekali oba.
+Hide and wait>They walked past, none the wiser.>Both of them waited.
++ hbitost 65|c:uleva a:vydrz+1|c:unava
+Přidat do kroku>Do večera zmizel.>Přidal taky.
+Walk faster>By evening they were gone.>So did they.
+@c_dopis k - cesta svitek mluv
+Dopis v kamenech|Mezi kameny je zastrčený zapečetěný dopis.
+A letter in the stones|A sealed letter is tucked between the stones.
++ zvedavost -svedomi 60|c:pobaveni a:zvedavost+2|c:vina
+Otevřít ho>Byl to recept na polévku.>Nebyl určený cizím očím.
+Open it>It was a soup recipe.>It was not meant for strangers.
++ svedomi 70|k+9 c:pycha|zd c:stesk
+Doručit ho>Někdo na něj čekal půl roku.>Adresát už tu nebydlí.
+Deliver it>Someone had waited half a year for it.>The addressee no longer lives there.
++ soustredeni 100|c:klid
+Nechat ho být>Zůstal mezi kameny.
+Leave it>It stayed among the stones.

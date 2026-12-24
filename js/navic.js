@@ -172,6 +172,7 @@ export function zdvoj(s, p) { if (s.lide.length > (s.strop || 80) + 20) return n
 export const UROVNE = [.05, .28, .5, .72, .95];
 export function uprav(s, p, k, i) { if (!p || !VLASTNOSTI.includes(k) || UROVNE[i] === undefined) return false; p[k] = UROVNE[i]; if (k === 'vi') p.vi0 = p.vi; return true; }
 export function kouzlo(s, p, k) {
+  if (!p || p.pryc) return false;
   if (!p || !s.lide.includes(p)) return false; const O = p.role === 'osadnik', D = S.den(s);
   switch (k) {
     case 'nasyt': p.jidlo += 20; p.drevo += 20; p.hlad = 0; return true;
