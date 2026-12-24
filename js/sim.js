@@ -5,10 +5,11 @@ import * as Z from './zivot.js';
 import * as NV from './navic.js';
 import * as O from './osudy.js';
 import * as C from './ciny.js';
+import * as PR from './prihody.js';
 import { STAVBY2, DEKO2, DOHODY2, ROZSAH, PODOBA, ROK, RUST, VEKR } from './veci.js';
 export { ROK };
 
-export const DEN = 240, VYCHOZI = { povahy: 1, duvera: 1, voda: 1, sila: 1, pocatek: 0, kraj: 0, rok: 0, zivly: 1, vek: 1, zasoby: 1, tma: 0, obyv: 1, krev: 1, nemoci: 1, ciny: 1 };
+export const DEN = 240, VYCHOZI = { povahy: 1, duvera: 1, voda: 1, sila: 1, pocatek: 0, kraj: 0, rok: 0, zivly: 1, vek: 1, zasoby: 1, tma: 0, obyv: 1, krev: 1, nemoci: 1, ciny: 1, prihody: 2 };
 export const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const den = (s) => Math.floor(s.t / DEN), hod = (s) => (s.t % DEN) / DEN, kal = (s) => den(s) + (s.posun || 0), denR = (s) => kal(s) % ROK, rok = (s) => Math.floor(kal(s) / ROK) + 1, obdobi = (s) => (s.mrazDo > den(s) ? 3 : s.nast.rok === 1 ? 1 : s.nast.rok === 2 ? 3 : s.nast.rok === 3 ? Math.floor(sum(Math.floor(den(s) / 3), s.seed % 9973, 91) * 4) : Math.floor(denR(s) / ROK * 4));
 // Rok a období zápisu v kronice
@@ -71,7 +72,7 @@ export function oprav(s) {
   if (s.ulozStromy?.length !== MW * MH || s.ulozSlap?.length !== MW * MH) { delete s.ulozStromy; delete s.ulozSlap; }
   const uv = (o) => o && typeof o === 'object' && cis(o, 'x', 'y') && o.x >= 0 && o.y >= 0 && o.x <= MW && o.y <= MH; if (!uv(s.stred)) throw 0;
   for (const k of ['lide', 'domy', 'studny', 'stavby', 'zver', 'divy', 'hroby']) s[k] = s[k].filter(uv); for (const k of ['karty', 'dohody', 'pripady', 'denik', 'najem']) s[k] = s[k].filter((o) => o && typeof o === 'object'); s.dohody = s.dohody.filter((d) => Array.isArray(d.kdo)); s.dohody.forEach((d) => { if (d.zlom !== undefined && !Array.isArray(d.zlom) || d.typ === 'limit' && !d.zlom) d.zlom = []; }); s.nove = [];
-  s.divy = s.divy.filter((b) => { const v = Z.DIVY[b.typ]; if (v) [b.w, b.h] = v; return v; }); s.stavby = s.stavby.filter((b) => CENY[b.typ] && (b.typ === 'most' ? Array.isArray(b.dl) : ([b.w, b.h] = [CENY[b.typ].w, CENY[b.typ].h]))); s.domy = s.domy.filter((d) => { d.typ = 'dum'; d.w = 3; d.h = 2; if (!Array.isArray(d.pole)) d.pole = []; d.pole = d.pole.filter((i) => i >= 0 && i < MW * MH); return true; }); s.zver = s.zver.filter((z) => Z.ZVER[z.typ] || ['vlk', 'stroj', 'duch'].includes(z.typ)); NV.oprav(s); O.oprav(s); C.oprav(s);
+  s.divy = s.divy.filter((b) => { const v = Z.DIVY[b.typ]; if (v) [b.w, b.h] = v; return v; }); s.stavby = s.stavby.filter((b) => CENY[b.typ] && (b.typ === 'most' ? Array.isArray(b.dl) : ([b.w, b.h] = [CENY[b.typ].w, CENY[b.typ].h]))); s.domy = s.domy.filter((d) => { d.typ = 'dum'; d.w = 3; d.h = 2; if (!Array.isArray(d.pole)) d.pole = []; d.pole = d.pole.filter((i) => i >= 0 && i < MW * MH); return true; }); s.zver = s.zver.filter((z) => Z.ZVER[z.typ] || ['vlk', 'stroj', 'duch'].includes(z.typ)); for (const b of s.stavby) if (b.spolu != null && !Array.isArray(b.spolu)) b.spolu = null; NV.oprav(s); O.oprav(s); C.oprav(s);
   const D = new Set(s.domy.map((d) => d.id)), L = new Set(s.lide.map((p) => p.id)); s.domy.forEach((d) => { if (d.maj && !L.has(d.maj)) d.maj = 0; }); s.lide.forEach((p) => { if (p.dum && !D.has(p.dum)) p.dum = 0; if (p.role === 'dite' && !Array.isArray(p.rodic)) p.rodic = []; if (p.par && (!L.has(p.par) || p.par === p.id)) p.par = 0; if (!p.vz || typeof p.vz !== 'object') p.vz = {}; if (p.pam !== undefined) p.pam = Array.isArray(p.pam) ? p.pam.filter((e) => e && typeof e === 'object') : []; if (!p.look || typeof p.look !== 'object') p.look = nahodnyVzhled(() => .5, 1); for (const k of ['jidlo', 'drevo']) if (!Number.isFinite(p[k])) p[k] = 3; if (typeof p.jm !== 'string') p.jm = '?'; }); for (const w of s.studny) if (w.pan && !L.has(w.pan)) w.pan = null; if (s.ja && !L.has(s.ja)) s.ja = 0; if (!L.size) throw 0; const OS = ['straz', 'rozhodci', 'bojkot', 'nacelnik']; s.dohody = s.dohody.filter((d) => (d.osoba ? L.has(d.osoba) : !OS.includes(d.typ))); return s;
 }
 export function dopln(s) {
@@ -424,7 +425,7 @@ export function hrac(s, a) {
 export const mojeStavba = (s) => { const p = ja(s); if (!p) return null; const d = dumOf(s, p); return d && d.hot < 1 ? d : [...s.stavby, ...s.studny].find((b) => b.hot < 1 && b.kdo === p.id) || null; };
 export function vyridKartu(s, k, volba) {
   s.karty = s.karty.filter((q) => q !== k); const p = ja(s), c = k.c && s.pripady.find((q) => q.id === k.c);
-  if (k.typ === 'navrh') return proved(s, k.n, volba === 'ano');
+  if (k.typ === 'navrh') return proved(s, k.n, volba === 'ano'); if (k.typ === 'prihoda') return PR.karta(s, k, volba);
   if (k.typ === 'hlad') { const q = cl(s, k.kdo); if (!q) return {}; if (volba === 'ano') { const n = Math.min(3, p.jidlo); p.jidlo -= n; q.jidlo += n; q.hlad = 0; pamatuj(q, 'dal', p); zmen(q, p, .28); zapis(s, 'pomohl', { x: p, y: q }, 1); } else { pamatuj(q, 'nedal', p); zmen(q, p, -.18); } return { ok: true }; }
   if (k.typ === 'nemoc') { if (p?.nem) p.nem.klid = volba === 'ano' ? 1 : 0; return { ok: true }; } if (k.typ === 'vyberci') { if (s.vyber) s.vyber.ja = volba; return { ok: true }; } if (k.typ === 'dite') { const q = cl(s, k.kdo); if (volba === 'ano' && q && p?.par === q.id) (p.id < q.id ? p : q).ceka = den(s) + 9; else s.bezDeti = den(s) + 24; return { ok: true }; }
   if (['svadi', 'nevera', 'opis'].includes(k.typ)) return O.karta(s, k, volba);

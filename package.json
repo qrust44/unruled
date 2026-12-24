@@ -1,10 +1,10 @@
 {
   "name": "unruled",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8123",
-    "test": "node nastroje/kontrola.mjs && node test/texty.mjs && node test/rodina.mjs && node test/oprava.mjs && node test/akce.mjs && node test/ciny.mjs && node test/extremy.mjs && node test/rozbij.mjs 1 30"
+    "test": "node nastroje/kontrola.mjs && node test/texty.mjs && node test/rodina.mjs && node test/oprava.mjs && node test/akce.mjs && node test/ciny.mjs && node test/prihody.mjs && node test/extremy.mjs && node test/rozbij.mjs 1 30"
   }
 }

@@ -2,7 +2,7 @@
 import { T, MW, MH, SKALA, MOST, ix, uvnitr } from './krajina.js';
 import { PAL, mix, hs, vn, R, mk } from './svet.js';
 import { ikona, CINNOST } from './ikony.js';
-import { CIN_D } from './ciny.js';
+import { CIN_D, REAK } from './ciny.js';
 import { SKUPINY } from './povahy.js';
 const I = '#0f1412';
 // Čára po bodech; vrací konec.
@@ -36,7 +36,28 @@ export function cinnost(g, p, X, Y, cas) {
   } return false;
 }
 // Barva skupiny, do které čin patří. Stejná je na tlačítku, ve zprávě i nad hlavou.
-export const TONY = { mluv: '#6db4e2', dar: '#93c572', laska: '#ee87a4', zabava: '#f0c452', zle: '#f2705a', prace: '#d99a58', svet: '#74d0c6', navrh: '#b39bf0', klid: '#a3ad9f', lest: '#c78bd8' };
+export const TONY = { mluv: '#6db4e2', dar: '#93c572', laska: '#ee87a4', zabava: '#f0c452', zle: '#f2705a', prace: '#d99a58', svet: '#74d0c6', navrh: '#b39bf0', klid: '#a3ad9f', lest: '#c78bd8', tvor: '#c8c04a', kraj: '#5fbf86', chut: '#f09c86', obrad: '#8ea2ff' };
+// Reakce toho, komu se něco stalo: chvíli svítí nad hlavou.
+export const reakceB = (p, t) => (p.rea && t - p.rea.t < 16 && REAK[p.rea.k] ? [REAK[p.rea.k].ik, TONY[REAK[p.rea.k].ton]] : null);
+// Dočasný stav je na člověku vidět. X, Y = chodidla, v = výška postavy.
+export function stavy(g, p, X, Y, v, cas) {
+  const s = p.st; if (!s || p.spi) return; const u = cas + p.id * .37;
+  if (s.opily) for (let q = 0; q < 3; q++) { const z = (u * .5 + q / 3) % 1; R(g, '#f0c452', X + 5 + Math.sin(u * 3 + q * 2) * 3, Y - v + 2 - z * 9, 2, 2); }
+  if (s.kocovina || s.naladaZla) { R(g, '#5f6866', X - 5, Y - v - 6, 11, 3); R(g, '#7f8a88', X - 3, Y - v - 8, 7, 3); if (u % 1 < .5) { R(g, '#5fa8d8', X - 3, Y - v - 2, 1, 2); R(g, '#5fa8d8', X + 3, Y - v - 3, 1, 2); } }
+  if (s.nalada || s.vraz) for (let q = 0; q < 2; q++) { const z = (u * .7 + q / 2) % 1; g.globalAlpha = 1 - z; R(g, s.vraz ? '#f2705a' : '#f0c452', X - 7 + q * 13, Y - 6 - z * 13, 2, 3); g.globalAlpha = 1; }
+  if (s.prokleti) for (let q = 0; q < 4; q++) { const a = u * 1.6 + q * 1.57; R(g, '#8e5bb0', X + Math.cos(a) * 9, Y - v / 2 + Math.sin(a) * 5, 2, 2); }
+  if (s.pozehnani || s.slavny) { R(g, '#f3c34a', X - 4, Y - v - 4, 9, 1); R(g, '#f3c34a', X - 5, Y - v - 3, 1, 1); R(g, '#f3c34a', X + 5, Y - v - 3, 1, 1); R(g, '#fff0bd', X - 4, Y - v - 2, 9, 1); }
+  if (s.inspirace && u % 2 < 1.5) { R(g, '#f3c34a', X + 6, Y - v - 4, 3, 3); R(g, '#a5ada8', X + 6, Y - v - 1, 3, 1); }
+  if (s.popleteny || s.snovy) for (let q = 0; q < 3; q++) { const a = u * 2.4 + q * 2.1; R(g, s.snovy ? '#8ea2ff' : '#f0ead6', X + Math.cos(a) * 8, Y - v - 1 + Math.sin(a) * 2.5, 2, 2); }
+  if (s.zablaceny) for (let q = 0; q < 6; q++) R(g, '#5f432c', X - 4 + hs(q, p.id) * 8, Y - 1 - hs(q, 7, p.id) * 9, 2, 1);
+  if (s.spalene) R(g, '#d9483a', X - 2, Y - v + 5, 5, 1);
+  if (s.skytavka && u % 1.6 < .35) { R(g, '#f0ead6', X + 7, Y - v + 1, 1, 3); R(g, '#f0ead6', X + 9, Y - v - 1, 1, 4); }
+  if (s.bezHlasu) { R(g, '#c8453c', X - 4, Y - v + 8, 8, 2); R(g, '#c8453c', X + 2, Y - v + 10, 2, 4); }
+  if (s.prejedeny) R(g, '#c8875a', X - 4, Y - 11, 9, 4);
+  if (s.strnuly && u % 1.2 < .2) { R(g, '#f0c452', X + 6, Y - v + 9, 3, 1); R(g, '#f0c452', X + 6, Y - v + 12, 2, 1); }
+  if (s.nevyspaly) { R(g, '#4c5876', X - 2, Y - v + 5, 2, 1); R(g, '#4c5876', X + 1, Y - v + 5, 2, 1); }
+  if (s.kulha) R(g, '#f0ead6', X + 1, Y - 4, 3, 2);
+}
 export const barvaCin = (p) => (p.co?.typ === 'cin' && CIN_D[p.co.k] ? TONY[SKUPINY[CIN_D[p.co.k].g][1]] : null);
 // Jak při činu stojí tělo: posun, otočení po čtvrtkruzích, o kolik je níž a kam se dívá.
 export function poza(p, cas) {

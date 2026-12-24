@@ -8,7 +8,7 @@
 - Podpora: „♥ Support me“ / „♥ Podpoř mě“, Buy Me a Coffee vždy první. V patičce „Made by Hrot and Claude“, verze, stav a odkaz na GitHub.
 - Při změně souborů zvednout verzi (viz README) a spustit `npm test`.
 - **Vzhled:** temné, ručně kreslené pixely, tmavé obrysy, v noci svítí jen okna, ohně a pár podivností. Krajina je pestrá: louka, vřesoviště, lávová pole, horké prameny, mokřad, rudé skály, duny, světélkující les. Míchají se různé doby i divné věci (srub vedle vagonu, skleník, větrná turbína, kostra obra, stroj v zemi), středověk je jen jedna z přísad. Nic přeslazeného. Žádná skutečná vlajka ani státní symboly.
-- Nové kresby patří do `js/kresby3.js`, malé ikony do `js/ikony.js`, živé kreslení do `js/zive.js`, seznamy všeho, z čeho se dá vybírat, do `js/veci.js`, nové děje do `js/osudy.js`, nové texty do `js/texty4.js`, vlastnosti, rysy a činy do `js/povahy.js`.
+- Nové kresby patří do `js/kresby3.js`, malé ikony do `js/ikony.js`, živé kreslení do `js/zive.js`, seznamy všeho, z čeho se dá vybírat, do `js/veci.js`, nové děje do `js/osudy.js`, nové texty do `js/texty4.js`, vlastnosti, rysy, činy, stavy, reakce a příhody do `nastroje/zdroj/*.txt` (pak spustit `python3 nastroje/zdroj/gen.py`; `js/povahy2.js` a `js/texty5.js` se ručně neupravují).
 - Pravidla hry popisují jen vlastní text, žádné zdroje ani odkazy na výzkum.
 - Každá nová věc musí projít `test/extremy.mjs` (krajní světy, všechno naráz, nesmyslné vstupy, uložení uprostřed děje).
 - Co hráč upravuje nebo s kým jedná, zůstává při posouvání vidět: náhled vedle voleb, jméno a zprávy v pevném záhlaví okna.

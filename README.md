@@ -4,7 +4,7 @@ Pixelartové pískoviště v prohlížeči: osada, kde nikdo nevládne. Hráč j
 
 Hra nic neobhajuje a nemá skóre. Každý způsob soužití v ní může vyjít i selhat. Předpoklady modelu jdou na začátku změnit a hra otevřeně píše, co neumí.
 
-**Stav:** verze 1.1.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
+**Stav:** verze 1.2.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
 **Adresa:** https://unruled.hrot.org/
 
 ## Spuštění
@@ -23,7 +23,9 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/veci.js` | seznamy: stavby, drobnosti, zvířata, dohody, zásahy, nastavení světa |
 | `js/navic.js` | co dělají stavby a dohody z verze 0.8, zásahy, úpravy krajiny a lidí |
 | `js/osudy.js` | verze 1.0: umění a díla, nevěra, násilí, zabírání cizích věcí, dětská práce, instituce, přetahování o počasí |
-| `js/povahy.js` | data verze 1.1: vlastnosti, rysy, pocity, názory, strachy, sny, věci, pouta, party a všech 205 činů |
+| `js/povahy.js` | vlastnosti, rysy, pocity, názory, strachy, sny, věci, pouta, party a prvních 205 činů |
+| `js/povahy2.js`, `js/texty5.js` | rozšíření 1.2: dalších 210 činů, 58 příhod, stavy, reakce, libůstky. **Vyrábí je skript** `python3 nastroje/zdroj/gen.py` z textových souborů v `nastroje/zdroj/`, ručně se neupravují |
+| `js/prihody.js` | příhody: co se komu stane, jaké má možnosti a co z toho plyne |
 | `js/ciny.js` | povahy v pohybu: kdo co udělá, jak to dopadne a co po tom zůstane |
 | `js/okna.js` | okna Jaký kdo je, Co všechno jde udělat a výběr rysů |
 | `js/svet.js` | kreslení světa a postav |
@@ -31,7 +33,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/zive.js` | co kdo právě dělá, kdo je uvnitř, pocity nad hlavou, kliknutí, polární záře, povodeň, mlha. Jen kreslí |
 | `js/ikony.js` | malé ikony 9×9 |
 | `js/app.js` | okna a ovládání |
-| `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js` | všechny texty `[česky, anglicky]` |
+| `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js`, `js/texty5.js` | všechny texty `[česky, anglicky]` |
 | `nastroje/` | písmo, logo, ikony, náhled, kontrola před vydáním |
 
 ## Testy

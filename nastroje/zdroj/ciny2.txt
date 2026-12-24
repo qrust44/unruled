@@ -1,0 +1,78 @@
+hladitZ § zver sk tlapa klekne|soucit klidnost|c:klid ?m_zvire f:hladit § Pohladit zvíře|hladí zvíře § Stroke an animal|stroking an animal
+cvicitZ § zver sk micek mava|trpelivost vudcovstvi|c:pycha ?m_zvire f:trikZ § Učit zvíře kousky|učí zvíře kousky § Teach an animal tricks|teaching an animal tricks
+mluvitZ § zver sk rec klekne|samota podivinstvi|c:klid ?m_zvire § Vyprávět zvířeti|vypráví zvířeti § Talk to an animal|talking to an animal
+zavodZ § zver sk sipka bezi|hbitost hravost|c:nadseni ?m_zvire § Závodit se zvířetem|závodí se zvířetem § Race an animal|racing an animal
+cesatZ § zver sk koste zameta|poradek trpelivost|c:klid ?m_mojezvire f:hladit § Vyčesat své zvíře|češe své zvíře § Brush your animal|brushing their animal
+jmenoZ § zver sk! kniha gesto|fantazie citlivost|c:dojeti ?m_mojezvire f:hladit § Vymyslet zvířeti jméno|vymýšlí zvířeti jméno § Name your animal|thinking up a name for their animal
+krmitPr § zver sk jidlo klekne|velkorysost soucit|c:radost ?m_mojezvire j-1 § Dát zvířeti pamlsek|dává zvířeti pamlsek § Give a treat|giving their animal a treat
+stopaZ § zver sk stopy_ plizi|smysly trpelivost|c:soustred a:smysly+1 § Sledovat stopy zvěře|sleduje stopy v blátě § Follow tracks|following tracks in the mud
+vabitZ § zver s! tlapa klekne|trpelivost klidnost|c:nadeje_ ?jidlo j-2 f:vabit § Vábit divoké zvíře|vábí divoké zvíře § Lure a wild animal|luring a wild animal
+vycpatZ § zver s masky klekne|podivinstvi trpelivost|c:soustred f:strasak ?m_dum § Postavit strašáka ze starých šatů|navléká strašáka § Dress a scarecrow|dressing a scarecrow
+daraZ § zver d! tlapa mava|velkorysost -samota|v+16-3 ok:dojeti no:zmatek ?m_mojezvire f:dejZ § Darovat zvíře|dává své zvíře|Komu § Give your animal away|giving their animal to {y}
+nahnatZ § zver sk vykrik bezi|hravost -soucit|c:pobaveni o-2 ?m_zvire f:plasit § Honit zvířata|honí zvířata dokola § Chase animals|chasing animals around
+pustitZ § zver s! dvere mava|svedomi nezavislost|c:uleva ?m_mojezvire f:pustit § Pustit zvíře na svobodu|pouští zvíře na svobodu § Set an animal free|setting an animal free
+rybkaZ § zver sk ryba klekne|klidnost samota|c:klid ?reka § Pozorovat ryby|pozoruje ryby § Watch the fish|watching the fish
+vceliR § zver s med hlida|trpelivost odolnost|c:soustred j+2 Z6 § Hledat divoké včely|hledá divoké včely § Look for wild bees|looking for wild bees
+motyl § zver sk kytka bezi|hravost fantazie|c:radost § Běhat za motýly|běhá za motýly § Chase butterflies|chasing butterflies
+soudZ § zver s vahy gesto|podivinstvi svedomi|c:pobaveni ?m_zvire § Hádat se se zvířetem|hádá se se zvířetem § Argue with an animal|arguing with an animal
+nocniZ § zver sk mesic hlida|bazlivost zvedavost|c:nervozita § Poslouchat noční zvěř|poslouchá, co se hýbe v křoví § Listen to night animals|listening to things moving in the bushes
+naHrob § mista sk kytka poklona|citlivost vernost|c:stesk o+2 ?m_hrob § Dát květiny na hrob|nese květiny na hrob § Lay flowers on a grave|laying flowers on a grave
+mluvitH § mista sk duch klekne|citlivost samota|c:dojeti ?m_hrob § Mluvit s mrtvými|mluví u hrobu § Speak to the dead|speaking at a grave
+strazH § mista s svitek hlida|vernost odolnost|c:soustred ?m_hrob § Držet stráž u hrobu|drží stráž u hrobu § Keep vigil|keeping vigil at a grave
+kopatH § mista sn! lopata kope|-svedomi hromadeni|c:nervozita o-10 ?m_hrob f:kopatH § Vykrást hrob|kope u hrobu § Rob a grave|digging at a grave
+objetS § mista sk strom blizko|citlivost duchovno|c:klid ?m_strom § Obejmout strom|objímá strom § Hug a tree|hugging a tree
+lezt § mista sk strom skace|hbitost vzruseni|c:nadseni Z6 a:hbitost+1 ?m_strom § Vylézt na strom|leze na strom § Climb a tree|climbing a tree
+ryt § mista sk nuz_ uder|pozornost podivinstvi|c:pycha o-1 ?m_strom § Vyrýt vzkaz do kůry|ryje vzkaz do kůry § Carve a message|carving a message into bark
+dolu § mista sk kybl gesto|hravost zvedavost|c:pobaveni ?m_studna § Volat do studny|volá do studny § Shout into the well|shouting into the well
+mincovat § mista sk zlato haze|optimismus duchovno|c:nadeje_ ?m_studna f:prani § Hodit něco do studny pro štěstí|hází něco do studny pro štěstí § Make a wish at the well|making a wish at the well
+uOhne § mista sk ohen sedi|pohodli klidnost|c:klid ?m_ohen § Sedět u ohně|hledí do ohně § Sit by the fire|staring into the fire
+skakatO § mista s! ohen skace|vzruseni -opatrnost|c:nadseni o+1 Z9 ?m_ohen § Přeskočit oheň|skáče přes oheň § Jump over the fire|jumping over the fire
+prikladat § mista sk drevo nese|velkorysost pracovitost|c:klid d-1 o+3 ?m_ohen § Přiložit na oheň|přikládá na oheň § Feed the fire|feeding the fire
+okukovat § mista sk lupa hlida|zvedavost bystrost|c:zvedavost a:bystrost+1 ?m_stavba § Prohlížet stavbu|prohlíží, jak je to postavené § Study a building|studying how it was built
+malovatZ § mista sk stetec uder|fantazie -poradek|c:nadseni o-1 ?m_stavba § Počmárat zeď|maluje na zeď § Paint a wall|painting on a wall
+vylezS § mista s dum skace|vzruseni -opatrnost|c:nadseni Z10 o-1 ?m_stavba § Vylézt na střechu|leze na střechu § Climb the roof|climbing onto the roof
+divObch § mista sk hvezda hlida|zvedavost podivinstvi|c:uzas ?m_div § Obcházet podivnost|obchází tu podivnou věc § Circle the oddity|circling that strange thing
+divSahn § mista sk! portal klekne|-opatrnost zvedavost|c:uzas ?m_div f:divS § Sáhnout na podivnost|sahá na tu podivnou věc § Touch the oddity|touching that strange thing
+divVrt § mista s krumpac uder|dravost hromadeni|c:soustred ?m_div d+1 f:divV § Uloupnout kousek podivnosti|loupe kousek podivné věci § Chip off a piece|chipping a piece off the strange thing
+prah § mista sk dvere sedi|pohodli zvedavost|c:klid ?m_dum § Sedět na prahu|sedí na prahu a dívá se, kdo jde kolem § Sit on the doorstep|sitting on the doorstep, watching
+prestavet § mista s dum nese|vzruseni poradek|c:nadseni ?m_dum § Přestavět nábytek|přesouvá nábytek § Rearrange the house|rearranging the furniture
+klepat § mista sk dvere bezi|hravost -svedomi|c:pobaveni o-1 ?m_cizidum § Zaklepat a utéct|klepe a utíká § Knock and run|knocking and running away
+brod § mista sk stopy_ jde|odolnost zvedavost|c:uzas ?reka f:najdi § Brodit se řekou|brodí se řekou § Wade the river|wading through the river
+lahev § mista sk svitek haze|citlivost fantazie|c:nadeje_ ?reka f:lahev § Poslat vzkaz po vodě|posílá vzkaz po vodě § Send a message downstream|sending a message downstream
+hraz § mista sk kamen kope|pracovitost hravost|c:soustred ?reka § Stavět hráz z kamenů|staví hráz z kamenů § Build a dam|building a dam out of stones
+pecChleb § stul s! jidlo micha|trpelivost pohodli|c:radost j+2 u:vareni ?m_dum § Upéct chleba|peče chleba § Bake bread|baking bread
+varitS § stul dk jidlo micha|velkorysost pruznost|v+8-2 ok:radost no:nuda u:vareni ?jidlo § Vařit spolu|vaří|S kým § Cook together|cooking with {y}
+ochutnat § stul dk jidlo gesto|zvedavost -opatrnost|v+4-6 ok:uzas no:odpor § Dát ochutnat něco divného|dává ochutnat něco divného|Komu § Offer an odd taste|giving {y} something odd to taste
+hostina § stul s! stul gesto|velkorysost pozornost|c:nadseni f:hostina ?zasoba § Uspořádat hostinu|pořádá hostinu § Hold a feast|holding a feast
+napoj § stul s korbel micha|pracovitost pohodli|c:soustred j-1 u:vareni ?jidlo s:nalada § Uvařit pivo|vaří pivo § Brew beer|brewing beer
+pripitek § stul d korbel mava|humor -samota|v+8-3 ok:pobaveni no:odpor s:opily § Připít si|připíjí si|S kým § Drink a toast|drinking a toast with {y}
+opitSe § stul s korbel sedi|-opatrnost pohodli|c:uleva s:opily o-1 e:smutek § Opít se|pije víc, než snese § Get drunk|drinking more than they can take
+pitZavod § stul d korbel sedi|dravost odolnost|v+5-4 ok:pobaveni no:trapas f:souboj s:opily § Vsadit se, kdo víc vypije|soutěží, kdo víc vypije|S kým § Drinking contest|having a drinking contest with {y}
+bylinkyC § stul sk list micha|klidnost opatrnost|c:klid f:lecS § Uvařit čaj z bylin|vaří čaj z bylin § Brew herbal tea|brewing herbal tea
+cajSpol § stul dk list sedi|klidnost pohodli|v+7-1 ok:klid no:nuda § Pozvat na čaj|zve na čaj|Koho § Invite for tea|having tea with {y}
+zavarit § stul s med micha|opatrnost pracovitost|c:soustred j+1 ?zasoba § Zavařit na zimu|zavařuje na zimu § Make preserves|making preserves
+houbyJ § stul s! houba klekne|-opatrnost zvedavost|c:zmatek f:houby § Sníst neznámou houbu|zkouší neznámou houbu § Eat an unknown mushroom|trying an unknown mushroom
+paprika § stul dk ohen skace|odolnost dravost|v+5-4 ok:pobaveni no:vztek f:souboj § Soutěžit v pálivém|soutěží, kdo sní pálivější|S kým § Hot pepper contest|having a hot pepper contest with {y}
+receptT § stul d svitek blizko|tajemnost velkorysost|v+9-3 ok:dojeti no:podezreni u:vareni § Prozradit rodinný recept|prozrazuje rodinný recept|Komu § Share a family recipe|sharing a family recipe with {y}
+umyvatN § stul sk kapka uder|poradek svedomi|c:klid o+1 § Umýt nádobí|myje nádobí § Wash the dishes|washing the dishes
+krastJ § stul sk jidlo plizi|hravost -svedomi|c:pobaveni o-2 f:mlsat ?m_cizidum § Mlsat z cizí komory|mlsá z cizí komory § Raid a pantry|raiding somebody’s pantry
+piknikN § stul dk stul lezi|pohodli hravost|v+8-1 g1 ok:radost no:nuda ?jidlo § Jíst spolu v trávě|jí v trávě|S kým § Eat on the grass|eating on the grass with {y}
+hadkaJ § stul dk otaznik gesto|tvrdohlavost humor|v+1-5 ok:pobaveni no:vzdor § Hádat se, jak se to vaří|hádá se, jak se to správně vaří|S kým § Argue over a recipe|arguing with {y} over a recipe
+grilovat § stul s ohen hlida|klidnost pozornost|c:radost o+2 j-1 ?m_ohen § Opékat u ohně|opéká u ohně a rozdává § Roast by the fire|roasting food by the fire
+svicky § obrad sk svicka_ klekne|duchovno klidnost|c:klid § Zapálit svíčku|zapaluje svíčku § Light a candle|lighting a candle
+zehnat § obrad dk hvezda mava|duchovno soucit|v+7-4 ok:nadeje_ no:zmatek f:zehnat § Požehnat|žehná|Komu § Give a blessing|blessing {y}
+ocista § obrad s kapka poklona|duchovno svedomi|c:uleva ?reka f:utesS § Obřadně se očistit|obřadně se omývá § Purify yourself|washing in a ritual
+obetovat § obrad s! jidlo poklona|duchovno -hromadeni|c:nadeje_ j-2 ?jidlo f:obet § Obětovat jídlo|obětuje jídlo § Make an offering|making an offering
+pruvod § obrad s! nota jde|vudcovstvi duchovno|c:nadseni f:sbor § Vést průvod|vede průvod osadou § Lead a procession|leading a procession
+bdit § obrad s mesic sedi|odolnost duchovno|c:uzas f:sen § Bdít celou noc|bdí do rána § Keep a night vigil|staying awake until dawn
+runy § obrad sk kamen klekne|duchovno fantazie|c:zvedavost § Házet kosti a číst z nich|čte z hozených kostí § Cast bones|reading cast bones
+karty_ § obrad d kniha sedi|duchovno vyrecnost|v+5-4 ok:nervozita no:podezreni f:vestba § Vyložit osud|vykládá osud|Komu § Tell a fortune|telling the fortune of {y}
+bubnyO § obrad s! zvon uder|duchovno hlas|c:nadseni f:sbor ?m_ohen § Bubnovat u ohně|bubnuje u ohně § Drum by the fire|drumming by the fire
+zasvetit § obrad d! masky poklona|tajemnost vudcovstvi|v+8-7 ok:uzas no:strach f:zasvet >10 § Zasvětit do tajemství|zasvěcuje do tajemství|Koho § Initiate|initiating {y} into a secret
+slibKr § obrad d! kapka_ klekne|vernost odolnost|v+12-7 ok:dojeti no:strach >30 f:bratr § Uzavřít pokrevní pouto|uzavírá pokrevní pouto|S kým § Swear a blood bond|swearing a blood bond with {y}
+pametO § obrad s! svitek gesto|pamet duchovno|c:stesk o+2 f:pamet § Připomenout ty, co tu nejsou|čte jména těch, co tu už nejsou § Remember the gone|reading the names of those who are gone
+rovnon § obrad sk slunce poklona|duchovno optimismus|c:nadeje_ ?sucho § Přivítat slunce|vítá slunce § Greet the sun|greeting the sun
+amulet § obrad sk krystal klekne|duchovno opatrnost|c:uleva f:talisman ?drevo § Vyrobit amulet|vyrábí amulet § Make an amulet|making an amulet
+vyhnatD § obrad s! duch strasi|duchovno -bazlivost|c:nervozita f:vyhnatD § Vyhánět duchy|vyhání duchy § Drive out ghosts|driving out ghosts
+sazetPrani § obrad sk list klekne|optimismus trpelivost|c:nadeje_ § Zakopat přání|zakopává přání do země § Bury a wish|burying a wish in the ground
+nocniTanec § obrad s mesic tanci|duchovno -stud|c:nadseni § Tančit při měsíci|tančí při měsíci § Dance by moonlight|dancing by moonlight

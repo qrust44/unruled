@@ -1,0 +1,274 @@
+## ATR
+navyky § pruznost § přizpůsobivost § adaptability
+navyky § tvrdohlavost § tvrdohlavost § stubbornness
+navyky § opatrnost § opatrnost § caution
+navyky § hravost § hravost § playfulness
+navyky § velkorysost § velkorysost § generosity
+navyky § nezavislost § nezávislost § independence
+nitro § sebejistota § sebejistota § confidence
+nitro § optimismus § optimismus § optimism
+nitro § klidnost § vyrovnanost § composure
+nitro § svedomi § svědomí § conscience
+nitro § dravost § dravost § ambition
+nitro § odolnost § odolnost § resilience
+## RYSY
+ohebny § navyky pruznost+30 § zvykne si na cokoliv § gets used to anything
+mezek § navyky tvrdohlavost+32 pruznost-10 § neustoupí ani o krok § never gives an inch
+povolny § navyky tvrdohlavost-28 § nechá se přemluvit § easily talked into things
+rezavy § navyky pruznost-28 poradek+8 § nesnáší změny plánu § hates a change of plan
+obezretny § navyky opatrnost+30 vzruseni-8 § třikrát se rozhlédne § looks three times
+hazarder § navyky opatrnost-30 vzruseni+14 § vsadí i poslední boty|vsadí i poslední boty § would bet their last boots
+rozpustily § navyky hravost+30 § z práce udělá hru § turns work into play
+vazny § navyky hravost-28 soustredeni+12 § nemá čas na hlouposti § no time for nonsense
+stedry § navyky velkorysost+32 § dal by i vlastní kabát § would give away their own coat
+lakomy § navyky velkorysost-32 hromadeni+12 § nerozdělí se ani o radu § will not even share advice
+svehlavy § navyky nezavislost+32 § nikoho se neptá § asks nobody
+zavisly § navyky nezavislost-28 samota-12 § bez rady se nehne § lost without advice
+jisty § nitro sebejistota+32 § ví, že to dopadne § knows it will work out
+pochybovac § nitro sebejistota-30 bystrost+6 § pochybuje i o svém jméně § doubts even their own name
+sluncar § nitro optimismus+32 § na všem najde něco dobrého § finds something good in everything
+cerny § nitro optimismus-30 opatrnost+8 § čeká to nejhorší § expects the worst
+skala § nitro klidnost+32 § nezvýší hlas § never raises their voice
+nerva § nitro klidnost-30 vznetlivost+10 § pořád něčím klepe § always tapping something
+svedomity § nitro svedomi+32 § nespí kvůli maličkosti § loses sleep over small wrongs
+bezskrupuli § nitro svedomi-32 dravost+10 § výčitky nezná § knows no remorse
+dravec § nitro dravost+32 trpelivost-8 § jde za svým § goes after what they want
+skromnak § nitro dravost-30 pohodli+8 § stačí mu, co má|stačí jí, co má § content with what there is
+nezdolny § nitro odolnost+32 § vstane pokaždé znovu § gets up every time
+krehota § nitro odolnost-28 citlivost+10 § dlouho se vzpamatovává § takes long to recover
+sebemluv § zvlastni podivinstvi+12 samota+10 § mluví si pro sebe § talks to themselves
+pocitar § hlava poradek+14 soustredeni+10 § všechno počítá § counts everything
+bezcas § zvlastni pohodli+10 poradek-14 § nikdy neví, kolik je hodin § never knows what time it is
+hodinar § zvlastni poradek+18 trpelivost-6 § přijde vždycky přesně § always exactly on time
+zpevak § telo hlas+20 humor+6 § zpívá, i když nemá § sings when they should not
+hudhluch § telo hlas-16 § nezazpívá jediný tón § cannot hold a tune
+lovecpokl § touhy zvedavost+14 hromadeni+12 § kope i tam, kde nic není § digs where there is nothing
+odhazovac § touhy hromadeni-18 poradek+8 § nic nepotřebuje dvakrát § keeps nothing for later
+prostoreky § druzi uprimnost+16 stud-12 § řekne to, na co ostatní myslí § says what others think
+diplomat § druzi vyrecnost+16 trpelivost+12 § nikoho neurazí § offends nobody
+posledni § druzi trpelivost+12 pozornost-10 § pouští ostatní před sebe § lets others go first
+prednost § druzi pycha+12 trpelivost-12 § vždycky musí být první § always has to be first
+romantik § srdce citlivost+16 fantazie+12 § věří na osud § believes in fate
+cynik § srdce citlivost-14 humor+10 § nevěří na velká slova § distrusts big words
+nocnibes § telo smysly+12 bazlivost-8 § ve tmě vidí líp § sees better in the dark
+tmaplach § telo bazlivost+14 § spí se světlem § sleeps with a light on
+## CITY
+uleva § list dar § úleva § relief § Konečně je to za mnou. § That is finally over.
+zmatek § otaznik svet § zmatek § confusion § Počkat, co? § Wait, what?
+trapas § stud laska § trapnost § awkwardness § Kéž bych tu nebyl.|Kéž bych tu nebyla. § I wish I were somewhere else.
+nadeje_ § slunce zabava § naděje § hope § Třeba to vyjde. § Maybe it will work.
+soustred § cil mluv § soustředění § focus § Teď ne, přemýšlím. § Not now, I am thinking.
+stesk § mesic mluv § stesk § longing § Kde jim je asi konec? § I wonder where they are now.
+uzas § krystal svet § úžas § awe § To jsem ještě nikdy neviděl.|To jsem ještě nikdy neviděla. § I have never seen anything like it.
+vzdor § zakaz zle § vzdor § defiance § Ne. A dost. § No. Enough.
+pobaveni § smich zabava § pobavení § amusement § To se mi snad zdálo. § You could not make this up.
+podezreni § oko lest § podezření § suspicion § Něco tu nehraje. § Something is off here.
+dojeti § kapka laska § dojetí § being moved § Mám něco v oku. § There is something in my eye.
+nervozita § blesk zle § nervozita § nerves § Slyšel jsi to?|Slyšela jsi to? § Did you hear that?
+## VECI
+housle_ § hlas+14 trpelivost+4 § nota § housle § a fiddle
+deka_ § pohodli+12 odolnost+4 § spi § teplá deka § a warm blanket
+kniha_r § bystrost+10 poradek+5 § kniha § kniha receptů § a cookbook
+teleskop § zvedavost+10 fantazie+5 § lupa § sklíčko z dalekohledu § a telescope lens
+paruka § pozornost+10 humor+6 § maska § paruka § a wig
+srdicko § citlivost+9 vernost+7 § srdce § medailonek § a locket
+retez § sebejistota+9 pozornost+5 § zlato § těžký řetěz § a heavy chain
+amulet_ § klidnost+10 stesti+4 § krystal § amulet § an amulet
+budik § poradek+9 klidnost-4 § hodiny § budík § an alarm clock
+prak § smysly+9 hravost+5 § cil § prak § a slingshot
+yoyo § hravost+13 § kolo § jojo § a yo-yo
+klubko § trpelivost+9 pruznost+5 § provaz § klubko vlny § a ball of wool
+diplom § sebejistota+8 pycha+6 § svitek § diplom na cizí jméno § a diploma in another name
+konev § soucit+6 trpelivost+7 § kybl § malá konev § a small watering can
+pirko § stesti+6 fantazie+7 § list § modré pírko § a blue feather
+kost § tajemnost+8 odolnost+5 § lebka § prastará kost § an ancient bone
+rukavicka § citlivost+10 § bota_ § jedna dětská rukavička § a single child’s glove
+sperhak § dravost+7 svedomi-6 tajemnost+4 § klic_ § šperhák § a lockpick
+houska § pohodli+8 velkorysost+4 § jidlo § kamenná houska § a rock-hard bun
+radio § zvedavost+7 hlas+5 § vlajka § rádio, které chytá jen šum § a radio that only hisses
+snezitko § fantazie+9 klidnost+4 § mlha § sněžítko § a snow globe
+karabina § opatrnost+11 § provaz § karabina § a climbing clip
+sirky § odolnost+6 opatrnost+5 § ohen § suché sirky § dry matches
+noviny_ § pamet+7 vyrecnost+5 § noviny § padesát let staré noviny § a newspaper fifty years old
+kytara § hlas+10 krasa+5 § nota § kytara bez struny § a guitar missing a string
+zub_ § stesti+8 odolnost+4 § lebka § vlčí zub § a wolf’s tooth
+hlavolam § bystrost+12 § kostka § dřevěný hlavolam § a wooden puzzle
+prapor § nezavislost+10 sebejistota+4 § vlajka § kus barevného praporu § a scrap of a bright banner
+## SNY
+prihody § zažít deset příhod § living through ten incidents
+promena § stát se někým jiným § becoming someone else
+zak § něco někoho naučit § teaching somebody something
+pritelP § mít tři blízké přátele § three close friends
+tradice § zavést zvyk, který vydrží § founding a custom that lasts
+kapsy § mít plné kapsy podivností § pockets full of curiosities
+medaile_ § vyhrát soutěž § winning a contest
+bezNep § nemít jediného nepřítele § not having a single enemy
+podiv § být největší podivín široko daleko § being the greatest eccentric around
+ctyrlistek § mít samé štěstí § being nothing but lucky
+hrdost § věřit si § believing in themselves
+zachrance § zachránit někomu život § saving a life
+duvernik § znát cizí tajemství § knowing somebody’s secret
+kraj_ § poznat všechna místa v okolí § knowing every place around
+zvirata § rozumět zvířatům § understanding animals
+klidN § najít vnitřní klid § finding inner peace
+## POUTA
+zachrance § stit dar § vděčí za život § owes their life to
+zachraneny § srdce dar § zachráněný život § saved the life of
+duvernik § klobouk lest § zná tajemství § keeps the secret of
+krivda § vztek zle § nezapomene křivdu § holds a grudge against
+kumpan § ruce zabava § společník v průšvihu § partner in trouble
+obdiv § hvezda laska § obdiv § admires
+## PARTY
+zahradnici § kytka dar trpelivost § zahradníci § gardeners
+sberatele § pytel dar hromadeni § sběratelé § collectors
+vypravci § kniha mluv fantazie § vypravěči § storytellers
+nocni_ § mesic klid odolnost § noční hlídači hvězd § night watchers
+sibalove § smich lest hravost § šibalové § pranksters
+stavitele § dum prace pracovitost § stavitelé § builders
+## STAVY
+opily § korbel zabava 1 § opatrnost-30 hbitost-24 stud-24 vyrecnost+10 § podnapilost § tipsy
+kocovina § nemoc zle 1 § trpelivost-20 vydrz-15 smysly-8 § kocovina § hungover
+vyspaly § spi klid 3 § vydrz+12 klidnost+12 soustredeni+8 § dokonalé vyspání § well rested
+nevyspaly § oko zle 2 § soustredeni-22 trpelivost-14 vydrz-8 § nevyspání § short on sleep
+prejedeny § jidlo dar 1 § hbitost-20 pohodli+15 § přejedení § overfed
+nalada § smich zabava 2 § humor+18 optimismus+15 § skvělá nálada § great mood
+nevid § mlha svet 1 § tajemnost+25 pozornost-15 § „nikdo mě nevidí“ § “nobody can see me”
+skytavka § zvon zabava 2 § vyrecnost-18 humor+8 § škytavka § hiccups
+bezHlasu § zakaz klid 3 § hlas-40 vyrecnost-15 § ztracený hlas § lost voice
+kulha § bota_ zle 4 § hbitost-28 § kulhání § limping
+spalene § slunce zle 3 § trpelivost-15 krasa-8 § spálená kůže § sunburn
+inspirace § zarovka mluv 3 § fantazie+25 bystrost+10 soustredeni+8 § inspirace § inspired
+prokleti § lebka lest 5 § stesti-30 optimismus-10 § smůla na každém kroku § jinxed
+pozehnani § hvezda dar 5 § stesti+25 optimismus+10 § šťastné období § on a lucky streak
+popleteny § otaznik svet 2 § bystrost-15 pamet-20 podivinstvi+15 § popletená hlava § muddled
+vraz § blesk zabava 2 § sebejistota+22 dravost+15 § v ráži § on a roll
+zablaceny § kapka prace 2 § krasa-15 poradek-10 § bláto až po uši § muddy to the ears
+strnuly § pest klid 3 § hbitost-15 trpelivost-8 § ztuhlý krk § stiff neck
+snovy § mesic svet 3 § fantazie+18 soustredeni-15 § napůl ve snu § half in a dream
+omluveny § list dar 3 § klidnost+18 svedomi+8 § čistá hlava § clear head
+naladaZla § dest zle 2 § optimismus-20 trpelivost-10 § den blbec § one of those days
+slavny § koruna zabava 4 § pozornost+12 sebejistota+15 § chvilková sláva § briefly famous
+## LIB
+krokyP § pocitStromy § počítá kroky § counts their steps
+lib1 § samomluva § radí se nahlas se sebou § consults themselves out loud
+lib2 § strom_ § zdraví stromy § greets trees
+lib3 § piskat § píská při přemýšlení § whistles while thinking
+lib4 § stojka § líp přemýšlí hlavou dolů § thinks better upside down
+lib5 § kaminky § nosí v kapse kamínky § keeps pebbles in their pockets
+lib6 § bosy § zouvá se, kde to jde § takes off their shoes everywhere
+lib7 § umyvatN § nesnese špinavé nádobí § cannot stand dirty dishes
+lib8 § mraky § vidí v mracích zvířata § sees animals in the clouds
+lib9 § bubnovat § bubnuje prsty § drums with their fingers
+lib10 § prah § večer sedává na prahu § sits on the doorstep in the evening
+lib11 § oblicej § dělá obličeje za zády § pulls faces behind people’s backs
+lib12 § hvezdy § dává hvězdám vlastní jména § gives stars their own names
+lib13 § satyN § nosí ponožky každou jinou § never wears matching socks
+lib14 § hladitZ § zastaví se u každého zvířete § stops for every animal
+lib15 § mluvitTrp § mluví o sobě ve třetí osobě § speaks of themselves in the third person
+lib16 § svicky § zapaluje svíčky i ve dne § lights candles in daylight
+lib17 § zonglovat § žongluje se vším, co najde § juggles whatever is at hand
+lib18 § slovnik § sbírá zapomenutá slova § collects forgotten words
+lib19 § pozpatku § občas chodí pozpátku § sometimes walks backwards
+lib20 § kresliC § čmárá do hlíny § doodles in the dirt
+lib21 § ptaci § zná každého vrabce § knows every sparrow
+lib22 § dolu § křičí do studní § shouts into wells
+lib23 § jazykolam § trénuje jazykolamy § practises tongue twisters
+lib24 § opakovat § opakuje konce vět § repeats the ends of sentences
+lib25 § uOhne § vydrží hodiny hledět do ohně § can stare into a fire for hours
+lib26 § tancit § tančí, když nikdo nehraje § dances without music
+lib27 § predpovedP § hádá počasí podle kolene § tells the weather by their knee
+lib28 § runy § věří na znamení § trusts in omens
+lib29 § klepat § klepe na cizí dveře § knocks on doors for fun
+lib30 § cihla § má oblíbený kámen § has a favourite rock
+lib31 § objetS § objímá stromy § hugs trees
+lib32 § prestavet § pořád přestavuje nábytek § keeps moving the furniture
+lib33 § ochutnat § dává na všechno med § puts honey on everything
+lib34 § behat § běhá před snídaní § runs before breakfast
+lib35 § snit § uprostřed věty se zasní § drifts off mid-sentence
+lib36 § zrcadlit § zdraví se se svým odrazem § greets their reflection
+lib37 § vyt § o úplňku vyje § howls at the full moon
+lib38 § hadankyS § nosí s sebou hlavolam § carries a puzzle around
+lib39 § dychat § před spaním zadržuje dech § holds their breath before sleep
+## REAKCE
+objeti § radost,dojeti,vdecnost,uleva k srdce § soucit citlivost § 5 4 § objímá § gives a hug
+smich_ § radost,pobaveni,nadseni k smich § humor hravost § 4 2 § směje se na celé kolo § laughs out loud
+podekovani § vdecnost,dojeti,radost k ruce § uprimnost svedomi § 3 5 § děkuje § says thank you
+oplaceni § vdecnost,radost k dar § velkorysost svedomi § 4 6 § hned to oplácí jídlem § returns the favour with food
+slzy § dojeti,smutek,stesk k kapka § citlivost § 3 1 § má slzy v očích § has tears in their eyes
+poklona_ § pycha,uzas k masky § pozornost humor § 3 2 § se uklání § takes a bow
+chlouba § pycha,nadseni k koruna § pycha § 1 -2 § začíná se vychloubat § starts bragging
+tanecek § nadseni,radost k nota § hravost -stud § 4 3 § tančí na místě § does a little dance
+vykrikV § vztek,vzdor k vykrik § vznetlivost § -5 -4 § křičí zpátky § shouts back
+rana § vztek n pest § vznetlivost dravost § -8 -12 § vrací úder § hits back
+odchodR § vztek,odpor,nuda k dvere § nezavislost -trpelivost § -3 -2 § se otáčí a odchází § turns and walks off
+mlceniR § vztek,stud,podezreni k zakaz § tajemnost trpelivost § -3 -1 § mlčí § says nothing
+pomstaR § vztek,odpor,vzdor k blesk § pomstychtivost § -9 -3 § si to pamatuje § will remember this
+place § smutek,strach,stud k smutek § citlivost -odolnost § -2 2 § se dává do pláče § bursts into tears
+utekR § strach,trapas k sipka § bazlivost § -4 0 § utíká § runs away
+trese § strach,nervozita k oko § bazlivost citlivost § -3 0 § se třese § is trembling
+cervena § stud,trapas k stud § stud § 2 2 § se červená § blushes
+zivani § nuda k spi § pohodli -zvedavost § -1 -2 § zívá § yawns
+otazkaR § zmatek,zvedavost,podezreni k otaznik § zvedavost § 1 1 § se vyptává proč § asks why
+kroutiH § zmatek,pobaveni,odpor k otaznik § poradek § -1 -1 § kroutí hlavou § shakes their head
+prikyvuje § klid,soustred,uleva,nadeje_ k ano § trpelivost pruznost § 3 2 § přikyvuje § nods
+usmevR § klid,pobaveni,nadeje_ k smich § optimismus § 3 3 § se usmívá § smiles
+napad § zvedavost,soustred,nadseni k zarovka § bystrost fantazie § 3 3 § má z toho nápad § gets an idea from it
+vtipR § trapas,pobaveni,zmatek k smich § humor sebejistota § 3 3 § to obrací v žert § turns it into a joke
+pohrdani § odpor,zavist,pycha k zavist § pycha dravost § -4 -4 § ohrnuje nos § turns up their nose
+omluvaR § vina,stud k modlit § svedomi § 5 3 § se omlouvá § apologises
+planR § zavist,podezreni,vzdor k klobouk § tajemnost dravost § -4 -1 § něco chystá § is up to something
+jekR § uzas,strach k hvezda § citlivost § 2 1 § zapomíná zavřít pusu § stands there open-mouthed
+sverujeR § uleva,dojeti,vina k rec § uprimnost § 5 5 § se svěřuje taky § opens up in return
+vyzvaR § vzdor,nadseni,vztek k mece § dravost sebejistota § 0 2 § chce odvetu § demands a rematch
+## POVEST
+rec § s tím je řeč na hodiny § can talk for hours
+dobro § kdo potřebuje pomoct, jde sem § the one to go to for help
+hra § bez toho by tu byla nuda § it would be dull without them
+telo § umí odpočívat i dřít tělo § lives in their body
+hlava § má to v hlavě srovnané § has a good head
+prace § ruce se nezastaví § hands never rest
+laska § srdce na dlani § heart on their sleeve
+moc § chce mít poslední slovo § wants the last word
+lest § radši si hlídej kapsy § better watch your pockets
+nasili § lepší nechodit blízko § best keep your distance
+divne § takhle to nikdo jiný nedělá § nobody else does it like that
+zver § zvířata jdou samy od sebe § animals come on their own
+mista § zná tu každý kout § knows every corner here
+stul § u toho stolu se nikdy nehladoví § nobody goes hungry at that table
+obrad § ví něco, co ostatní ne § knows something others do not
+## PREZ
+zver0 § Vlčí {x:kmotr|kmotra} § Wolf Friend
+zver1 § Chlupaté rukávy § Furry Sleeves
+mista0 § {x:Tulák|Tulačka} § Wanderer
+mista1 § Zelené koleno § Grassy Knee
+stul0 § Plný hrnec § Full Pot
+stul1 § Drobek § Crumb
+obrad0 § {x:Vidoucí|Vidoucí} § Seer
+obrad1 § Kouř z bylin § Herb Smoke
+## SKUP
+zver § tlapa tvor § Zvířata § Animals
+mista § strom kraj § Místa a věci § Places and things
+stul § jidlo chut § Jídlo a pití § Food and drink
+obrad § svicka_ obrad § Obřady § Rituals
+## NAZORY
+odvaha_ § odvaha § courage § Kdo se bojí, ať zůstane doma. § If you are scared, stay home. § Hrdinové umírají první. § Heroes die first.
+dedictvi § dědictví § inheritance § Co po rodičích, to dětem. § What parents had goes to their children. § Každý ať začne od nuly. § Everyone should start from zero.
+deti_ § výchova § upbringing § Děti ať si dělají, co chtějí. § Let children do as they like. § Děti potřebují řád. § Children need order.
+pohreb § mrtví § the dead § S mrtvými se mluví. § One talks to the dead. § Mrtvým je to jedno. § The dead do not care.
+humor_ § žerty § jokes § Smát se dá všemu. § Anything can be laughed at. § Něčemu se nesměje. § Some things are not funny.
+jidlo_ § jídlo § food § Jí se společně. § One eats together. § Každý ať jí ve svém koutě. § Everyone should eat in their own corner.
+piti § pití § drinking § Večer patří korbelu. § Evenings belong to the mug. § Opilý člověk je hloupý člověk. § A drunk is a fool.
+tajnosti § tajemství § secrets § Každý má právo na tajemství. § Everyone may have secrets. § Kdo tají, něco provedl. § Those who hide have done something.
+odpousteni § odpouštění § forgiveness § Druhá šance patří každému. § Everyone gets a second chance. § Jednou stačilo. § Once was enough.
+kraj__ § tenhle kraj § this land § Tady je nejlíp na světě. § This is the best place there is. § Za kopcem je určitě líp. § It must be better over the hill.
+## STRACHY
+klauni § tváře pod maskou § masked faces
+hmyz_ § brouci a pavouci § bugs and spiders
+zapomn § že se na ně zapomene § being forgotten
+usmevu § cizí smích § being laughed at
+odpovedn § rozhodování § having to decide
+prazdno § prázdné domy § empty houses
+odraz § vlastní odraz § their own reflection
+bolesti § bolest § pain
+zmen § změny § change
+zavazku § závazky § commitment

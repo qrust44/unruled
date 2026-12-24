@@ -1,0 +1,133 @@
+# klíč § skupina druh+značky ikona póza|váhy|účinek § česky: tlačítko|co dělá|čí § anglicky: button|doing
+zeptejRadu § rec dk otaznik gesto|zvedavost -tvrdohlavost|v+8-3 w+4 ok:pycha no:zmatek c:uleva § Zeptat se na radu|ptá se na radu|Koho § Ask for advice|asking {y} for advice
+vymluvit § rec dk zakaz gesto|opatrnost vyrecnost|v+4-9 ok:uleva no:vzdor § Rozmluvit nápad|rozmlouvá bláznivý nápad|Komu § Talk out of it|talking {y} out of an idea
+jazykolam § rec dk rec gesto|hravost pamet|v+6-1 ok:pobaveni no:trapas A:hlas+1 § Zkusit jazykolam|zkouší jazykolam|S kým § Try a tongue twister|trying a tongue twister with {y}
+preruset § rec dk vykrik gesto|sebejistota -trpelivost|v-3-9 ok:zmatek no:vztek c:pobaveni § Skákat do řeči|skáče do řeči|Komu § Keep interrupting|interrupting {y}
+septat § rec dk klobouk blizko|tajemnost -hlas|v+7-4 w+3 ok:zvedavost no:podezreni § Pošeptat něco|šeptá něco důležitého|Komu § Whisper something|whispering to {y}
+zpovidat § rec d noviny gesto|zvedavost dravost|v+3-7 ok:pycha no:podezreni a:pamet+1 § Vyslýchat jako novinář|klade otázku za otázkou|Komu § Interview|interviewing {y}
+prorokovatH § rec d mlha gesto|optimismus -opatrnost|v+4-4 ok:nadeje_ no:nervozita § Malovat budoucnost|maluje budoucnost|Komu § Paint the future|painting the future for {y}
+nadavat § rec d vztek gesto|vznetlivost -klidnost|v-9-13 o-2 ok:stud no:vztek c:uleva <20 e:vztek § Vynadat|nadává na celé kolo|Komu § Tell off|telling {y} off
+bezeslov § rec dk mluv_ gesto|hravost vyrecnost|v+6-2 ok:pobaveni no:zmatek § Domlouvat se beze slov|domlouvá se jen rukama|S kým § Talk without words|talking to {y} with hands only
+zpravaSpatna § rec d! smutek gesto|uprimnost svedomi|v+3-9 ok:smutek no:vztek c:uleva § Oznámit špatnou zprávu|oznamuje špatnou zprávu|Komu § Break bad news|breaking bad news to {y}
+smlouvat § rec dk vymena gesto|dravost vyrecnost|v+2-4 ok:pobaveni no:odpor j+1 § Smlouvat o hlouposti|smlouvá o úplné hlouposti|S kým § Haggle over nothing|haggling over nothing with {y}
+mluvitTrp § rec sk rec gesto|podivinstvi sebejistota|c:pobaveni o-1 § Mluvit o sobě ve třetí osobě|mluví o sobě ve třetí osobě § Speak in third person|speaking about themselves in the third person
+samomluva § rec sk mluv_ jde|samota optimismus|c:klid e:osameni § Mluvit pro sebe|mluví pro sebe § Talk to yourself|talking to themselves
+vyrizovat § rec dk svitek mava|vernost velkorysost|v+5-1 ok:dojeti no:podezreni § Vyřídit pozdrav|vyřizuje pozdrav od někoho jiného|Komu § Pass on greetings|passing greetings on to {y}
+sliby_nic § rec d ano gesto|-svedomi vyrecnost|v+5-8 ok:nadeje_ no:podezreni f:slib § Naslibovat hory doly|slibuje hory doly|Komu § Promise the moon|promising {y} the moon
+uklidnit § rec dk list blizko|klidnost soucit|v+9-3 ok:klid no:vzdor f:utes § Uklidnit|uklidňuje|Koho § Calm down|calming {y} down
+provokovat § rec d blesk gesto|dravost -klidnost|v-6-12 ok:vztek no:pobaveni c:pobaveni § Provokovat|provokuje|Koho § Provoke|provoking {y}
+kritizovat § rec dk oko gesto|poradek uprimnost|v-2-8 ok:soustred no:vztek A:poradek+1 § Kritizovat práci|kritizuje cizí práci|Čí § Criticise their work|criticising the work of {y}
+kompliment_ § rec dk smich gesto|pruznost humor|v+7-5 ok:pobaveni no:zmatek § Složit divný kompliment|skládá hodně divný kompliment|Komu § Pay an odd compliment|paying {y} an odd compliment
+usmirit § rec dk vahy gesto|trpelivost klidnost|v+7-4 ok:uleva no:vzdor f:usmir § Usmířit s někým|usmiřuje s nepřítelem|Koho § Make peace between|making peace between {y} and an enemy
+modlitbaZa § rec dk modlit klekne|duchovno soucit|v+6-3 ok:dojeti no:zmatek § Popřát hodně štěstí|přeje hodně štěstí|Komu § Wish good luck|wishing {y} good luck
+pobidnout § dobro dk sipka gesto|optimismus vudcovstvi|v+8-3 ok:nadseni no:nervozita A:sebejistota+1 § Dodat odvahu|dodává odvahu|Komu § Encourage|encouraging {y}
+nakrmitN § dobro dk jidlo klekne|soucit trpelivost|v+12-1 g1 ok:vdecnost no:stud ?jidlo § Přinést polévku do postele|nese polévku až k posteli|Komu § Bring soup to bed|bringing {y} soup in bed
+hlidatDum § dobro d dum hlida|vernost opatrnost|v+8-1 ok:uleva no:podezreni ?m_cizidum § Pohlídat dům|hlídá cizí dům|Komu § Watch their house|watching over the house of {y}
+nauctit § dobro dk kniha gesto|trpelivost bystrost|v+7-2 ok:soustred no:zmatek f:predej § Ukázat, jak se to dělá|ukazuje, jak se to dělá|Komu § Show how it is done|showing {y} how it is done
+drevoDar § dobro dk drevo nese|velkorysost pracovitost|v+11-1 ok:vdecnost no:stud f:drevoD ?drevo § Přinést dřevo na zimu|nese dřevo na zimu|Komu § Bring firewood|bringing {y} firewood
+vratit § dobro d dar mava|svedomi uprimnost|v+12-2 ok:dojeti no:podezreni f:vrat ?vec § Vrátit, co ti nepatří|vrací cizí věc|Komu § Return what is not yours|returning something to {y}
+naslouchatB § dobro dk ruce sedi|soucit trpelivost|v+13-1 w+5 ok:uleva no:smutek f:utes e:dojeti § Podržet za ruku|sedí vedle a drží za ruku|Koho § Hold their hand|holding the hand of {y}
+prekvapit § dobro dk hvezda skace|hravost velkorysost|v+10-3 ok:uzas no:trapas f:prekvap § Připravit překvapení|chystá překvapení|Komu § Plan a surprise|planning a surprise for {y}
+podporit § dobro d vlajka stoj|vernost svedomi|v+9-2 o+1 ok:dojeti no:podezreni § Postavit se vedle|stojí při někom přede všemi|Při kom § Stand beside|standing beside {y} in front of everyone
+odpustek § dobro s! dar poklona|svedomi -hromadeni|c:uleva i+1 o+3 f:rozdat ?zasoba e:vina § Odčinit staré hříchy|rozdává, aby bylo svědomí lehčí § Make amends|giving things away to ease their conscience
+studanka § dobro sk kapka klekne|poradek velkorysost|c:klid o+3 ?m_studna f:studna § Vyčistit okolí studny|čistí okolí studny § Clean around the well|cleaning around the well
+ptaci § dobro sk tlapa mava|soucit samota|c:klid ?jidlo j-1 § Sypat ptákům|sype ptákům § Feed the birds|feeding the birds
+zachranHm § dobro sk lupa klekne|soucit opatrnost|c:dojeti § Zachraňovat brouky z cesty|zachraňuje brouky z cesty § Rescue beetles|rescuing beetles from the path
+pexeso § hra dk oko sedi|pamet soustredeni|v+5-2 ok:pobaveni no:nuda A:pamet+1 f:souboj § Hrát na paměť|hraje hru na paměť|S kým § Play a memory game|playing a memory game with {y}
+bojKohouti § hra dk pest skace|hravost vydrz|v+6-3 ok:pobaveni no:trapas f:souboj § Zápas po jedné noze|zápasí po jedné noze|S kým § One-legged wrestling|wrestling on one leg with {y}
+prasklo § hra dk vykrik plizi|hravost tajemnost|v+5-6 ok:pobaveni no:vztek § Vybafnout|vybafne zpoza rohu|Na koho § Jump out at|jumping out at {y}
+stafeta § hra sk! sipka bezi|vudcovstvi hbitost|c:nadseni f:soutez § Vyhlásit štafetu|vyhlašuje štafetu § Call a relay race|calling a relay race
+hodKlobouk § hra sk klobouk haze|hravost smysly|c:pobaveni a:smysly+1 ?m_strom § Házet kloboukem na větev|hází kloboukem na větev § Ring the branch|throwing a hat at a branch
+houpat § hra sk strom mava|hravost vzruseni|c:radost ?m_strom Z2 § Houpat se na větvi|houpe se na větvi § Swing on a branch|swinging on a branch
+stavetHrad § hra sk lopata klekne|fantazie trpelivost|c:klid ?reka a:fantazie+1 § Stavět hrad z písku|staví hrad z písku § Build a sandcastle|building a sandcastle
+kresliC § hra sk stetec klekne|fantazie pozornost|c:radost o+1 § Kreslit klackem do země|kreslí klackem do země § Draw in the dirt|drawing in the dirt with a stick
+hrajDomin § hra d kostka sedi|soustredeni klidnost|v+5-2 ok:soustred no:nuda f:souboj § Zahrát kameny|hraje kameny|S kým § Play stones|playing stones with {y}
+zavodSneku § hra sk hodiny klekne|trpelivost podivinstvi|c:nadseni § Pořádat závody šneků|pořádá závody šneků § Race snails|racing snails
+zpivatS § hra dk nota gesto|hlas -stud|v+8-4 ok:radost no:trapas u:pisen § Zpívat dvojhlasně|zpívá dvojhlasně|S kým § Sing in harmony|singing in harmony with {y}
+napodobPtaka § hra sk nota gesto|hravost hlas|c:pobaveni § Napodobovat ptáky|napodobuje ptáky § Imitate birds|imitating birds
+prvniApril § hra d smich plizi|hravost -svedomi|v+3-10 ok:zmatek no:vztek c:pobaveni § Napálit|vymýšlí, jak někoho napálit|Koho § Prank|pranking {y}
+pyramida § hra sk! lide cvici|vudcovstvi hravost|c:nadseni f:sbor Z3 § Stavět lidskou pyramidu|staví lidskou pyramidu § Build a human pyramid|building a human pyramid
+zivyObraz § hra sk masky stoj|pozornost klidnost|c:pycha o+1 § Dělat živou sochu|dělá živou sochu § Be a living statue|being a living statue
+klouzat § hra sk hvezda bezi|vzruseni hravost|c:nadseni ?zima Z3 § Klouzat se po ledu|klouže se po ledu § Slide on the ice|sliding on the ice
+snehulak § hra sk mlha klekne|fantazie hravost|c:radost ?zima § Stavět sněhuláka|staví sněhuláka § Build a snowman|building a snowman
+dychat § telo sk list sedi|klidnost soustredeni|c:klid a:klidnost+1 § Dýchat zhluboka|dýchá zhluboka § Breathe deeply|breathing deeply
+bosy § telo sk stopy_ jde|odolnost podivinstvi|c:klid a:odolnost+1 § Chodit bosky|chodí bosky § Walk barefoot|walking barefoot
+slapat § telo s kapka cvici|odolnost sebejistota|c:pycha ?dest a:odolnost+1 § Stát v dešti|stojí v dešti a nehne se § Stand in the rain|standing in the rain
+myt § telo sk kapka uder|poradek -podivinstvi|c:uleva ?reka § Umýt se v řece|myje se v řece § Wash in the river|washing in the river
+spatVenku § telo s mesic lezi|vzruseni pohodli|c:klid s:vyspaly § Vyspat se pod širákem|spí pod širým nebem § Sleep under the stars|sleeping under the open sky
+masirovat § telo d ruce blizko|soucit pohodli|v+7-6 ok:uleva no:stud >10 § Promnout ztuhlá záda|mne ztuhlá záda|Komu § Rub sore shoulders|rubbing the sore shoulders of {y}
+pretahovat § telo dk provaz pozadu|vydrz dravost|v+5-3 ok:nadseni no:vzdor a:vydrz+1 f:souboj § Přetahovat se lanem|přetahuje se lanem|S kým § Play tug of war|playing tug of war with {y}
+paky § telo d pest sedi|vydrz sebejistota|v+5-3 ok:pobaveni no:vzdor f:souboj § Páka|přetlačuje se v páce|S kým § Arm-wrestle|arm-wrestling with {y}
+drzetDech § telo sk hodiny stoj|odolnost tvrdohlavost|c:pycha a:odolnost+1 § Zadržet dech|zadržuje dech § Hold your breath|holding their breath
+jistNaCas § telo dk jidlo sedi|dravost pohodli|v+5-2 ok:pobaveni no:odpor j-1 f:souboj s:prejedeny ?jidlo § Závodit v jedení|závodí v jedení|S kým § Eating contest|having an eating contest with {y}
+postHlad § telo s zakaz sedi|tvrdohlavost svedomi|c:vzdor j+1 a:tvrdohlavost+1 § Odmítat jídlo|odmítá jíst, dokud se něco nezmění § Refuse to eat|refusing to eat until something changes
+oblicej § telo sk zrcadlo_ gesto|hravost -stud|c:pobaveni § Dělat obličeje|dělá obličeje § Pull faces|pulling faces
+lecitS § telo sk nemoc sedi|opatrnost trpelivost|c:uleva f:lecS § Ošetřit se|ošetřuje si, co bolí § Tend to yourself|tending to their aches
+hadankyS § hlava sk otaznik sedi|bystrost tvrdohlavost|c:soustred a:bystrost+1 § Luštit hlavolam|luští hlavolam § Solve a puzzle|solving a puzzle
+hvezdy § hlava sk hvezda lezi|zvedavost klidnost|c:uzas a:fantazie+1 § Pojmenovávat hvězdy|pojmenovává hvězdy § Name the stars|naming the stars
+slovnik § hlava s kniha cte|pamet poradek|c:soustred a:pamet+1 u:kniha § Sepisovat slova|sepisuje slova, která nikdo nezná § Collect words|writing down words nobody knows
+planSveta § hlava s mapa cte|dravost fantazie|c:nadeje_ a:dravost+1 § Kreslit plán osady|kreslí, jak by to tu mohlo vypadat § Draw a town plan|drawing how the place could look
+pocitStromy § hlava sk strom hlida|poradek zvedavost|c:klid ?m_strom § Počítat stromy|počítá stromy § Count trees|counting trees
+opravaH § hlava s kladivo klekne|soustredeni pracovitost|c:soustred a:soustredeni+1 f:nastroj § Vylepšit nástroj|vylepšuje svůj nástroj § Improve a tool|improving their tool
+dopisS § hlava s svitek sedi|svedomi citlivost|c:dojeti e:stesk § Napsat dopis do budoucna|píše dopis do budoucna § Write to the future|writing a letter to the future
+vyrobH § hlava sk micek klekne|hravost bystrost|c:nadseni f:vyrob ?drevo § Vyrobit hračku|vyrábí hračku § Make a toy|making a toy
+predpovedP § hlava sk dest hlida|smysly pamet|c:soustred a:smysly+1 § Hádat počasí|hádá, jak bude § Guess the weather|guessing the weather
+pokus § hlava sk! blesk uder|zvedavost -opatrnost|c:uzas f:pokus § Provést pokus|provádí pochybný pokus § Run an experiment|running a dubious experiment
+znamenka § hlava s krystal klekne|zvedavost trpelivost|c:uzas f:najdi § Třídit kameny|třídí kameny podle barvy § Sort stones|sorting stones by colour
+dejiny § hlava s svitek cte|pamet poradek|c:stesk a:pamet+1 ?m_hrob § Opisovat jména z hrobů|opisuje jména z hrobů § Copy names from graves|copying names from the graves
+ucitDeti § prace s! kniha gesto|trpelivost vyrecnost|c:pycha f:skola § Uspořádat hodinu pro děti|učí děti z okolí § Hold a lesson|teaching the local children
+plot_ § prace s kladivo uder|opatrnost poradek|c:unava ?m_dum d-1 § Zpevnit plot|zpevňuje plot § Reinforce the fence|reinforcing the fence
+uklidDum § prace sk koste zameta|poradek pohodli|c:klid ?m_dum § Vygruntovat doma|gruntuje doma § Clean the house|cleaning the house
+sekatT § prace s srp uder|pracovitost klidnost|c:unava j+1 ?m_dum § Posekat trávu|seká trávu kolem domu § Cut the grass|cutting the grass
+sazetS § prace s! strom kope|optimismus trpelivost|c:nadeje_ o+2 f:strom § Zasadit strom|sází strom § Plant a tree|planting a tree
+kompost § prace s srp micha|trpelivost poradek|c:klid f:hnuj ?dum § Přehazovat kompost|přehazuje kompost § Turn the compost|turning the compost
+nositVodu § prace sk kybl nese|pracovitost velkorysost|c:unava o+3 ?m_studna § Nosit vodu všem|nosí vodu všem kolem § Carry water for all|carrying water for everyone
+vycpat § prace s dum uder|pracovitost opatrnost|c:unava ?m_dum f:strechaS § Utěsnit dům|utěsňuje dům § Seal the house|sealing the house
+uhli § prace s ohen hlida|trpelivost odolnost|c:unava d+2 ?drevo § Pálit uhlí|hlídá milíř § Burn charcoal|tending a charcoal pile
+brigada § prace s! lide mava|vudcovstvi pracovitost|c:nadseni f:brigada § Svolat brigádu|svolává brigádu § Call a work party|calling a work party
+prace2 § prace d! kladivo gesto|dravost nezavislost|v+3-6 ok:soustred no:vzdor f:prace2 § Dohodnout společnou práci|domlouvá společnou práci|S kým § Agree to work together|agreeing on joint work with {y}
+hamstrovat § prace s pytel klekne|hromadeni opatrnost|c:uleva f:zakop ?zasoba § Schovat zásobu na horší časy|schovává zásobu na horší časy § Stash supplies|stashing supplies for bad times
+pohledy § laska dl oko mrka|stud citlivost|v+5-2 ok:nervozita no:zmatek c:nervozita § Vyměňovat si pohledy|vyměňuje si dlouhé pohledy|S kým § Exchange glances|exchanging long glances with {y}
+tanecP § laska dl nota tanci|krasa hravost|v+11-6 ok:radost no:trapas c:nadseni >10 § Vyzvat k pomalému tanci|tančí pomalý tanec|S kým § Ask for a slow dance|slow dancing with {y}
+podHvezdami § laska dl! mesic lezi|citlivost klidnost|v+12-5 w+6 ok:dojeti no:nuda c:uzas >20 § Ležet pod hvězdami|leží pod hvězdami|S kým § Lie under the stars|lying under the stars with {y}
+vyrytS § laska dl! strom uder|vernost podivinstvi|v+9-6 ok:dojeti no:trapas ?m_strom >15 § Vyrýt jména do stromu|ryje dvě jména do stromu|S kým § Carve two names|carving two names into a tree, with {y}
+smirLaska § laska dl srdce poklona|svedomi pruznost|v+15-3 ok:uleva no:vzdor ?par e:vina § Udobřit se|udobřuje se|S kým § Make up|making up with {y}
+snidane § laska dl jidlo nese|soucit velkorysost|v+11-1 g1 ok:dojeti no:stud ?par § Připravit snídani|nese snídani|Komu § Make breakfast|bringing {y} breakfast
+rozhodP § laska dl! zlomene gesto|nezavislost -vernost|v-20-12 ok:smutek no:zmatek c:uleva ?par <-5 f:rozchod § Rozejít se|rozchází se|S kým § Break up|breaking up with {y}
+vyznamPohl § laska dl svitek plizi|tajemnost dravost|v+7-7 ok:zvedavost no:podezreni § Poslat tajný vzkaz|posílá tajný vzkaz|Komu § Send a secret note|sending {y} a secret note
+soutezO § laska dl koruna gesto|dravost pozornost|v+7-9 ok:pobaveni no:odpor o-1 § Předvádět se|předvádí se ze všech sil|Před kým § Try to impress|trying hard to impress {y}
+rada_ § moc s! stul gesto|vudcovstvi trpelivost|c:soustred f:rada § Svolat poradu|svolává poradu § Call a meeting|calling a meeting
+zvykZav § moc s! zvon gesto|vudcovstvi tvrdohlavost|c:pycha f:zvyk § Zavést zvyk|zavádí nový zvyk § Start a custom|starting a new custom
+zvykZrus § moc s! zakaz gesto|vzruseni nezavislost|c:vzdor f:zvykPryc § Zrušit starý zvyk|přesvědčuje lidi, ať na starý zvyk zapomenou § Drop a custom|talking people out of an old custom
+vlajkaV § moc sk vlajka mava|pozornost sebejistota|c:pycha o+1 § Vyvěsit vlastní prapor|mává vlastním praporem § Fly your own banner|waving their own banner
+ukolovat § moc d svitek gesto|vudcovstvi poradek|v-1-8 ok:soustred no:vzdor c:pycha f:rozkaz § Rozdělit úkoly|rozděluje úkoly|Komu § Assign tasks|assigning tasks to {y}
+odmitnout § moc d zakaz stoj|nezavislost tvrdohlavost|v-2-6 ok:uzas no:vztek c:vzdor a:nezavislost+1 § Odmítnout poslušnost|odmítá poslouchat|Koho § Refuse to obey|refusing to obey {y}
+verejneO § moc s! stud poklona|svedomi uprimnost|c:uleva f:pokani e:vina § Přiznat se přede všemi|přiznává chyby přede všemi § Confess in public|confessing in front of everyone
+prevzit § moc sn! koruna poklona|dravost vudcovstvi|c:pycha o-3 f:prevzit § Prohlásit se za hlavu osady|prohlašuje se za hlavu osady § Declare yourself leader|declaring themselves the leader
+vzdatSe § moc s! dvere jde|nezavislost -dravost|c:uleva f:vzdej § Vzdát se vlivu|vzdává se vlivu § Give up influence|giving up their influence
+smlouvaS § moc d! svitek gesto|opatrnost poradek|v+6-4 I+1 i+1 ok:uleva no:podezreni f:kumpani § Uzavřít spojenectví|uzavírá spojenectví|S kým § Form an alliance|forming an alliance with {y}
+falesnyP § lest d dar mava|-svedomi hravost|v+3-12 ok:zmatek no:vztek c:pobaveni § Dát falešný dárek|dává dárek, ve kterém nic není|Komu § Give an empty gift|giving {y} an empty gift
+svestNa § lest d! prst_ gesto|-svedomi opatrnost|v-6-16 ok:vina no:vztek c:nervozita f:krivda § Svést to na druhého|svádí to na druhého|Na koho § Shift the blame|blaming {y}
+vetritZ § lest s pytel plizi|zvedavost -svedomi|c:nervozita f:vetri ?m_cizidum § Nakukovat do cizích oken|nakukuje do cizích oken § Peek through windows|peeking through windows
+krastDr § lest s! drevo plizi|dravost -svedomi|c:nervozita o-5 f:krastDr ?m_cizidum § Vzít cizí dřevo|bere cizí dřevo § Take their wood|taking somebody’s wood
+umluva § lest d klobouk blizko|tajemnost dravost|v+6-6 ok:nervozita no:podezreni f:kumpani § Spolčit se|domlouvá něco tajného|S kým § Conspire|conspiring with {y}
+hratN § lest dk nemoc lezi|-uprimnost hravost|v+3-7 ok:dojeti no:podezreni j+1 § Hrát chudáka|hraje chudáka|Před kým § Play the victim|playing the victim in front of {y}
+padelat § lest s! svitek cte|-svedomi fantazie|c:nervozita f:padelek § Padělat starou listinu|padělá starou listinu § Forge an old document|forging an old document
+prohledat § lest s lupa klekne|zvedavost -opatrnost|c:zvedavost f:najdi ?m_stavba § Prohledat stavbu|prohledává všechny kouty § Search the building|searching every corner
+dvojiHra § lest d masky gesto|-vernost vyrecnost|v+6-14 ok:nadeje_ no:podezreni f:dvojiH § Hrát na obě strany|přikyvuje oběma stranám|S kým § Play both sides|playing both sides with {y}
+krik_ § nasili dn vykrik gesto|vznetlivost -klidnost|v-9-12 o-3 ok:strach no:vztek c:uleva <15 e:vztek § Zařvat do obličeje|řve do obličeje|Komu § Scream at|screaming at {y}
+hazetB § nasili dn kapka haze|vznetlivost hravost|v-8-12 o-2 ok:trapas no:vztek <10 § Házet bláto|hází bláto|Po kom § Throw mud|throwing mud at {y}
+zapasKr § nasili dn! mece skace|dravost pomstychtivost|v-9-14 o-3 ok:strach no:pycha z20 Z15 <0 f:souboj § Vyzvat na férovku|bije se na férovku|S kým § Challenge to a fair fight|having it out with {y}
+obsadit § nasili dn! dvere stoj|dravost -svedomi|v-18-16 o-6 ok:strach no:vztek <0 f:zavri § Zahradit dveře|hradí dveře|Komu § Block their door|blocking the door of {y}
+sekatS § nasili sn! sekera uder|vznetlivost -klidnost|c:uleva o-3 e:vztek f:sekatS ?m_strom § Vybít si vztek na stromě|vybíjí si vztek na stromě § Take it out on a tree|taking it out on a tree
+rozbijS § nasili sn! kladivo uder|vznetlivost -svedomi|c:uleva o-6 e:vztek f:rozbijS ?m_stavba § Poškodit společnou stavbu|mlátí do společné stavby § Damage a building|smashing up a shared building
+vlastniP § divne sk! vlajka stoj|podivinstvi sebejistota|c:pycha o-1 § Vyhlásit vlastní planetu|vyhlašuje, že stojí na vlastní planetě § Found your own planet|declaring this spot their own planet
+prodatSt § divne d slunce gesto|podivinstvi vyrecnost|v+3-3 ok:pobaveni no:zmatek § Nabídnout kus oblohy|nabízí kus oblohy|Komu § Offer a piece of the sky|offering {y} a piece of the sky
+cihla § divne sk kamen nese|podivinstvi vernost|c:dojeti § Venčit kámen|venčí kámen na provázku § Walk a rock|walking a rock on a string
+opakovat § divne dk ozvena_ gesto|hravost podivinstvi|v+1-6 ok:pobaveni no:vztek § Opakovat každé slovo|opakuje každé slovo|Po kom § Repeat every word|repeating every word {y} says
+rychlC § divne sk hodiny bezi|podivinstvi vzruseni|c:nadseni § Zkoušet dohnat včerejšek|zkouší dohnat včerejšek § Chase yesterday|trying to catch up with yesterday
+satyN § divne sk tricko toci|podivinstvi hravost|c:pobaveni f:saty § Nosit všechno naruby|má na sobě všechno naruby § Wear it inside out|wearing everything inside out
+drepL § divne s zarovka hlavou|podivinstvi soustredeni|c:uzas § Čekat na nápad hlavou dolů|čeká na nápad hlavou dolů § Wait for an idea upside down|waiting for an idea upside down
+stredS § divne sk cil klekne|podivinstvi zvedavost|c:uzas o-1 § Hledat střed světa|hledá střed světa § Find the centre of the world|looking for the centre of the world
+neviditelny § divne sk mlha plizi|podivinstvi -pozornost|c:klid s:nevid § Být neviditelný|věří, že ho teď nikdo nevidí § Be invisible|convinced nobody can see them
+soudBrambor § divne s vahy gesto|podivinstvi poradek|c:soustred ?jidlo § Soudit bramboru|vede soud s bramborou § Put a potato on trial|putting a potato on trial

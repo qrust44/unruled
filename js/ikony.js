@@ -98,6 +98,17 @@ const D = {
   ano: '.........|........g|.......gg|......gg.|gg...gg..|.gg.gg...|..ggg....|...g.....|.........',
   kybernet: '....r....|....s....|.sssssss.|.scssscs.|.sssssss.|.skkkkks.|.sssssss.|..ss.ss..|..SS.SS..',
   portal: '....s....|...sss...|...scs...|..ssccS..|..sccBS..|.ssBccSS.|.scccBcS.|sscBcccSS|ggcccccgg',
+  stopy_: '.nn......|nnn......|.nn..nn..|....nnn..|.....nn..|.nn......|nnn......|.nn..nn..|....nnn..',
+  prst_: '.........|......nn.|nnnnnnnn.|nnnnnn...|nnnnn....|.nnnn....|..nnn....|.........|.........',
+  zrcadlo_: '..yyyyy..|.ycccccy.|.ycwcccy.|.ycccccy.|.ycccwcy.|..yyyyy..|....n....|....n....|...nnn...',
+  ozvena_: 'w.......w|.w..w..w.|w..w.w..w|w.w...w.w|w.w...w.w|w..w.w..w|.w..w..w.|w.......w|.........',
+  nuz_: '.......s.|......ss.|.....ss..|....ss...|...ss....|..Ns.....|.nN......|nN.......|.........',
+  houba: '..rrrrr..|.rrwrrrr.|rrrrrrwrr|rwrrrrrrr|RRRRRRRRR|...www...|...wwn...|...wwn...|..wwwwn..',
+  korbel: '.wwwww...|wwwwwww..|yyyyyynnn|yoyoyyn.n|yoyoyyn.n|yoyoyynnn|yoyoyy...|yyyyyy...|.........',
+  svicka_: '....o....|...oyo...|...oyo...|....k....|...www...|...wws...|...wws...|...wws...|..sssss..',
+  kapka_: '....r....|...rrr...|...rrr...|..rirrr..|..rirrr..|.rrirrrr.|.rrrrrrR.|..rrrrR..|...RRR...',
+  mluv_: '.ii...ii.|.ii...ii.|iiii.iiii|iiii.iiii|.iii.iii.|..ii.ii..|.........|.w.w.w.w.|.........',
+  klic_: '.yyy.....|yy.yy....|y...y....|yy.yyyyyy|.yyy..y.y|......y.y|.........|.........|.........',
 };
 export const IKONY = Object.keys(D);
 const mapa = new Map();
