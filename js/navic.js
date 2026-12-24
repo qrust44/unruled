@@ -2,8 +2,9 @@
 import { MW, MH, VODA, TRAVA, SKALA, BROD, MOST, ix, uvnitr, volno, sum } from './krajina.js';
 import * as S from './sim.js';
 import * as Z from './zivot.js';
-import { DOHODY2, HLIDA, JEZDI, PODOBA, DEKO2, POUZIT, VLOHY, VLASTNOSTI, ROZSAH } from './veci.js';
-const DEN = 240, ROK = 24, clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x), blizko = (s, b, r) => S.osad(s).filter((p) => S.vz2(b, p) < r);
+import * as OS from './osudy.js';
+import { VEKR, DOHODY2, HLIDA, JEZDI, PODOBA, DEKO2, POUZIT, VLOHY, VLASTNOSTI, ROZSAH, KRAJU } from './veci.js';
+const DEN = 240, clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x), blizko = (s, b, r) => S.osad(s).filter((p) => S.vz2(b, p) < r);
 const majitele = (s, b) => (b.maj ? [b.maj] : b.spolu || []).map((i) => S.cl(s, i)).filter((p) => p?.role === 'osadnik');
 const stoji = (s, typ) => s.stavby.filter((b) => b.typ === typ && b.hot >= 1);
 export const volneMisto = (s, x, y, r) => { for (let i = 0; i < 90; i++) { const X = clamp(x + (S.rnd(s) - .5) * 2 * r, 1, MW - 2), Y = clamp(y + (S.rnd(s) - .5) * 2 * r, 1, MH - 2); if (volno(s.k, X | 0, Y | 0)) return [X, Y]; } return null; };
@@ -16,9 +17,9 @@ export const zvlastni = (s) => S.rnd(s) < [0, .05, .75][s.nast.obyv ?? 1];
 
 /* ---------- vlohy hráče ---------- */
 export function vloha(s, p, i) {
-  const k = VLOHY[i] || 'nic'; p.vloha = k === 'nic' ? 0 : k; if (k === 'sila') p.si = .98; if (k === 'bohac') { p.jidlo += 45; p.drevo += 45; } if (k === 'poutnik') { p.jidlo = 2; p.drevo = 0; p.od = .95; } if (k === 'zver') for (const t of ['pes', 'kocka', 'kun', 'husa', 'zelva']) Z.novaZver(s, t, p); sedlej(s);
+  const k = VLOHY[i] || 'nic'; p.vloha = k === 'nic' ? 0 : k; if (k === 'sila') p.si = .98; if (k === 'bohac') { p.jidlo += 45; p.drevo += 45; } if (k === 'poutnik') { p.jidlo = 2; p.drevo = 0; p.od = .95; } if (k === 'zver') for (const t of ['pes', 'kocka', 'kun', 'husa', 'zelva']) Z.novaZver(s, t, p); if (k === 'malir') { OS.umi(p, 'obraz', 20); p.mobil = 0; OS.noveDilo(s, p, 'obraz'); } if (k === 'hornik') { OS.umi(p, 'tezba', 20); OS.dejVec(p, 'kamen', 6); OS.dejVec(p, 'kov', 2); } if (k === 'lecitel') OS.umi(p, 'leceni', 20); if (k === 'prorok') OS.umi(p, 'kazani', 20); if (k === 'sberatel') for (const t of ['kamen', 'kov', 'zlato', 'krystal']) OS.dejVec(p, t, 4); if (k === 'telefon') p.mobil = 1; if (k === 'starec') p.nar = S.den(s) - 8 * VEKR; sedlej(s);
 }
-export const rychlost = (p) => (p.jizda ? 1.45 : 1) * (p.vloha === 'nohy' ? 1.35 : 1);
+export const rychlost = (p) => (1.12 - (100 - (p.at?.[1] ?? 50)) / 420) * (p.jizda ? 1.45 : 1) * (p.vloha === 'nohy' ? 1.35 : 1);
 export function sedlej(s) { const J = new Set(s.zver.filter((z) => JEZDI.includes(z.typ)).map((z) => z.maj)); for (const p of s.lide) p.jizda = J.has(p.id) ? 1 : 0; }
 export const hlida = (s, m) => s.zver.some((z) => z.maj === m.id && HLIDA.includes(z.typ));
 export const maDraka = (s, p) => s.zver.some((z) => z.typ === 'drak' && z.maj === p.id);
@@ -75,6 +76,7 @@ export function postoj(s, p, n, T, d) {
   else if (n.typ === 'losy') { d.zrno = p.jidlo < 3 ? -.2 : .02; d.chce = (p.ch - .4) * .4; d.vira = (p.vi - .5) * .35; }
   else if (n.typ === 'barva') { d.nouze = p.dr * .3 - .12; d.vira = (p.vi - .5) * .5; d.chce = -p.od * .12; }
   else if (n.typ === 'mir') { d.spor = Math.min(.35, s.pripady.filter((q) => !q.hot).length * .08); d.vira = (p.vi - .5) * .7; d.strach = (.5 - p.od) * .25; }
+  else OS.postoj(s, p, n, d);
 }
 export function uzavri(s, n, od, pro, nova, malo, T) { if (pro.length < 3) return malo(); nova({ ...(T && sOsobou.includes(n.typ) ? { osoba: T.id } : {}), ...(n.typ === 'barva' ? { barva: clamp(Math.floor(n.barva ?? od.look.saty) || 0, 0, PODOBA.saty[1] - 1) } : {}) }); S.zapis(s, n.typ, { x: T || od, n: pro.length }, 4); }
 // Jeden den dohody. Vrací true, když má skončit.
@@ -94,14 +96,14 @@ export function dohodaDen(s, d, D) {
 export function coNavrhne(s, p, ma, blizkych) {
   if (blizkych < 4 || S.rnd(s) > .3) return null; const L = S.osad(s), u = S.rnd(s), sp = s.pripady.filter((c) => !c.hot).length, hl = L.filter((q) => q.jidlo < 3).length;
   if (hl > 1 && p.jidlo < 8 && !ma('hrnec') && u < .5) return [.5, { typ: 'hrnec' }]; if (sp > 2 && !ma('mir') && u < .6) return [.5, { typ: 'mir' }]; if (p.vi > .5 && !ma('spolek') && u < .2) return [.45, { typ: 'spolek' }]; if (p.dr > .6 && !ma('svatek') && u < .5) return [.42, { typ: 'svatek' }]; if (p.ch > .6 && !ma('losy') && u < .4) return [.42, { typ: 'losy' }]; if (p.dr > .5 && !ma('barva') && u > .93) return [.42, { typ: 'barva' }];
-  if (L.length > 9 && u > .8 && !ma('nacelnik')) { const k = (p.ch > .6 && p.od > .6 ? [p] : L.filter((q) => S.vztah(p, q) > .3 && S.vz2(p, q) < 34 && q.id !== s.ja)).sort((a, b) => S.povest(s, b) - S.povest(s, a))[0]; if (k) return [.46, { typ: 'nacelnik', osoba: k.id }]; } return null;
+  if (L.length > 9 && u > .8 && !ma('nacelnik')) { const k = (p.ch > .6 && p.od > .6 ? [p] : L.filter((q) => S.vztah(p, q) > .3 && S.vz2(p, q) < 34 && q.id !== s.ja)).sort((a, b) => S.povest(s, b) - S.povest(s, a))[0]; if (k) return [.46, { typ: 'nacelnik', osoba: k.id }]; } return OS.navrh(s, p, ma, S.rnd(s));
 }
 
 /* ---------- co může hráč navíc ---------- */
 export function hrac(s, a, p, q) {
   const D = S.den(s), osadnik = q && q.role === 'osadnik' && q !== p;
   switch (a.typ) {
-    case 'vtip': { if (!osadnik) return { ok: false }; if (q.vtDen === D) return { ok: false, uz: 1 }; q.vtDen = D; const ok = S.rnd(s) < .4 + q.dr * .3 + S.vztah(q, p) * .3; S.zmen(q, p, ok ? .1 : -.05); return { ok }; }
+    case 'vtip': { if (!q || q === p || !['osadnik', 'dite'].includes(q.role)) return { ok: false }; if (q.vtDen === D) return { ok: false, uz: 1 }; q.vtDen = D; const ok = S.rnd(s) < .4 + q.dr * .3 + S.vztah(q, p) * .3; S.zmen(q, p, ok ? .1 : -.05); return { ok }; }
     case 'sazka': { if (!osadnik) return { ok: false }; if (q.szDen === D) return { ok: false, uz: 1 }; if (p.jidlo < 5 || q.jidlo < 5 || S.vztah(q, p) < -.35 || q.od + q.ch < .5) return { ok: false, nechce: 1 }; q.szDen = D; const ok = S.rnd(s) < (p.vloha === 'prsty' ? .66 : .5), z = ok ? 1 : -1; p.jidlo += 5 * z; q.jidlo -= 5 * z; S.zmen(q, p, ok ? -.05 : .07); return { ok, hra: 1 }; }
     case 'tajemstvi': { if (!osadnik) return { ok: false }; if (D - (q.tjDen ?? -9) < 5) return { ok: false, uz: 1 }; if (S.vztah(q, p) < .1) return { ok: false }; q.tjDen = D; S.zmen(q, p, .2); if (S.rnd(s) < .5 - q.po * .4) { const z = S.rnd(s) < .5 ? .08 : -.1; blizko(s, q, 22).forEach((r) => { if (r !== p) S.zmen(r, p, z); }); return { ok: true, vyzradil: 1 }; } return { ok: true }; }
     case 'postras': { if (!osadnik) return { ok: false }; if (q.stDen === D) return { ok: false, uz: 1 }; q.stDen = D; const h = S.hod(s), noc = h > .78 || h < .22 || s.nast.tma === 1 || s.tmaDo > s.t, ok = S.rnd(s) + (noc ? .35 : 0) > q.od + .1; if (ok) { S.zmen(q, p, -.12); q.spi = 0; const m = volneMisto(s, q.x, q.y, 9); if (m) S.jdi(s, q, ...m, { typ: 'utek' }); } else S.zmen(q, p, .04); return { ok }; }
@@ -123,6 +125,11 @@ function pouzij(s, p, b, D) {
   else if (b.typ === 'dalekohled') { const v = s.divy.filter((q) => D - q.den > 11).sort((a, c) => S.vz2(a, b) - S.vz2(c, b))[0]; S.vic(p, .02); return { ok: true, div: v ? v.id : 0 }; }
   else if (b.typ === 'balon') { const m = volneMisto(s, s.stred.x, s.stred.y, 34); if (!m) return { ok: false }; pren(s, p, ...m); return { ok: true, let: 1 }; }
   else if (b.typ === 'budka') { const u = Math.floor(S.rnd(s) * 6); if (u === 0) p.jidlo += 2; if (u === 1) S.kupecPrijde(s); return { ok: true, hlas: u }; }
+  else if (b.typ === 'stojan') { if (p.tvDen === D) return { ok: false, uz: 1 }; p.tvDen = D; return { ok: !!OS.noveDilo(s, p, 'obraz') }; }
+  else if (b.typ === 'piano') { if (p.zpDen !== D && (p.zpDen = D)) OS.umi(p, 'pisen'); L.forEach((q) => { if (S.vz2(q, b) < 14) { S.zmen(q, p, .05); n++; } }); }
+  else if (b.typ === 'automat') { if (p.jidlo < 1) return { ok: false }; const u = Math.floor(S.rnd(s) * 5); p.jidlo += [-1, 2, -1, 0, -1][u]; if (u === 3) OS.dejVec(p, 'kov'); if (u === 4) OS.dejVec(p, 'krystal', S.rnd(s) < .3 ? 1 : 0); return { ok: true, autom: u }; }
+  else if (b.typ === 'gril') { if (p.jidlo < 3) return { ok: false }; p.jidlo -= 2; L.forEach((q) => { if (S.vz2(q, b) < 12) { q.jidlo += .5; S.zmen(q, p, .07); n++; } }); }
+  else if (b.typ === 'hamaka') { S.vic(p, .02); if (p.nem) p.nem.sila -= .08; }
   else { const q = L.filter((r) => S.vz2(r, b) < 18).sort((a, c) => S.vz2(a, b) - S.vz2(c, b))[0]; if (!q) return { ok: true, n: 0 }; S.zmen(q, p, .1); S.zmen(p, q, .08); return { ok: true, n: 1, kdo: q.id }; }
   return { ok: true, n };
 }
@@ -149,12 +156,12 @@ export function spust(s, typ) {
     case 'prohoz': { if (L.length < 2) return false; const V = L.map((p) => ['ch', 'po', 'od', 'dr', 'si', 'vi', 'vi0'].map((k) => p[k])); L.forEach((p, i) => ['ch', 'po', 'od', 'dr', 'si', 'vi', 'vi0'].forEach((k, j) => { p[k] = V[(i + 1) % L.length][j]; })); break; }
     case 'klon': { const p = S.kus(s, L); return !!p && !!zdvoj(s, p); }
     case 'omlazeni': vsem((p) => { p.nar = D - Math.floor(S.rnd(s) * 20); if (p.look.vlasy === 6) p.look = { ...p.look, vlasy: Math.floor(S.rnd(s) * 6) }; }); break;
-    case 'staroba': if (s.nast.vek === 2) return false; vsem((p) => { p.nar = D - Math.floor((8.6 + S.rnd(s) * 3) * ROK / (s.nast.vek === 0 ? 2.2 : 1)); }); break;
+    case 'staroba': if (s.nast.vek === 2) return false; vsem((p) => { p.nar = D - Math.floor((8.6 + S.rnd(s) * 3) * VEKR / (s.nast.vek === 0 ? 2.2 : 1)); }); break;
     case 'miminka': { let n = 0; for (const p of L) { const q = p.par && S.cl(s, p.par); if (!q || p.id > q.id || s.lide.length >= (s.strop || 80) + 12) continue; for (let i = 0; i < 1 + (S.rnd(s) < .4); i++) if (Z.narod(s, p, q)) n++; } return n > 0; }
     case 'stehovani': { const O = s.domy.filter((d) => d.maj && d.hot >= 1); if (O.length < 2) return false; const M = new Map(O.map((d, i) => [d.id, O[(i + 1) % O.length].id])), N = O.map((d, i) => O[(i + O.length - 1) % O.length].maj); O.forEach((d, i) => { d.maj = N[i]; s.zmena.add(d); }); s.lide.forEach((p) => { if (M.has(p.dum)) p.dum = M.get(p.dum); if (M.has(p.doma)) p.doma = M.get(p.doma); }); break; }
     case 'prevleky': vsem((p) => { const V = S.nahodnyVzhled(() => S.rnd(s), p.look.z); p.look = { ...p.look, saty: V.saty, kalhoty: V.kalhoty, klobouk: Math.floor(S.rnd(s) * PODOBA.klobouk[0]), dopl: Math.floor(S.rnd(s) * PODOBA.dopl[0]), vzor: Math.floor(S.rnd(s) * PODOBA.vzor[0]), sukne: Math.floor(S.rnd(s) * 4) }; }); break;
     case 'bezDohod': { const n = s.dohody.length; if (!n) return false; s.dohody = []; S.zapis(s, typ, { n, ...uz }, 5); return true; }
-    default: return null;
+    default: return OS.spust(s, typ);
   } S.zapis(s, typ, uz, 5); return true;
 }
 // Kdo po zemětřesení, větru nebo malování stojí ve zdi, popojde vedle.
@@ -169,21 +176,22 @@ export function kouzlo(s, p, k) {
   switch (k) {
     case 'nasyt': p.jidlo += 20; p.drevo += 20; p.hlad = 0; return true;
     case 'vyhladov': p.jidlo = 0; p.drevo = 0; return true;
-    case 'uzdrav': if (!p.nem) return Z.onemocni(s, p, .5); p.nem = null; p.imun = D + 30; return true;
+    case 'uzdrav': if (!p.nem) return Z.onemocni(s, p, .5); p.nem = null; p.nem2 = []; p.imun = D + 8; return true;
     case 'omladni': if (!O) return false; p.nar = D; if (p.look.vlasy === 6) p.look = { ...p.look, vlasy: 1 }; return true;
-    case 'zestarni': if (p.role === 'dite') { Z.vyrost(s, p); return true; } if (!O || s.nast.vek === 2) return false; p.nar -= 3 * ROK; return true;
+    case 'zestarni': if (p.role === 'dite') { Z.vyrost(s, p); return true; } if (!O || s.nast.vek === 2) return false; p.nar -= 3 * VEKR; return true;
     case 'zdvoj': return O && !!zdvoj(s, p);
     case 'podoba': { const V = S.nahodnyVzhled(() => S.rnd(s), p.look.z); p.look = { ...V, hlava: Math.floor(S.rnd(s) * PODOBA.hlava[0]), dopl: Math.floor(S.rnd(s) * PODOBA.dopl[0]), klobouk: Math.floor(S.rnd(s) * PODOBA.klobouk[0]) }; return true; }
     case 'teleport': { const m = volneMisto(s, MW / 2, MH / 2, MW / 2 - 4); if (!m) return false; pren(s, p, ...m); return true; }
     case 'vtel': if (!O || p.id === s.ja) return false; s.ja = p.id; s.odchod = null; s.karty = []; s.hrajeSe = 1; return true;
     case 'zmiz': if (!O) return false; { const J = p.id === s.ja; Z.osir(s, p, false); S.uklid(s, p); S.odstran(s, p); if (J) s.odchod = { jak: 'svet', den: D, jm: p.jm }; S.zapis(s, 'zmizel', { x: p }, 4); } return true;
-  } return false;
+    default: return !!OS.kouzlo(s, p, k);
+  }
 }
 
 /* ---------- malování krajiny ---------- */
 // Změny proti krajině ze semínka se ukládají zvlášť: { číslo políčka: [terén, kraj] }.
 export function maluj(s, co, x, y, r = 1) {
-  x = Math.floor(x); y = Math.floor(y); r = clamp(Math.floor(r) || 0, 0, 6); let n = 0; const k = s.k, tern = { trava: TRAVA, voda: VODA, skala: SKALA }[co], kr = /^kraj[0-7]$/.test(co) ? +co[4] : -1; if (tern === undefined && kr < 0 && !['les', 'holina'].includes(co)) return 0;
+  x = Math.floor(x); y = Math.floor(y); r = clamp(Math.floor(r) || 0, 0, 6); let n = 0; const k = s.k, tern = { trava: TRAVA, voda: VODA, skala: SKALA }[co], kr = /^kraj\d+$/.test(co) && +co.slice(4) < KRAJU ? +co.slice(4) : -1; if (tern === undefined && kr < 0 && !['les', 'holina'].includes(co)) return 0;
   s.upr ||= {}; const lide = new Set([...s.lide, ...s.zver].map((p) => ix(p.x | 0, p.y | 0))), mosty = new Set(s.stavby.filter((b) => b.typ === 'most').flatMap((b) => b.dl)), hr = new Set(s.hroby.map((h) => ix(h.x, h.y))), okoli = new Set();
   for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) { const X = x + a, Y = y + b; if (a * a + b * b > r * r + .5 || !uvnitr(X, Y)) continue; const i = ix(X, Y);
     if (kr >= 0) { if (k.kraj[i] === kr) continue; k.kraj[i] = kr; s.upr[i] = [s.upr[i]?.[0] ?? -1, kr]; }
@@ -196,4 +204,4 @@ export function maluj(s, co, x, y, r = 1) {
 }
 export function dopln(s) { s.nast = { ...S.VYCHOZI, ...s.nast }; if (s.upr && typeof s.upr === 'object') for (const i in s.upr) { const [t, k] = s.upr[i]; if (t >= 0) s.k.ter[i] = t; if (k >= 0) s.k.kraj[i] = k; } }
 export function meze(nast) { const o = { ...S.VYCHOZI }; for (const k in ROZSAH) if (Number.isInteger(nast?.[k]) && nast[k] >= 0 && nast[k] <= ROZSAH[k]) o[k] = nast[k]; return o; }
-export function oprav(s) { if (s.upr !== undefined) { const o = {}; if (s.upr && typeof s.upr === 'object') for (const i in s.upr) { const v = s.upr[i], n = +i; if (Number.isInteger(n) && n >= 0 && n < MW * MH && Array.isArray(v) && [-1, TRAVA, VODA, BROD, SKALA].includes(v[0]) && Number.isInteger(v[1]) && v[1] >= -1 && v[1] < 8) o[n] = [v[0], v[1]]; } s.upr = o; } s.nast = meze(s.nast); for (const p of s.lide) p.look = srovnej(p.look); for (const k of ['tmaDo', 'mrazDo']) if (s[k] !== undefined && !Number.isFinite(s[k])) delete s[k]; for (const k of ['ufo', 'meteor', 'lod']) if (s[k] && !(Number.isFinite(s[k].t) && Number.isFinite(s[k].y))) delete s[k]; }
+export function oprav(s) { if (s.upr !== undefined) { const o = {}; if (s.upr && typeof s.upr === 'object') for (const i in s.upr) { const v = s.upr[i], n = +i; if (Number.isInteger(n) && n >= 0 && n < MW * MH && Array.isArray(v) && [-1, TRAVA, VODA, BROD, SKALA].includes(v[0]) && Number.isInteger(v[1]) && v[1] >= -1 && v[1] < KRAJU) o[n] = [v[0], v[1]]; } s.upr = o; } s.nast = meze(s.nast); for (const p of s.lide) p.look = srovnej(p.look); for (const k of ['tmaDo', 'mrazDo']) if (s[k] !== undefined && !Number.isFinite(s[k])) delete s[k]; for (const k of ['ufo', 'meteor', 'lod']) if (s[k] && !(Number.isFinite(s[k].t) && Number.isFinite(s[k].y))) delete s[k]; }

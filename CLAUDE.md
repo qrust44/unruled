@@ -8,8 +8,13 @@
 - Podpora: „♥ Support me“ / „♥ Podpoř mě“, Buy Me a Coffee vždy první. V patičce „Made by Hrot and Claude“, verze, stav a odkaz na GitHub.
 - Při změně souborů zvednout verzi (viz README) a spustit `npm test`.
 - **Vzhled:** temné, ručně kreslené pixely, tmavé obrysy, v noci svítí jen okna, ohně a pár podivností. Krajina je pestrá: louka, vřesoviště, lávová pole, horké prameny, mokřad, rudé skály, duny, světélkující les. Míchají se různé doby i divné věci (srub vedle vagonu, skleník, větrná turbína, kostra obra, stroj v zemi), středověk je jen jedna z přísad. Nic přeslazeného. Žádná skutečná vlajka ani státní symboly.
-- Nové kresby patří do `js/kresby.js` a `js/kresby2.js`, seznamy všeho, z čeho se dá vybírat, do `js/veci.js`, nové texty do `js/texty2.js`.
+- Nové kresby patří do `js/kresby3.js`, malé ikony do `js/ikony.js`, živé kreslení do `js/zive.js`, seznamy všeho, z čeho se dá vybírat, do `js/veci.js`, nové děje do `js/osudy.js`, nové texty do `js/texty4.js`, vlastnosti, rysy a činy do `js/povahy.js`.
 - Pravidla hry popisují jen vlastní text, žádné zdroje ani odkazy na výzkum.
 - Každá nová věc musí projít `test/extremy.mjs` (krajní světy, všechno naráz, nesmyslné vstupy, uložení uprostřed děje).
 - Co hráč upravuje nebo s kým jedná, zůstává při posouvání vidět: náhled vedle voleb, jméno a zprávy v pevném záhlaví okna.
-- Logo (`nastroje/logo.py`) a ikona (`nastroje/ikony.py`) se kreslí skriptem, ručně se neupravují. Nápis je z broušeného šedozeleného kamene rovnou na tmavém panelu, nikdy na světlém pruhu: ne zlatý, ne královský, ne oprýskaný. Ikona zůstává hrubá, mřížka 32×32 s velkými plochami.
+- Logo (`nastroje/logo.py`) a ikona (`nastroje/ikony.py`) se kreslí skriptem, ručně se neupravují. Nápis je z broušeného šedozeleného kamene rovnou na tmavém panelu, nikdy na světlém pruhu: ne zlatý, ne královský, ne oprýskaný. Ikona je konečná: trojúhelníková kamenná brána s tyrkysovým vírem, stojí v trávě bez kamene dole, má volný okraj a žádné částice.
+- **Svět nemá jiná pravidla než ta nastavená.** Rok má 100 dní. Lidem se nic nezakazuje: nevěra, násilí i práce dětí se stát můžou a nemusí. Majetek existuje, ale nikdo ho nemusí respektovat. Duševní vlastnictví není. Instituce vznikají samy a jejich lidé jsou lidé jako ostatní.
+- Peníze jako mechanika ve hře nejsou.
+- Vztahy, námluvy a nevěra jen mezi dospělými (`role === 'osadnik'`). Děti nejsou nikdy součástí ničeho milostného ani cílem vraždy. Násilí bez krvavých detailů.
+- Každý čin patří do skupiny (`SKUPINY`) a ta určuje barvu na tlačítku, ve zprávě i nad hlavou. Nový čin potřebuje text, ikonu, postoj a musí projít `test/ciny.mjs`.
+- **Přehlednost:** co kdo dělá, je vidět i uvnitř domu. Barva a ikona tlačítka mají význam, každé kliknutí je vidět, návrh na první pohled říká kdo, proti komu a co se stane.

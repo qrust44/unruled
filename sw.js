@@ -1,7 +1,7 @@
 /* Unruled offline copy. Every version keeps its own complete set of files, so old and new modules never mix.
    Bump V together with version.json and js/texty.js; tools check it (node nastroje/kontrola.mjs). */
-const V = "unruled-0.8.0";
-const CORE = ["./", "unruled.css", "manifest.webmanifest", "manifest.cs.webmanifest", "js/app.js", "js/sim.js", "js/zivot.js", "js/krajina.js", "js/svet.js", "js/kresby.js", "js/kresby2.js", "js/veci.js", "js/navic.js", "js/texty.js", "js/texty2.js",
+const V = "unruled-1.1.0";
+const CORE = ["./", "unruled.css", "manifest.webmanifest", "manifest.cs.webmanifest", "js/app.js", "js/sim.js", "js/zivot.js", "js/krajina.js", "js/svet.js", "js/kresby.js", "js/kresby2.js", "js/veci.js", "js/navic.js", "js/texty.js", "js/texty2.js", "js/texty3.js", "js/texty4.js", "js/povahy.js", "js/ciny.js", "js/okna.js", "js/kresby3.js", "js/osudy.js", "js/ikony.js", "js/zive.js",
   "pisma/unruled.woff2", "pisma/alegreya-sans-latin-500-normal.woff2", "pisma/alegreya-sans-latin-500-italic.woff2", "pisma/alegreya-sans-latin-800-normal.woff2", "pisma/alegreya-sans-latin-ext-500-normal.woff2", "pisma/alegreya-sans-latin-ext-500-italic.woff2", "pisma/alegreya-sans-latin-ext-800-normal.woff2",
   "icons/favicon.svg", "icons/logo.svg", "icons/favicon-32.png", "icons/favicon-64.png", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });

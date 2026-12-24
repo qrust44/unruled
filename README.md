@@ -4,7 +4,7 @@ Pixelartové pískoviště v prohlížeči: osada, kde nikdo nevládne. Hráč j
 
 Hra nic neobhajuje a nemá skóre. Každý způsob soužití v ní může vyjít i selhat. Předpoklady modelu jdou na začátku změnit a hra otevřeně píše, co neumí.
 
-**Stav:** ve vývoji, verze 0.8.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
+**Stav:** verze 1.1.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
 **Adresa:** https://unruled.hrot.org/
 
 ## Spuštění
@@ -22,14 +22,20 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/krajina.js` | terén ze semínka a hledání cesty |
 | `js/veci.js` | seznamy: stavby, drobnosti, zvířata, dohody, zásahy, nastavení světa |
 | `js/navic.js` | co dělají stavby a dohody z verze 0.8, zásahy, úpravy krajiny a lidí |
+| `js/osudy.js` | verze 1.0: umění a díla, nevěra, násilí, zabírání cizích věcí, dětská práce, instituce, přetahování o počasí |
+| `js/povahy.js` | data verze 1.1: vlastnosti, rysy, pocity, názory, strachy, sny, věci, pouta, party a všech 205 činů |
+| `js/ciny.js` | povahy v pohybu: kdo co udělá, jak to dopadne a co po tom zůstane |
+| `js/okna.js` | okna Jaký kdo je, Co všechno jde udělat a výběr rysů |
 | `js/svet.js` | kreslení světa a postav |
-| `js/kresby.js`, `js/kresby2.js` | kresby krajů, domů, staveb, hlav, doplňků, zvířat a divů |
+| `js/kresby.js`, `js/kresby2.js`, `js/kresby3.js` | kresby krajů, domů, staveb, hlav, doplňků, zvířat a divů |
+| `js/zive.js` | co kdo právě dělá, kdo je uvnitř, pocity nad hlavou, kliknutí, polární záře, povodeň, mlha. Jen kreslí |
+| `js/ikony.js` | malé ikony 9×9 |
 | `js/app.js` | okna a ovládání |
-| `js/texty.js`, `js/texty2.js` | všechny texty `[česky, anglicky]` |
+| `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js` | všechny texty `[česky, anglicky]` |
 | `nastroje/` | písmo, logo, ikony, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, rodinu, krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
+`npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spustit `node nastroje/kontrola.mjs`.

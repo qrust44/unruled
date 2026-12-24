@@ -1,20 +1,22 @@
 // Unruled – rodiny, věk, nemoci, zvířata, dluhy, ozdoby a rány zvenku. Napojeno na sim.js, stejná náhoda, stejný JSON stav.
 import { MW, MH, VODA, TRAVA, ix, uvnitr, volno, vedle } from './krajina.js';
 import * as S from './sim.js';
-import { DEKO2, ZVER2, DIVY2, DOMA2, ZASAHY2, HLIDA } from './veci.js';
+import { VEKR, DEKO2, ZVER2, DIVY2, DOMA2, ZASAHY2, HLIDA, NEMOCI } from './veci.js';
 import * as NV from './navic.js';
-const { DEN, ROK } = { DEN: 240, ROK: 24 }, clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+import * as O from './osudy.js';
+import * as C from './ciny.js';
+const DEN = 240, clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const DEKO = ['kvetiny', 'lavicka', 'lucerna', 'strasak', 'ohen', 'cedule', 'socha', 'lampiony', 'neon', 'houpacka', 'fontana', 'robot', ...Object.keys(DEKO2)];
 // Jak daleko je v noci vidět na zloděje.
-export const SVITI = { lucerna: 7, lampiony: 7, neon: 8, vetrnik: 15, plamenak: 9, akvarium: 5, svatyne: 7, herna: 9, brana: 12, majak: 26 };
+export const SVITI = { lucerna: 7, lampiony: 7, neon: 8, vetrnik: 15, plamenak: 9, akvarium: 5, svatyne: 7, herna: 9, brana: 12, majak: 26, automat: 8, semafor: 6, gril: 5, fotokomora: 5, sapito: 14, nadrazi: 12 };
 export const ZVER = { slepice: { cena: 6, dava: .3, maso: 2, pase: 0 }, koza: { cena: 10, dava: .75, maso: 5, pase: 1 }, ovce: { cena: 9, dava: .65, maso: 6, pase: 1 }, lama: { cena: 14, dava: 1.1, maso: 7, pase: 1 }, krava: { cena: 18, dava: 1.5, maso: 10, pase: 2 }, pes: { cena: 8, dava: -.2, maso: 0, pase: 0 }, ...ZVER2 };
 export const ZASAHY = ['dest', 'sucho', 'hojnost', 'prichozi', 'skupina', 'kupec', 'muzikant', 'boure', 'povoden', 'pozar', 'nemoc', 'vlci', 'lupici', 'vyberci', 'meteor', 'vzducholod', 'otresy', 'stroj', ...ZASAHY2];
 
 /* ---------- věk a rodina ---------- */
-export const vek = (s, p) => (S.den(s) - (p.nar ?? S.den(s))) / ROK * [2.2, 1, 0][s.nast.vek]; // roky od dospělosti
+export const vek = (s, p) => (S.den(s) - (p.nar ?? S.den(s))) / VEKR * [2.2, 1, 0][s.nast.vek]; // roky od dospělosti
 export const stary = (s, p) => vek(s, p) > 9;
 export const deti = (s, p) => s.lide.filter((q) => q.rodic?.includes(p.id));
-const pribuzni = (a, b) => a.rodic?.includes(b.id) || b.rodic?.includes(a.id) || a.rodic && b.rodic && a.rodic.some((i) => b.rodic.includes(i));
+export const pribuzni = (a, b) => a.rodic?.includes(b.id) || b.rodic?.includes(a.id) || a.rodic && b.rodic && a.rodic.some((i) => b.rodic.includes(i));
 export const muze = (s, p, q) => p !== q && q.role === 'osadnik' && !p.par && !q.par && !pribuzni(p, q);
 // Kdo zůstává v domě, když jeho majitel zmizí.
 export function predejDum(s, p, d) { const q = s.lide.find((r) => r !== p && r.role === 'osadnik' && r.dum === d.id); if (!q) return false; d.maj = q.id; s.zmena.add(d); return true; }
@@ -26,38 +28,50 @@ export function spoj(s, p, q) {
 export function rozejdi(s, p) { const q = S.cl(s, p.par); p.par = 0; if (!q) return; q.par = 0; S.zmen(p, q, -.35); S.zmen(q, p, -.45); const d = S.dumOf(s, p); if (d && q.dum === p.dum) (d.maj === p.id ? q : p).dum = 0; S.zapis(s, 'rozchod', { x: p, y: q }, 3); }
 export function narod(s, p, q) {
   const d = S.dumOf(s, p) || S.dumOf(s, q); if (!d || d.hot < 1 || s.lide.length >= (s.strop || 80) + 40) return null; const [x, y] = S.dvere(d), c = S.clovek(s, x, y, { role: 'dite', jidlo: 0, drevo: 0 }), m = () => (S.rnd(s) < .5 ? p : q);
-  c.look = { ...c.look, plet: m().look.plet, vlasy: m().look.vlasy === 6 ? c.look.vlasy : m().look.vlasy, vousy: 0, klobouk: 0, hlava: m().look.hlava || 0, dopl: 0 }; for (const k of ['ch', 'po', 'od', 'dr', 'si']) c[k] = clamp(((p[k] + q[k]) / 2 + c[k]) / 2, .03, .97); c.rodic = [p.id, q.id]; c.doma = d.id; c.roste = S.den(s) + ROK * 2; S.reindex(s); for (const r of [p, q]) { S.zmen(r, c, .8); S.zmen(c, r, .8); }
+  c.look = { ...c.look, plet: m().look.plet, vlasy: m().look.vlasy === 6 ? c.look.vlasy : m().look.vlasy, vousy: 0, klobouk: 0, hlava: m().look.hlava || 0, dopl: 0 }; for (const k of ['ch', 'po', 'od', 'dr', 'si']) c[k] = clamp(((p[k] + q[k]) / 2 + c[k]) / 2, .03, .97); c.rodic = [p.id, q.id]; C.novaPovaha(s, c, { rodic: [p, q] }); c.doma = d.id; c.roste = S.den(s) + VEKR * 2; S.reindex(s); for (const r of [p, q]) { S.zmen(r, c, .8); S.zmen(c, r, .8); }
+  const ma = p.look.z === 1 ? p : q, mi = ma.mil && ma.par && S.cl(s, ma.mil); if (mi && mi.look.z === 0 && S.rnd(s) < .4) { c.prav = mi.id; c.look = { ...c.look, plet: mi.look.plet, vlasy: mi.look.vlasy === 6 ? c.look.vlasy : mi.look.vlasy, hlava: mi.look.hlava || 0 }; }
   S.zapis(s, 'narodil', { x: c, y: p, z: q }, 4); return c;
 }
-export function vyrost(s, c) { c.role = 'osadnik'; c.nar = S.den(s); c.prisel = S.den(s); c.jidlo = Math.max(c.jidlo, 5); c.drevo = 3; c.dum = 0; c.doma = 0; c.co = null; c.kam = null; c.cek = 3; c.spi = 0; c.vi0 = c.vi; for (const i of c.rodic || []) { const r = S.cl(s, i); if (r && r.role === 'osadnik') { const n = Math.min(4, r.jidlo * .3), w = Math.min(5, r.drevo * .4); r.jidlo -= n; c.jidlo += n; r.drevo -= w; c.drevo += w; } } S.zapis(s, 'dospel', { x: c }, 3); }
+export function vyrost(s, c) { if (c.pt) C.zParty(s, c); c.role = 'osadnik'; c.nar = S.den(s); c.prisel = S.den(s); c.jidlo = Math.max(c.jidlo, 5); c.drevo = 3; c.dum = 0; c.doma = 0; c.co = null; c.kam = null; c.cek = 3; c.spi = 0; c.vi0 = c.vi; for (const i of c.rodic || []) { const r = S.cl(s, i); if (r && r.role === 'osadnik') { const n = Math.min(4, r.jidlo * .3), w = Math.min(5, r.drevo * .4); r.jidlo -= n; c.jidlo += n; r.drevo -= w; c.drevo += w; } } S.zapis(s, 'dospel', { x: c }, 3); }
 // Co bude s dětmi, když rodič odejde nebo umře.
 export function osir(s, p, umrel) {
   for (const c of deti(s, p)) { if (c.role !== 'dite') continue; const dr = c.rodic.map((i) => S.cl(s, i)).find((r) => r && r !== p && r.role === 'osadnik'); if (dr) { c.doma = dr.dum; continue; }
     const uj = umrel && S.osad(s).filter((r) => r !== p && r.id !== s.ja && r.dum && r.jidlo > 4 && r.dr + S.vztah(r, p) > .6).sort((a, b) => S.vztah(b, p) + b.dr - S.vztah(a, p) - a.dr)[0]; if (uj) { c.rodic = [uj.id]; c.doma = uj.dum; S.zmen(uj, c, .5); S.zmen(c, uj, .4); S.zapis(s, 'ujal', { x: uj, y: c }, 4); continue; }
-    if (umrel && (p.id === s.ja || c.roste - S.den(s) < ROK)) { vyrost(s, c); continue; } c.role = 'odchozi'; c.spi = 0; c.co = null; c.kam = null; if (!S.jdi(s, c, c.x < MW / 2 ? .5 : MW - .5, c.y, { typ: 'pryc' })) S.odstran(s, c); }
+    if (umrel && (p.id === s.ja || c.roste - S.den(s) < VEKR)) { vyrost(s, c); continue; } c.role = 'odchozi'; c.spi = 0; c.co = null; c.kam = null; if (!S.jdi(s, c, c.x < MW / 2 ? .5 : MW - .5, c.y, { typ: 'pryc' })) S.odstran(s, c); }
 }
 export function zemri(s, p, jak) {
   const hr = p.id === s.ja, D = S.den(s); S.zapis(s, 'zemrel', { x: p, jak }, 5); s.hroby.push({ x: clamp(Math.round(p.x + (S.rnd(s) - .5) * 8), 1, MW - 2), y: clamp(Math.round(p.y + 2 + S.rnd(s) * 3), 1, MH - 2), jm: p.jm, z: p.look.z, rok: S.rok(s) }); const H = s.hroby[s.hroby.length - 1]; for (let i = 0; i < 40 && !S.lzeSadit(s, H.x, H.y); i++) { H.x = clamp(H.x + Math.floor(S.rnd(s) * 7) - 3, 1, MW - 2); H.y = clamp(H.y + Math.floor(S.rnd(s) * 7) - 3, 1, MH - 2); } if (s.hroby.length > 60) s.hroby.shift(); s.poc.umrel = (s.poc.umrel || 0) + 1;
-  const d = deti(s, p), V = [S.cl(s, p.par), ...d].filter((q) => q && q.role === 'osadnik'); if (V[0]) { V[0].jidlo += p.jidlo; V[0].drevo += p.drevo; s.zver.forEach((z) => { if (z.maj === p.id) z.maj = V[0].id; }); const dm = S.dumOf(s, p); if (dm && dm.maj === p.id && !V[0].dum) { V[0].dum = dm.id; } } for (const q of S.osad(s)) if (S.vztah(q, p) > .4) q.vi = clamp(q.vi - .02);
+  const d = deti(s, p), V = [S.cl(s, p.par), ...d].filter((q) => q && q.role === 'osadnik'); if (V[0]) { V[0].jidlo += p.jidlo; V[0].drevo += p.drevo; for (const k in p.veci || {}) O.dejVec(V[0], k, p.veci[k]); s.dila.forEach((r) => { if (r.maj === p.id) r.maj = V[0].id; }); s.zver.forEach((z) => { if (z.maj === p.id) z.maj = V[0].id; }); const dm = S.dumOf(s, p); if (dm && dm.maj === p.id && !V[0].dum) { V[0].dum = dm.id; } } for (const q of S.osad(s)) if (S.vztah(q, p) > .4) q.vi = clamp(q.vi - .02);
   const ids = d.map((q) => q.id); osir(s, p, true); S.uklid(s, p); S.odstran(s, p); if (hr) s.odchod = { jak, den: D, jm: p.jm, umrel: 1, deti: ids.filter((i) => S.cl(s, i)?.role === 'osadnik' || S.cl(s, i)?.role === 'dite') };
 }
 // Hrát dál za vlastní dítě.
 export function prevezmi(s, id) { const c = S.cl(s, id); if (s.ja || !c || !['osadnik', 'dite'].includes(c.role)) return false; if (c.role === 'dite') vyrost(s, c); s.ja = c.id; s.odchod = null; s.karty = []; return true; }
 export function dite(s, p) { // den dítěte: dům, okolí, ostatní děti
   const h = S.hod(s), d = s.didx.get(p.doma); p.spi = 0; if (h > .8 || h < .24) { if (!d) { p.spi = 1; p.cek = 10; return; } const [x, y] = S.dvere(d); if (Math.hypot(p.x - x, p.y - y) > .6) { S.jdi(s, p, x, y); p.cek = 1; } else { p.spi = 1; p.cek = 10; } return; }
+  if (C.detsky(s, p) || O.detskyNapad(s, p)) return;
   const K = s.lide.filter((q) => q !== p && q.role === 'dite' && S.vz2(p, q) < 22), k = K.length && S.rnd(s) < .5 ? S.kus(s, K) : null, c = k || (d ? { x: d.x + 1.5, y: d.y + 3 } : s.stred); if (k && S.vz2(p, k) < 3) { S.zmen(p, k, .03); S.zmen(k, p, .03); } S.jdi(s, p, c.x + (S.rnd(s) - .5) * 7, c.y + S.rnd(s) * 4, null, 0); p.cek = 5 + Math.floor(S.rnd(s) * 12);
 }
 
 /* ---------- nemoc ---------- */
-export function onemocni(s, p, sila = .35) { if (p.nem || p.imun > S.den(s) || p.role !== 'osadnik') return false; p.nem = { od: S.den(s), sila }; if (p.id === s.ja) s.karty.push({ typ: 'nemoc', den: S.den(s) }); return true; }
-export function lezi(s, p) { if (!p.nem || p.nem.sila < .3 || p.id === s.ja && !p.nem.klid || S.rnd(s) < .35) return false; const h = S.hod(s); if (h > .74 || h < .22) return false; S.spat(s, p); if (!p.kam) p.cek = 22; return true; }
+// Nemocí je víc druhů a jeden člověk jich může mít několik naráz. p.nem je ta nejhorší, ostatní jsou v p.nem2.
+const nemociP = (p) => [p.nem, ...(p.nem2 || [])].filter(Boolean), srovnejN = (p, L) => { L.sort((a, b) => b.sila - a.sila); p.nem = L[0] || null; p.nem2 = L.slice(1); };
+export const maNemoc = (p, typ) => nemociP(p).find((n) => n.typ === typ);
+function kteraNemoc(s) { const o = S.obdobi(s), K = Object.keys(NEMOCI); let u = S.rnd(s) * K.reduce((a, k) => a + NEMOCI[k].od[o], 0); for (const k of K) if ((u -= NEMOCI[k].od[o]) <= 0) return k; return 'ryma'; }
+export function onemocni(s, p, sila = .35, typ = null, nutne = 0) {
+  const D = S.den(s); if (p.role !== 'osadnik') return false; typ = NEMOCI[typ] ? typ : kteraNemoc(s); const L = nemociP(p), ma = L.find((n) => n.typ === typ); if (ma) { if (typ !== 'rana') return false; ma.sila += sila * .5; srovnejN(p, L); return true; } if (!nutne && typ !== 'rana' && (p.imun > D || p.imu?.[typ] > D) || L.length > 3) return false; if (!nutne && typ !== 'rana' && S.rnd(s) < (C.at(p, 'zdravi') - 50) / 130) return false;
+  L.push({ od: D, sila, typ }); srovnejN(p, L); if (typ === 'zelene') p.look = { ...p.look, vlasy: 9 }; if (p.id === s.ja && !s.karty.some((k) => k.typ === 'nemoc')) s.karty.push({ typ: 'nemoc', den: D }); return true;
+}
+export function lezi(s, p) { if (!p.nem || p.nem.sila < .3 && !maNemoc(p, 'lenost') || p.id === s.ja && !p.nem.klid || S.rnd(s) < .35) return false; const h = S.hod(s); if (h > .74 || h < .22) return false; S.spat(s, p); if (!p.kam) p.cek = 22; return true; }
 function nemociDen(s, D) {
-  const L = S.osad(s), N = L.filter((p) => p.nem); for (const p of N) {
+  const M = [0, 1, 3][s.nast.nemoci], L = S.osad(s); if (M) for (const p of L) if (S.rnd(s) < .0011 * M) onemocni(s, p, .2 + S.rnd(s) * .2);
+  const N = L.filter((p) => p.nem); for (const p of N) {
     const bl = s.stavby.some((b) => b.typ === 'bylinkar' && b.hot >= 1 && S.vz2(b, p) < 30); if (p.nem.pece !== D && p.nem.pece !== D - 1) { const q = L.filter((r) => r !== p && r.id !== s.ja && !(r.nem?.sila > .4) && (r.id === p.par || p.rodic?.includes(r.id) || r.rodic?.includes(p.id) || S.vztah(r, p) + r.dr * .2 > .5) && S.vz2(r, p) < 30 && !S.odmita(s, r, p)).sort((a, b) => S.vztah(b, p) - S.vztah(a, p))[0]; if (q) { p.nem.pece = D; S.zmen(p, q, .1); S.pamatuj(p, 'pecoval', q); if (p.jidlo < 2 && q.jidlo > 4) { q.jidlo -= 1; p.jidlo += 1; } } }
-    p.nem.sila += .02 + S.rnd(s) * .16 + (p.hlad ? .1 : 0) + (p.zima ? .08 : 0) + (stary(s, p) ? .05 : 0) - (p.nem.pece >= D - 1 ? .13 : 0) - (bl ? .07 : 0) - (p.nem.klid || p.id !== s.ja ? .04 : 0) - Math.max(0, D - p.nem.od - 4) * .04;
-    for (const q of L) if (!q.nem && (q.dum && q.dum === p.dum || S.vz2(p, q) < 7) && S.rnd(s) < (q.dum && q.dum === p.dum ? .2 : .07) * (bl ? .6 : 1)) onemocni(s, q, .2 + S.rnd(s) * .2);
-    if (p.nem.sila >= 1) zemri(s, p, 'nemoc'); else if (p.nem.sila <= 0 || D - p.nem.od > 14) { p.nem = null; p.imun = D + 30; if (p.id === s.ja) S.zapis(s, 'uzdravil', { x: p }, 2); }
-  } if (N.length >= 4 && !(s.epid > D - 24)) { s.epid = D; S.zapis(s, 'epidemie', { n: N.length }, 5); }
+    const pece = p.nem.pece >= D - 1, klid = p.nem.klid || p.id !== s.ja, V = nemociP(p); for (const n of V) { const T = NEMOCI[n.typ] || NEMOCI.horecka;
+      n.sila += (.02 + S.rnd(s) * .16 + (p.hlad ? .1 : 0) + (p.zima ? .08 : 0) + (stary(s, p) ? .05 : 0)) * T.hor - (pece ? .13 : 0) - (bl ? .07 : 0) - (klid ? .04 : 0) - Math.max(0, D - n.od - 4) * .04;
+      if (T.sir && M) for (const q of L) if (q !== p && (q.dum && q.dum === p.dum || S.vz2(p, q) < 7) && !maNemoc(q, n.typ) && S.rnd(s) < (q.dum && q.dum === p.dum ? .2 : .07) * T.sir * (bl ? .6 : 1) * (M > 1 ? 1.5 : 1)) onemocni(s, q, .2 + S.rnd(s) * .2, n.typ);
+      if (n.typ === 'smich') { const q = S.kus(s, L); if (q !== p && S.vz2(p, q) < 20) { S.zmen(q, p, .04); S.zmen(p, q, .06); } } if (n.typ === 'zapominani') { p.pam = (p.pam || []).slice(1); for (const i in p.vz) p.vz[i] *= .9; if (p.dluh?.length && S.rnd(s) < .1) p.dluh.shift(); } if (n.typ === 'namesic' && !p.kam && S.rnd(s) < .5) { const m = NV.volneMisto(s, p.x, p.y, 18); if (m) NV.pren(s, p, ...m); } }
+    if (V.some((n) => n.sila >= 1)) { zemri(s, p, V.some((n) => n.typ === 'rana' && n.sila >= 1) ? 'zraneni' : 'nemoc'); continue; } const zbyla = V.filter((n) => n.sila > 0 && D - n.od <= 14); if (zbyla.length < V.length) { p.imu ||= {}; for (const n of V) if (!zbyla.includes(n) && NEMOCI[n.typ]?.imu) p.imu[n.typ] = D + NEMOCI[n.typ].imu; if (!zbyla.length && p.id === s.ja) S.zapis(s, 'uzdravil', { x: p }, 2); } srovnejN(p, zbyla);
+  } const W = N.filter((p) => NEMOCI[p.nem?.typ]?.sir); if (W.length >= 4 && !(s.epid > D - 24)) { s.epid = D; const c = {}; W.forEach((p) => { c[p.nem.typ] = (c[p.nem.typ] || 0) + 1; }); S.zapis(s, 'epidemie', { n: W.length, co: Object.keys(c).sort((a, b) => c[b] - c[a])[0] }, 5); }
 }
 
 /* ---------- zvířata a společná pastva ---------- */
@@ -101,16 +115,15 @@ export function rozmistiDivy(s) {
 export const uDivu = (b) => [b.x + b.w / 2, b.y + b.h + .4];
 // Co kdo u divu najde. Nic není zaručené, za dvanáct dní se vyplatí jít znovu.
 export function prozkoumej(s, p, b) {
-  if (!b) return; const D = S.den(s), znovu = D - b.den < 12, u = S.rnd(s); b.den = D; let jak = 'nic'; if (!znovu) { if (u < .24) { jak = 'jidlo'; p.jidlo += 6; } else if (u < .46) { jak = 'drevo'; p.drevo += 7; } else if (u < .6) { jak = 'nastroj'; p.nastroj = s.t + DEN * 14; } else if (u < .7) { const z = novaZver(s, S.kus(s, ['slepice', 'koza', 'ovce', 'lama', 'pes']), p, p.x, p.y); jak = z ? 'zvire' : 'nic'; } else if (u < .82) { jak = 'klid'; S.vic(p, .08); } else if (u < .9) { jak = 'uraz'; if (!onemocni(s, p, .34)) jak = 'nic'; } }
+  if (!b) return; const D = S.den(s), znovu = D - b.den < 12, u = S.rnd(s); b.den = D; let jak = 'nic'; if (!znovu) { if (u < .24) { jak = 'jidlo'; p.jidlo += 6; } else if (u < .46) { jak = 'drevo'; p.drevo += 7; } else if (u < .6) { jak = 'nastroj'; p.nastroj = s.t + DEN * 14; } else if (u < .7) { const z = novaZver(s, S.kus(s, ['slepice', 'koza', 'ovce', 'lama', 'pes']), p, p.x, p.y); jak = z ? 'zvire' : 'nic'; } else if (u < .82) { jak = 'klid'; S.vic(p, .08); } else if (u < .9) { jak = 'uraz'; if (!onemocni(s, p, .34, 'rana')) jak = 'nic'; } else if (u < .95) { jak = 'vec'; O.dejVec(p, S.kus(s, ['kov', 'zlato', 'krystal']), 2); } else if (u < .97) { jak = 'dilo'; const m = O.noveDilo(s, p, 'socha'); if (m) m.aut = m.hl = ['?', 0, 0]; } }
   S.zapis(s, 'nalez', { x: p, co: b.typ, jak: 'n' + jak }, p.id === s.ja ? 3 : jak === 'nic' ? 1 : 2);
 }
 // Z čeho si kdo postaví dům: často srub, jinak podle kraje a nálady. 0 srub, 1 jurta, 2 hliněný, 3 houba, 4 vagon, 5 věž.
-const SLOH = [[0, 8], [5, 13], [4, 15], [1, 9], [3, 6], [2, 10], [1, 12], [3, 14]]; export function slohDomu(s, x, y) { const u = S.rnd(s); return u < .4 ? 0 : u < .7 ? SLOH[s.k.kraj[ix(x, y)]][u < .56 ? 0 : 1] : 1 + Math.floor(S.rnd(s) * (S.SLOHY - 1)); }
+const SLOH = [[0, 8], [5, 13], [4, 15], [1, 9], [3, 6], [2, 10], [1, 12], [3, 14], [22, 18], [21, 17], [22, 16], [20, 23]]; export function slohDomu(s, x, y) { const u = S.rnd(s); return u < .4 ? 0 : u < .7 ? SLOH[s.k.kraj[ix(x, y)]][u < .56 ? 0 : 1] : 1 + Math.floor(S.rnd(s) * (S.SLOHY - 1)); }
 
 /* ---------- rány a návštěvy ---------- */
 export function spust(s, typ) {
   const D = S.den(s), L = S.osad(s); switch (typ) {
-    case 'dest': s.dest = !s.dest; return true;
     case 'sucho': s.sucho = 1; s.dest = false; s.studny.forEach((w) => { w.hl *= .45; }); S.zapis(s, 'velkeSucho', { mx: s.stred.x, my: s.stred.y }, 4); return true;
     case 'hojnost': L.forEach((p) => { p.jidlo += 6; p.drevo += 3; }); s.ryby = 1; s.plody = 1; s.pastva = 1; S.zapis(s, 'hojnost', {}, 3); return true;
     case 'prichozi': return prijdou(s, 1); case 'skupina': return prijdou(s, 4, 1);
@@ -119,22 +132,22 @@ export function spust(s, typ) {
     case 'boure': { s.boure = s.t + 150; s.dest = true; let n = 0; for (let i = 0; i < 160 && n < 16; i++) { const x = Math.floor(s.stred.x + (S.rnd(s) - .5) * 60), y = Math.floor(s.stred.y + (S.rnd(s) - .5) * 46); if (uvnitr(x, y) && s.k.stromy[ix(x, y)] > 50) { s.k.stromy[ix(x, y)] = 0; n++; } } const Q = s.domy.filter((d) => d.maj && d.hot >= 1 && S.rnd(s) < .13); Q.forEach((d) => { d.hot = .7; d.dr = 6; d.plot = Math.max(0, d.plot - 1); s.zmena.add(d); }); s.domy.forEach((d) => { d.ur *= .93; }); S.zapis(s, 'boure', { n: Q.length, mx: s.stred.x, my: s.stred.y }, 5); return true; }
     case 'povoden': { s.povoden = s.t + DEN; const Q = s.domy.filter((d) => Math.abs(s.k.stred[clamp(Math.floor(d.y), 0, MH - 1)] - d.x) < 11); Q.forEach((d) => { d.ur *= .45; d.vlaha = 1; const m = d.maj && S.cl(s, d.maj); if (m) { m.jidlo *= .75; } if (S.rnd(s) < .25 && d.hot >= 1) { d.hot = .75; d.dr = 6; } s.zmena.add(d); }); s.stavby.filter((b) => b.typ === 'most' && b.hot >= 1 && S.rnd(s) < .5).forEach((b) => { b.hot = .6; b.dr = 7; S.obsad(s, b); }); s.ryby = clamp(s.ryby + .2); S.zapis(s, 'povoden', { n: Q.filter((d) => d.maj).length, mx: s.k.stred[Math.floor(s.stred.y)], my: s.stred.y }, 5); return true; }
     case 'pozar': { const d = S.kus(s, s.domy.filter((q) => q.maj && q.hot >= 1)); if (!d) return false; S.pozar(s, d); return true; }
-    case 'nemoc': { const p = S.kus(s, L.filter((q) => !q.nem && !(q.imun > D) && (q.id !== s.ja || L.length < 3))); return !!p && onemocni(s, p, .4) && (S.zapis(s, 'nemocny', { x: p }, 3), true); }
+    case 'nemoc': { const p = S.kus(s, L.filter((q) => !q.nem && !(q.imun > D) && (q.id !== s.ja || L.length < 3))); return !!p && onemocni(s, p, .4, null, 1) && (S.zapis(s, 'nemocny', { x: p }, 3), true); }
     case 'vlci': vlci(s); return true;
     case 'vyberci': return vyberciPrijde(s);
-    case 'meteor': { for (let n = 0; n < 120; n++) { const a = S.rnd(s) * 6.28, r = 9 + S.rnd(s) * 16, x = Math.floor(s.stred.x + Math.cos(a) * r), y = Math.floor(s.stred.y + Math.sin(a) * r * .8); if (!mistoDivu(s, 3, 2, x, y)) continue; const b = { id: ++s.cid, typ: 'krater', x, y, w: 3, h: 2, den: -99, hot: 1 }, st = s.divy.filter((q) => q.typ === 'krater'); if (st.length > 3) { S.obsad(s, st[0], 0); s.divy = s.divy.filter((q) => q !== st[0]); } for (let d = -5; d <= 6; d++) for (let c = -5; c <= 7; c++) { const X = x + c, Y = y + d; if (uvnitr(X, Y) && Math.hypot(c - 1, d - .5) < 5 + S.rnd(s)) s.k.stromy[ix(X, Y)] = 0; } s.divy.push(b); S.obsad(s, b); s.meteor = { t: s.t, x: x + 1.5, y: y + 1 }; for (const p of L) if (S.vz2(p, b) < 6) onemocni(s, p, .3); S.zapis(s, 'meteor', { mx: x + 1.5, my: y + 1 }, 5); return true; } return false; }
+    case 'meteor': { for (let n = 0; n < 120; n++) { const a = S.rnd(s) * 6.28, r = 9 + S.rnd(s) * 16, x = Math.floor(s.stred.x + Math.cos(a) * r), y = Math.floor(s.stred.y + Math.sin(a) * r * .8); if (!mistoDivu(s, 3, 2, x, y)) continue; const b = { id: ++s.cid, typ: 'krater', x, y, w: 3, h: 2, den: -99, hot: 1 }, st = s.divy.filter((q) => q.typ === 'krater'); if (st.length > 3) { S.obsad(s, st[0], 0); s.divy = s.divy.filter((q) => q !== st[0]); } for (let d = -5; d <= 6; d++) for (let c = -5; c <= 7; c++) { const X = x + c, Y = y + d; if (uvnitr(X, Y) && Math.hypot(c - 1, d - .5) < 5 + S.rnd(s)) s.k.stromy[ix(X, Y)] = 0; } s.divy.push(b); S.obsad(s, b); s.meteor = { t: s.t, x: x + 1.5, y: y + 1 }; for (const p of L) if (S.vz2(p, b) < 6) onemocni(s, p, .3, 'rana'); S.zapis(s, 'meteor', { mx: x + 1.5, my: y + 1 }, 5); return true; } return false; }
     case 'vzducholod': { if (!L.length || s.lod && s.t - s.lod.t < DEN * .5) return false; s.lod = { t: s.t, y: s.stred.y - 3 }; let n = 0; for (let i = 0; i < 6; i++) { const p = S.kus(s, L); if (i % 2) p.drevo += 4; else p.jidlo += 4; n++; } S.zapis(s, 'vzducholod', { n, mx: s.stred.x, my: s.stred.y }, 4); return true; }
     case 'otresy': { s.otresy = s.t + 26; let n = 0; s.domy.forEach((d) => { if (d.maj && d.hot >= 1 && S.rnd(s) < .1) { d.hot = .75; d.dr = 6; s.zmena.add(d); n++; } }); s.studny.forEach((w) => { w.hl = clamp(w.hl * (.5 + S.rnd(s) * .9), 0, w.max); }); S.zapis(s, 'otresy', { n, mx: s.stred.x, my: s.stred.y }, 5); return true; }
     case 'stroj': { if (s.zver.some((z) => z.typ === 'stroj')) return false; let x = 1, y = Math.floor(s.stred.y); for (let i = 0; i < 60 && !volno(s.k, x, y); i++) y = 4 + Math.floor(S.rnd(s) * (MH - 8)); s.zver.push({ id: ++s.cid, typ: 'stroj', maj: 0, x: x + .5, y: y + .5, dir: 1, do: D + 10 }); S.zapis(s, 'stroj', { mx: x, my: y }, 4); return true; }
   } return !!NV.spust(s, typ);
 }
-function prijdou(s, n, hlad) { let x = S.rnd(s) < .5 ? 1 : MW - 2, y = 0; for (let i = 0; i < 90; i++) { y = 4 + Math.floor(S.rnd(s) * (MH - 8)); if (volno(s.k, x, y) && volno(s.k, x, Math.min(MH - 1, y + 1))) break; } if (!volno(s.k, x, y)) return false; if (S.osad(s).length + n > (s.strop || 80) + 10) return false; const N = []; for (let i = 0; i < n; i++) { const p = S.clovek(s, x, y + (i % 2 ? .6 : 0), { jidlo: hlad ? 1 + S.rnd(s) * 2 : 10, drevo: hlad ? 0 : 5 }); p.nar = S.den(s) - Math.floor(S.rnd(s) * 6 * ROK); N.push(p); } S.reindex(s); N.forEach((a) => N.forEach((b) => S.zmen(a, b, .4))); s.poc.prisel += n; S.zapis(s, n > 1 ? 'skupina' : 'prisel', n > 1 ? { n, mx: x, my: y } : { x: N[0] }, n > 1 ? 4 : 2); return true; }
+export function prijdou(s, n, hlad) { let x = S.rnd(s) < .5 ? 1 : MW - 2, y = 0; for (let i = 0; i < 90; i++) { y = 4 + Math.floor(S.rnd(s) * (MH - 8)); if (volno(s.k, x, y) && volno(s.k, x, Math.min(MH - 1, y + 1))) break; } if (!volno(s.k, x, y)) return false; if (S.osad(s).length + n > (s.strop || 80) + 10) return false; const N = []; for (let i = 0; i < n; i++) { const p = S.clovek(s, x, y + (i % 2 ? .6 : 0), { jidlo: hlad ? 1 + S.rnd(s) * 2 : 10, drevo: hlad ? 0 : 5 }); p.nar = S.den(s) - Math.floor(S.rnd(s) * 6 * VEKR); N.push(p); } S.reindex(s); N.forEach((a) => N.forEach((b) => S.zmen(a, b, .4))); s.poc.prisel += n; S.zapis(s, n > 1 ? 'skupina' : 'prisel', n > 1 ? { n, mx: x, my: y } : { x: N[0] }, n > 1 ? 4 : 2); return true; }
 // Ozbrojenec odjinud chce dávku a slibuje ochranu. Každý se rozhodne sám za sebe.
 function vyberciPrijde(s) { if (s.vyber || S.osad(s).length < 3) return false; const y0 = Math.floor(s.stred.y); let y = y0; for (let i = 0; i < 40 && !volno(s.k, 1, y); i++) y = 4 + Math.floor(S.rnd(s) * (MH - 8)); const p = S.clovek(s, 1, y, { role: 'vyberci', si: .95, ch: .85 }); S.reindex(s); s.vyber = { id: p.id, den: S.den(s), ja: null }; S.jdi(s, p, s.stred.x + 1, s.stred.y + 3); S.zapis(s, 'vyberci', { mx: s.stred.x, my: s.stred.y }, 5); if (s.ja) s.karty.push({ typ: 'vyberci', den: S.den(s) }); return true; }
 function vyberVyres(s, D) {
   const V = s.vyber, L = S.osad(s); if (!V || D - V.den < 2) return; s.vyber = null; s.vyberMin = D; const X = S.cl(s, V.id), P = [], R = []; for (const p of L) (p.id === s.ja ? V.ja === 'ne' : p.od * .55 + p.vi * .4 + (NV.maDraka(s, p) ? 1 : 0) + (p.jidlo < 5 ? .12 : 0) + S.rnd(s) * .25 > .66) ? R.push(p) : P.push(p);
   const f = R.reduce((a, p) => a + p.si * (.4 + p.od * .5) + (NV.maDraka(s, p) ? 2 : 0), 0), F = 1.6 + L.length * .09 + S.rnd(s) * 1.5; let n = 0; const ber = (p, k) => { const m = Math.min(k, p.jidlo); p.jidlo -= m; n += m; };
-  if (R.length && f > F) { R.forEach((p) => { S.vic(p, .05); }); S.zapis(s, 'odehnali', { n: R.length, m: P.length }, 5); } else { P.forEach((p) => ber(p, 3)); R.forEach((p) => { ber(p, 6); p.vi = clamp(p.vi - .05); const d = S.dumOf(s, p); if (d) { d.plot = 0; s.zmena.add(d); } }); s.ochrana = D + ROK; S.zapis(s, R.length ? 'vybralS' : 'vybral', { n: Math.round(n), m: R.length }, 5); }
+  if (R.length && f > F) { R.forEach((p) => { S.vic(p, .05); }); S.zapis(s, 'odehnali', { n: R.length, m: P.length }, 5); } else { P.forEach((p) => ber(p, 3)); R.forEach((p) => { ber(p, 6); p.vi = clamp(p.vi - .05); const d = S.dumOf(s, p); if (d) { d.plot = 0; s.zmena.add(d); } }); s.ochrana = D + 40; S.zapis(s, R.length ? 'vybralS' : 'vybral', { n: Math.round(n), m: R.length }, 5); }
   if (X) { X.co = null; X.kam = null; X.cek = 0; if (!S.jdi(s, X, .5, X.y, { typ: 'pryc' })) S.odstran(s, X); }
 }
 
@@ -147,7 +160,7 @@ export function novyDen(s) {
   // Stavby, které něco dělají každý den, a bludný stroj.
   for (const b of s.stavby) { if (b.hot < 1) continue; if (b.typ === 'sklenik') { const K = (b.maj ? [b.maj] : b.spolu || []).map((i) => S.cl(s, i)).filter((p) => p?.role === 'osadnik'); K.forEach((p) => { p.jidlo += (o === 3 ? 1.3 : .8) / Math.sqrt(K.length); }); } else if (b.typ === 'lazne') for (const p of S.osad(s)) { if (S.vz2(b, p) > 28 || S.rnd(s) > .3) continue; S.vic(p, .012); if (p.nem) p.nem.sila -= .06; } else if (b.typ === 'vysilac' && S.osad(s).length < (s.strop || 80) * .8 && S.rnd(s) < .035) prijdou(s, 1); }
   for (const z of s.zver) if (z.typ === 'stroj') { const p = S.osad(s).sort((a, b) => S.vz2(a, z) - S.vz2(b, z))[0]; if (p && S.vz2(p, z) < 18) p.drevo += 3; }
-  if (D < 6) return; const n = S.osad(s).length, u = (x) => S.rnd(s) < x * [0, 1, 3][s.nast.zivly]; if (u(o === 1 ? .022 : .008)) spust(s, 'boure'); else if (o === 0 && u(.03)) spust(s, 'povoden'); if (n > 5 && u(o === 3 ? .022 : .01)) spust(s, 'nemoc'); if (s.zver.length > 3 && u(o === 3 ? .035 : .006)) vlci(s); if (n > 4 && u(.012)) spust(s, 'muzikant'); if (n > 8 && u(.006)) prijdou(s, 3 + Math.floor(S.rnd(s) * 3), 1); if (n >= 14 && D > 30 && D - (s.vyberMin || 0) > ROK && u(.012)) vyberciPrijde(s); if (D > 9) { if (u(.0035)) spust(s, 'meteor'); if (n > 3 && u(.011)) spust(s, 'vzducholod'); if (u(.0045)) spust(s, 'otresy'); if (u(.006)) spust(s, 'stroj'); }
+  if (D < 6) return; const n = S.osad(s).length, u = (x) => S.rnd(s) < x * [0, 1, 3][s.nast.zivly]; if (u(o === 1 ? .022 : .008)) spust(s, 'boure'); else if (o === 0 && u(.03)) spust(s, 'povoden'); if (n > 5 && s.nast.nemoci && u(o === 3 ? .016 : .007)) spust(s, 'nemoc'); if (s.zver.length > 3 && u(o === 3 ? .035 : .006)) vlci(s); if (n > 4 && u(.012)) spust(s, 'muzikant'); if (n > 8 && u(.006)) prijdou(s, 3 + Math.floor(S.rnd(s) * 3), 1); if (n >= 14 && D > 30 && D - (s.vyberMin || 0) > 40 && u(.012)) vyberciPrijde(s); if (D > 9) { if (u(.0035)) spust(s, 'meteor'); if (n > 3 && u(.011)) spust(s, 'vzducholod'); if (u(.0045)) spust(s, 'otresy'); if (u(.006)) spust(s, 'stroj'); }
 }
 function osirele(s, c) { c.role = 'odchozi'; c.spi = 0; c.kam = null; c.co = null; if (!S.jdi(s, c, c.x < MW / 2 ? .5 : MW - .5, c.y, { typ: 'pryc' })) S.odstran(s, c); }
 function dtko(s, p, q, D) { const J0 = p.id === s.ja || q.id === s.ja, n = s.lide.filter((c) => c.role === 'dite' && c.rodic.includes(p.id)).length; if (p.ceka) { if (D >= p.ceka) { p.ceka = 0; narod(s, p, q); } return; } if (n >= 3 || vek(s, p) > 7 || vek(s, q) > 7 || p.jidlo + q.jidlo < 9 || s.lide.length >= (s.strop || 80) + 12 || !p.dum) return; if (S.rnd(s) < (J0 ? .06 : .055)) { if (J0) { if (!s.karty.some((k) => k.typ === 'dite') && !(s.bezDeti > D)) s.karty.push({ typ: 'dite', kdo: p.id === s.ja ? q.id : p.id, den: D }); } else if (p.look.z !== q.look.z) p.ceka = D + 9; } }
@@ -155,10 +168,10 @@ function dtko(s, p, q, D) { const J0 = p.id === s.ja || q.id === s.ja, n = s.lid
 /* ---------- co s tím může hráč ---------- */
 export function hrac(s, a, p, q) {
   const D = S.den(s); switch (a.typ) {
-    case 'hra': if (q.role !== 'dite' || q.mlDen === D) return { ok: false, uz: 1 }; q.mlDen = D; S.zmen(q, p, .1); q.rodic.forEach((i) => S.zmen(S.cl(s, i), p, .05)); return { ok: true };
+    case 'hra': if (q?.role !== 'dite' || q.mlDen === D) return { ok: false, uz: 1 }; q.mlDen = D; S.zmen(q, p, .1); q.rodic.forEach((i) => S.zmen(S.cl(s, i), p, .05)); return { ok: true };
     case 'par': { const ok = muze(s, p, q) && S.vztah(q, p) > .4 && S.vztah(q, p) + S.rnd(s) * .4 > .55 && spoj(s, p, q); if (!ok) S.zmen(q, p, -.04); return { ok }; }
     case 'rozchod': if (p.par !== q.id) return { ok: false }; rozejdi(s, p); return { ok: true };
-    case 'osetri': if (!q.nem || q.nem.pece === D) return { ok: false, uz: 1 }; q.nem.pece = D; q.nem.sila -= .12; S.zmen(q, p, .22); S.pamatuj(q, 'pecoval', p); if (S.rnd(s) < .08) onemocni(s, p, .25); return { ok: true };
+    case 'osetri': if (!q.nem || q.nem.pece === D) return { ok: false, uz: 1 }; q.nem.pece = D; q.nem.sila -= .12; S.zmen(q, p, .22); S.pamatuj(q, 'pecoval', p); if (S.rnd(s) < .08) onemocni(s, p, .25, q.nem?.typ); return { ok: true };
     case 'pujc': return { ok: (q.dluh || []).length < 2 && pujc(s, p, q) && (S.zmen(q, p, .1), true) };
     case 'pujcSi': if (q.pjDen === D) return { ok: false, uz: 1 }; q.pjDen = D; return { ok: S.vztah(q, p) > .05 && q.jidlo > 9 && (p.dluh || []).length < 3 && !S.odmita(s, q, p) && pujc(s, q, p) };
     case 'splat': return { ok: splat(s, p, a.i) };
@@ -171,4 +184,4 @@ export function hrac(s, a, p, q) {
     case 'jizva': return { ok: false };
   } return null;
 }
-export function dopln(s) { s.zver ||= []; s.hroby ||= []; s.najem ||= []; s.divy ||= []; s.pastva ??= 1; const D = S.den(s); s.lide.forEach((p) => { p.nar ??= D - (p.id === s.ja ? 0 : (p.id * 37 % 150)); }); }
+export function dopln(s) { O.dopln(s); s.zver ||= []; s.hroby ||= []; s.najem ||= []; s.divy ||= []; s.pastva ??= 1; const D = S.den(s); s.lide.forEach((p) => { p.nar ??= D - (p.id === s.ja ? 0 : (p.id * 37 % 300)); }); }
