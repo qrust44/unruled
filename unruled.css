@@ -176,3 +176,7 @@ a,.ti,summary::before{color:var(--odkaz)}#dole button{color:#e2e3d6;border-botto
 .zpr,.zapK{display:flex}.zpr>.ik,.zapK>.ik{flex:none}.zpr>span,.zapK>div,.zapK>span{flex:1 1 0;min-width:0}
 @media(max-height:480px){#rada{right:calc(max(10px,env(safe-area-inset-right)) + 48px)}}
 #okno label+input{margin-bottom:10px}#okno :not(.titB)>.ti:first-child{padding-left:0}
+/* Jazyk na úvodu je nastavení, ne volba v menu: jen text s glóbem, oddělený linkou. Na počítači zůstává vpravo nahoře. */
+.jaz{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));display:flex;align-items:center;gap:8px;background:#0b100fd9;padding:0 12px}.o-titul .jaz .seg{position:static;display:flex;gap:4px;margin:0}.o-titul .jaz .seg .v,.o-titul .jaz .seg .v[aria-pressed=true]{background:none;border:0;box-shadow:none;margin:0;padding:0 8px;min-height:44px;width:auto;text-shadow:none}.jaz .v b{font-weight:500;color:#a9b3aa;padding:3px 0;border-bottom:2px solid transparent}.jaz .v:hover b{color:var(--ink)}.jaz .v[aria-pressed=true] b{font-weight:800;color:var(--ink);border-color:var(--voda)}
+@media(max-width:899px) and (min-height:481px){.titB .jaz{position:static;grid-column:1/-1;background:none;padding:6px 0 0;margin:8px 0 0;border-top:2px solid #2b3834}.tit .pata{margin-top:0}}
+@media(max-width:899px) and (min-height:481px) and (max-height:620px){.titB .jaz{margin-top:3px;padding-top:2px}}
