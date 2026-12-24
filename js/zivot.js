@@ -1,5 +1,6 @@
 // Unruled – rodiny, věk, nemoci, zvířata, dluhy, ozdoby a rány zvenku. Napojeno na sim.js, stejná náhoda, stejný JSON stav.
 import { MW, MH, VODA, TRAVA, ix, uvnitr, volno, vedle } from './krajina.js';
+import * as ZP from './zapletky.js';
 import * as OK from './okoli.js';
 import * as S from './sim.js';
 import { VEKR, DEKO2, ZVER2, DIVY2, DOMA2, ZASAHY2, HLIDA, NEMOCI } from './veci.js';
@@ -124,7 +125,7 @@ const SLOH = [[0, 8], [5, 13], [4, 15], [1, 9], [3, 6], [2, 10], [1, 12], [3, 14
 
 /* ---------- rány a návštěvy ---------- */
 export function spust(s, typ) {
-  const D = S.den(s), L = S.osad(s), ok = OK.zasah(s, typ); if (ok !== undefined) return ok; switch (typ) {
+  const D = S.den(s), L = S.osad(s), ok = OK.zasah(s, typ) ?? ZP.zasah(s, typ); if (ok !== undefined) return ok; switch (typ) {
     case 'sucho': s.sucho = 1; s.dest = false; s.studny.forEach((w) => { w.hl *= .45; }); S.zapis(s, 'velkeSucho', { mx: s.stred.x, my: s.stred.y }, 4); return true;
     case 'hojnost': L.forEach((p) => { p.jidlo += 6; p.drevo += 3; }); s.ryby = 1; s.plody = 1; s.pastva = 1; S.zapis(s, 'hojnost', {}, 3); return true;
     case 'prichozi': return prijdou(s, 1); case 'skupina': return prijdou(s, 4, 1);

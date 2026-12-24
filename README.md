@@ -4,7 +4,7 @@ Pixelartové pískoviště v prohlížeči: osada, kde nikdo nevládne. Hráč j
 
 Hra nic neobhajuje a nemá skóre. Každý způsob soužití v ní může vyjít i selhat. Předpoklady modelu jdou na začátku změnit a hra otevřeně píše, co neumí.
 
-**Stav:** verze 1.3.3. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
+**Stav:** verze 1.4.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
 **Adresa:** https://unruled.hrot.org/
 
 ## Spuštění
@@ -24,23 +24,25 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/navic.js` | co dělají stavby a dohody z verze 0.8, zásahy, úpravy krajiny a lidí |
 | `js/osudy.js` | verze 1.0: umění a díla, nevěra, násilí, zabírání cizích věcí, dětská práce, instituce, přetahování o počasí |
 | `js/povahy.js` | vlastnosti, rysy, pocity, názory, strachy, sny, věci, pouta, party a prvních 205 činů |
-| `js/povahy2.js`, `js/texty5.js` | rozšíření 1.2: dalších 210 činů, 76 příhod (18 z cest), stavy, reakce, libůstky. **Vyrábí je skript** `python3 nastroje/zdroj/gen.py` z textových souborů v `nastroje/zdroj/`, ručně se neupravují |
+| `js/povahy2.js`, `js/texty5.js`, `js/zapletky2.js` | rozšíření 1.2 a 1.4: dalších 325 činů, 116 příhod, stavy, reakce, libůstky a 31 zápletek. **Vyrábí je skript** `python3 nastroje/zdroj/gen.py` z textových souborů v `nastroje/zdroj/`, ručně se neupravují |
 | `js/okoli.js` | okolní osady a výpravy: cesty, obchod, poslové, stěhování |
 | `js/prihody.js` | příhody: co se komu stane, jaké má možnosti a co z toho plyne |
+| `js/zapletky.js` | zápletky: příběhy mezi lidmi na několik dní, další krok vybírá povaha a vztahy |
 | `js/ciny.js` | povahy v pohybu: kdo co udělá, jak to dopadne a co po tom zůstane |
 | `js/okna.js` | okna Jaký kdo je, Co všechno jde udělat a výběr rysů |
 | `js/okna2.js` | okna Okolí, výprava, Příběh a Co teď? |
+| `js/okna3.js` | okna Zápletky, jedna zápletka a karta, když jde o postavu hráče |
 | `js/svet.js` | kreslení světa a postav |
 | `js/kresby.js`, `js/kresby2.js`, `js/kresby3.js` | kresby krajů, domů, staveb, hlav, doplňků, zvířat a divů |
 | `js/zive.js` | co kdo právě dělá, kdo je uvnitř, pocity nad hlavou, kliknutí, polární záře, povodeň, mlha. Jen kreslí |
 | `js/uvod.json` | hotová osada pro úvodní obrazovku, vyrábí ji `node nastroje/uvod.mjs` |
 | `js/ikony.js` | malé ikony 9×9 |
 | `js/app.js` | okna a ovládání |
-| `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js`, `js/texty5.js`, `js/texty6.js` | všechny texty `[česky, anglicky]` |
+| `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js`, `js/texty5.js`, `js/texty6.js`, `js/texty7.js` | všechny texty `[česky, anglicky]` |
 | `nastroje/` | písmo, logo, ikony, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), okolí a výpravy (`test/okoli.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/cas.cjs` (čas se po kartě zase rozběhne), `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
+`npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), zápletky (`test/zapletky.mjs`), okolí a výpravy (`test/okoli.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/cas.cjs` (čas se po kartě zase rozběhne), `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spustit `node nastroje/uvod.mjs` (jen když se měnila simulace) a `node nastroje/kontrola.mjs`.

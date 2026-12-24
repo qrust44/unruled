@@ -1,7 +1,7 @@
 // Načítací obrazovka: noční krajina s bránou. Poutníci a zvířata přicházejí i vycházejí, dá se do toho klepat.
 // Obyčejný skript (ne modul), aby běžel dřív než hra. Pohyby jsou v CSS a Web Animations, takže jedou i když se hra zrovna skládá.
 (() => {
-  const SOUBORU = 27, NEJMIN = 1500, E = document.querySelector('#start'), K = E.querySelector('.krajina'), P = E.querySelector('p'), start = performance.now(), klid = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const SOUBORU = 31, NEJMIN = 1500, E = document.querySelector('#start'), K = E.querySelector('.krajina'), P = E.querySelector('p'), start = performance.now(), klid = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let l = '', n = 0, i = Math.random() * 8 | 0, konec = false, hotovo = null; const nah = (a, b) => a + Math.random() * (b - a), z = () => K.offsetHeight / 128;
   try { l = JSON.parse(localStorage.getItem('unruled:nastaveni') || '{}').jazyk || ''; } catch { /* bez úložiště */ }
   const T = (l ? l === 'cs' : /^(cs|sk)\b/i.test(navigator.language || '')) ? ['Lidé si balí věci na cestu', 'Někdo rozdělává oheň', 'Kozy hledají, co by snědly', 'Sousedé se už stihli pohádat', 'Brána se otevírá', 'Slepice jde první', 'Někdo zapomněl klíče', 'Ladí se kytara'] : ['People are packing for the road', 'Someone is lighting a fire', 'The goats are looking for a snack', 'The neighbours have already argued', 'The gate is opening', 'The hen goes first', 'Someone forgot their keys', 'A guitar is being tuned'];

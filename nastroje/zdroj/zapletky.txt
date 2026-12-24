@@ -1,0 +1,949 @@
+@trojuhelnik d 3 srdce laska l:xz l:yz xz>10 yz>10
+Kdo s kým § Who with whom
+=start 2 x.c:zavist y.c:zavist
+{x} a {y} se zakoukali do stejného člověka. Je to {z}.
+{x} and {y} have fallen for the same person: {z}.
+> dary + 40 x.velkorysost y.humor
+> hadka - 35 x.vznetlivost y.zarlivost
+> ustup 0 25 x.klidnost -x.dravost
+=dary 2 z.c:trapas zx+8 zy+8
+{x} i {y} nosí dárky a před domem se tvoří fronta. Dostává je {z}.
+{x} and {y} both bring gifts and a queue forms outside. {z} gets them all.
+> vyberX + 35 x.krasa x.vyrecnost
+> vyberY + 35 y.krasa y.vyrecnost
+> dost - 30 z.nezavislost z.vznetlivost
+=hadka 2 xy-25 yx-25 x.c:vztek y.c:vztek
+{x} a {y} na sebe křičí přes celou náves.
+{x} and {y} are shouting at each other across the green.
+> dost - 45 z.nezavislost
+> sok - 30 x.pomstychtivost y.pomstychtivost
+> pratele + 30 x.klidnost y.humor
+=ustup 0 xy+10 yx+20 x.s:klidnyS zy+15
+{x} couvne a popřeje štěstí. {y} má volnou cestu.
+{x} steps back and wishes them luck. The way is clear for {y}.
+=vyberX 0 zx+30 xz+20 x.s:zamilovanost y.s:zlomeneS yx-12
+{z} dává přednost jednomu z nich. Je to {x}.
+{z} makes a choice, and it is {x}.
+=vyberY 0 zy+30 yz+20 y.s:zamilovanost x.s:zlomeneS xy-12
+{z} dává přednost jednomu z nich. Je to {y}.
+{z} makes a choice, and it is {y}.
+=dost 0 zx-12 zy-12 x.s:zahanbeny y.s:zahanbeny z.t:nezavislost+3
+{z} nechce ani jednoho a říká to nahlas.
+{z} wants neither of them and says so out loud.
+=sok 0 x.p:souper:y y.p:souper:x xy-10 yx-10
+O lásku už dávno nejde. {x} a {y} jsou odteď soupeři ve všem.
+It stopped being about love. {x} and {y} are now rivals in everything.
+=pratele 0 x.p:kumpan:y y.p:kumpan:x xy+35 yx+35
+{x} a {y} se začnou smát sami sobě a jdou spolu na ryby.
+{x} and {y} start laughing at themselves and go fishing together.
+
+@sousedi k 2 stul zle xy<15
+Válka o maličkost § A war over nothing
+=start 2 xy-10 yx-10
+{x} a {y} se nedokážou dohodnout, komu patří jedna židle.
+{x} and {y} cannot agree on who owns a certain chair.
+> naschval - 45 x.pomstychtivost y.hravost
+> svedek 0 30 x.poradek y.uprimnost
+> pul + 25 x.klidnost y.velkorysost
+=naschval 2 yx-12 y.c:vztek
+V noci židle zmizí. Ráno visí na stromě. {y} tuší, kdo to byl.
+The chair vanishes overnight and hangs from a tree by morning. {y} has a suspect.
+> odveta - 50 y.pomstychtivost y.fantazie
+> svedek 0 25 y.poradek
+> smich + 25 y.humor x.humor
+=odveta 2 xy-15 x.c:vztek
+Odveta: všechny boty, které má {x}, jsou plné kaše.
+Revenge: every boot that {x} owns is full of porridge.
+> vyhrocen - 40 x.vznetlivost y.vznetlivost
+> smich + 35 x.humor y.humor
+> unava 0 30 -x.vydrz -y.vydrz
+=svedek 2 o.x+2 o.y+2
+Celá osada má na židli názor. Každý jiný.
+The whole settlement has an opinion about the chair, and no two agree.
+> pul + 45 x.pruznost y.pruznost
+> vyhrocen - 25 x.tvrdohlavost y.tvrdohlavost
+> unava 0 30 x.pohodli
+=pul 0 xy+20 yx+20 x.p:usmireny:y y.p:usmireny:x
+Židle teď stojí přesně uprostřed. {x} a {y} se na ní střídají.
+The chair now stands exactly halfway. {x} and {y} take turns.
+=smich 0 xy+30 yx+30 x.c:pobaveni y.c:pobaveni x.p:kumpan:y y.p:kumpan:x
+{x} a {y} si uvědomí, jak to vypadá, a nemůžou se přestat smát.
+{x} and {y} realise what this looks like and cannot stop laughing.
+=vyhrocen 0 xy-30 yx-30 x.p:nepritel:y y.p:nepritel:x x.s:rozcileny y.s:rozcileny
+Židle shoří. {x} a {y} spolu už nepromluví ani slovo.
+The chair burns. {x} and {y} no longer speak a word to each other.
+=unava 0 xy+5 yx+5 x.s:unaveny_ y.s:unaveny_
+Nikdo už neví, proč to začalo. Židli používá kočka.
+Nobody remembers how it started. A cat uses the chair.
+
+@tajemstvi_ k 3 klobouk lest xy>15 yz>0
+Tajemství, které uteklo § The secret that got away
+=start 2 xy+8 x.c:nervozita
+{x} se někomu svěřuje s velkým tajemstvím. Poslouchá {y}.
+{x} shares a great secret. The listener is {y}.
+> drzi + 45 y.vernost y.tajemnost
+> rekne - 40 y.vyrecnost -y.svedomi
+=drzi 1 y.s:tajnostkar
+{y} mlčí, i když se {z} pořád vyptává.
+{y} stays silent even though {z} keeps asking.
+> poklad + 60 y.odolnost y.vernost
+> rekne - 30 z.vyrecnost z.zvedavost
+=rekne 2 y.c:vina
+{y} to nevydrží. Tajemství teď zná i {z}.
+{y} cannot hold it in. Now {z} knows the secret too.
+> vsichni - 45 z.vyrecnost -z.svedomi
+> priznani + 35 y.svedomi y.uprimnost
+> vydirani - 20 z.dravost -z.soucit
+=vsichni 0 xy-35 xz-15 x.p:zklamani:y x.s:zahanbeny o.x+3
+Do večera to ví úplně každý. {x} ví, odkud to uniklo.
+By evening everybody knows. {x} knows where it leaked.
+=priznani 0 xy-8 yx+15 y.t:svedomi+3 x.t:odolnost+2
+{y} přijde s pravdou ven dřív, než to praskne. {x} to nakonec přejde.
+{y} confesses before it bursts. {x} lets it go in the end.
+=vydirani 2 xz-25 x.c:strach
+{z} chce za mlčení jídlo.
+{z} wants food in exchange for silence.
+> plati - 40 x.bazlivost x.opatrnost
+> vzdor + 45 x.sebejistota x.odolnost
+=plati 0 x.j-4 z.j+4 x.p:krivda:z xz-15
+{x} platí a zapamatuje si to.
+{x} pays up and will not forget it.
+=vzdor 0 x.s:hrdyS z.s:zahanbeny o.x+5 o.z-4
+{x} vyhlásí tajemství na návsi. Vydírat už není čím.
+{x} announces the secret on the green. There is nothing left to blackmail with.
+=poklad 0 xy+30 yx+15 x.p:duvernik:y y.p:duvernik:x
+Tajemství zůstalo v bezpečí. {x} má komu věřit.
+The secret stayed safe. {x} has someone to trust.
+
+@zavod k 2 sipka zabava
+Kdo je lepší § Who is better
+=start 1 x.c:nadseni y.c:nadseni
+{x} a {y} se vsadí, kdo dřív oběhne celý kraj.
+{x} and {y} bet on who can run around the whole land first.
+> trenink + 45 x.pracovitost y.pracovitost
+> podvod - 25 -x.uprimnost x.dravost
+> start2 0 30 x.vzruseni
+=trenink 2 x.t:vydrz+2 y.t:vydrz+2
+Oba trénují před svítáním a budí tím ostatní. {x} i {y} jsou v ráži.
+Both train before dawn and wake everyone up. {x} and {y} are on fire.
+> start2 0 80 x.vydrz
+> zraneni - 20 -x.zdravi
+=start2 1 o.x+1 o.y+1
+Závod začíná. Celá osada fandí.
+The race is on and the whole settlement is cheering.
+> vyhraX 0 40 x.hbitost x.vydrz -y.hbitost
+> vyhraY 0 40 y.hbitost y.vydrz -x.hbitost
+> spolu + 20 x.soucit y.soucit
+=podvod 2 x.c:vina
+{x} zná zkratku a nikomu o ní neříká.
+{x} knows a shortcut and tells nobody.
+> odhaleni - 45 y.smysly y.bystrost
+> vyhraX 0 45 x.stesti x.tajemnost
+=odhaleni 0 yx-20 o.x-5 x.s:zahanbeny y.s:hrdyS
+Zkratka praskla. Vítězem je {y}, i když v běhu to byla prohra.
+The shortcut comes to light. {y} wins, though not on foot.
+=zraneni 0 x.z20 yx+15 xy+10
+{x} zakopne při tréninku. {y} nabízí pomoc a závod se ruší.
+{x} trips during training. {y} offers help and the race is called off.
+=vyhraX 0 x.s:hrdyS x.ve xy+6 yx+4 y.t:odolnost+2
+Vítězství: {x}. Druhé místo: {y}.
+The winner is {x}. {y} comes second.
+=vyhraY 0 y.s:hrdyS y.ve yx+6 xy+4 x.t:odolnost+2
+Vítězství: {y}. Druhé místo: {x}.
+The winner is {y}. {x} comes second.
+=spolu 0 xy+30 yx+30 x.p:pritel:y y.p:pritel:x o.x+4 o.y+4
+Těsně před cílem na sebe počkají. {x} a {y} dobíhají spolu.
+Right before the finish they wait for each other. {x} and {y} cross the line together.
+
+@dluh_ d 2 vahy prace
+Dluh, který roste § A growing debt
+=start 3 x.j+3 y.j-3 x.p:dluznik:y
+{x} si půjčuje jídlo a slibuje, že je brzy vrátí. Věřitel: {y}.
+{x} borrows food and promises to return it soon. The lender is {y}.
+> vraci + 45 x.svedomi x.pracovitost
+> vymluva - 45 -x.svedomi x.vyrecnost
+=vymluva 2 yx-10
+{x} má pokaždé jinou výmluvu. Dnes za to prý může koza.
+{x} has a new excuse every time. Today it was the goat.
+> vraci + 25 x.svedomi
+> odprac + 30 x.pracovitost y.pruznost
+> spor - 35 y.vznetlivost y.tvrdohlavost
+=spor 2 yx-20 xy-12 y.c:vztek
+{y} chce svoje zpátky a říká to před lidmi.
+{y} wants it back and says so in front of everyone.
+> odpust + 25 y.velkorysost y.soucit
+> odprac + 35 x.stud x.pracovitost
+> zlom - 35 -x.svedomi y.pomstychtivost
+=vraci 0 x.j-3 y.j+4 yx+18 xy+8 x.t:svedomi+2
+{x} vrací všechno a kousek navíc.
+{x} returns everything and a bit more.
+=odprac 0 x.s:unaveny_ y.d+5 yx+20 x.t:pracovitost+2
+{x} dluh odpracuje. {y} má na zimu dost dřeva.
+{x} works off the debt. {y} has enough wood for the winter.
+=odpust 0 xy+30 x.c:vdecnost y.s:klidnyS x.p:obdiv:y
+{y} nad dluhem mávne rukou.
+{y} waves the debt away.
+=zlom 0 yx-30 xy-20 y.p:krivda:x o.x-5
+{x} dluh neuznává. {y} si to nenechá líbit.
+{x} denies the debt. {y} will not let it go.
+
+@prank k 2 smich zabava
+Žert za žertem § Prank for prank
+=start 1 y.c:trapas x.c:pobaveni
+{x} přivazuje kliku ke koze. {y} nemůže z domu.
+{x} ties a door handle to a goat. {y} cannot get out of the house.
+> vrat + 50 y.hravost y.fantazie
+> urazka - 30 -y.humor y.vznetlivost
+=vrat 1 x.c:trapas y.c:pobaveni
+{y} odpovídá: v polévce je mýdlo a {x} dělá bubliny.
+{y} strikes back: there is soap in the soup and {x} is blowing bubbles.
+> velky + 45 x.fantazie x.hravost
+> mir + 25 x.klidnost y.klidnost
+> prehnali - 25 -x.opatrnost -y.opatrnost
+=velky 1 o.x+2 o.y+2
+Celá osada čeká, co přijde dál. {x} přestavuje studnu o tři kroky vedle. Aspoň to tvrdí.
+Everyone waits for what comes next. {x} claims to have moved the well three steps to the left.
+> kralove + 50 x.humor y.humor
+> prehnali - 30 -x.svedomi
+=urazka 0 yx-20 x.c:vina y.s:naladaZla
+{y} se nesměje. Vůbec.
+{y} is not laughing. Not at all.
+=mir 0 xy+15 yx+15
+{x} a {y} uzavírají příměří. Koza je volná.
+{x} and {y} call a truce. The goat is free.
+=prehnali 0 y.z15 xy-5 yx-15 x.s:zahanbeny o.x-4
+Poslední žert skončil modřinami. {y} má ruku v obvazu.
+The last prank ended in bruises. {y} has a bandaged arm.
+=kralove 0 x.p:kumpan:y y.p:kumpan:x xy+30 yx+30 o.x+5 o.y+5 x.s:rozjareny y.s:rozjareny
+{x} a {y} jsou odteď postrach osady. Všichni se na ně těší.
+{x} and {y} are now the terror of the settlement, and everyone looks forward to it.
+
+@zahada k 3 lupa svet
+Kdo to udělal § Who did it
+=start 2 x.c:zvedavost
+Někdo pomaloval všechny ploty na modro. {x} začíná pátrat.
+Someone has painted every fence blue. {x} starts an investigation.
+> stopa + 50 x.bystrost x.smysly
+> obvineni - 35 -x.trpelivost x.sebejistota
+=stopa 2 x.t:smysly+2
+{x} nachází modré stopy. Vedou ke dvěma domům: {y} a {z}.
+{x} finds blue footprints. They lead to two houses: those of {y} and {z}.
+> pravda_ + 45 x.bystrost x.trpelivost
+> obvineni - 30 -x.trpelivost
+> priznani 0 25 z.svedomi z.uprimnost
+=obvineni 2 yx-20 y.c:vzdor
+{x} ukazuje prstem na nevinného člověka. Je to {y}.
+{x} points a finger at someone innocent. It is {y}.
+> omluva + 40 x.svedomi z.svedomi
+> spor - 35 x.tvrdohlavost y.vznetlivost
+=pravda_ 0 x.s:hrdyS o.x+5 zx+5 z.s:zahanbeny x.t:bystrost+2
+Záhada je vyřešená. Barvu má na svědomí {z}. Prý to potřebovalo oživit.
+Mystery solved: it was {z}, who says the place needed cheering up.
+=priznani 0 z.s:omluveny o.z+4 xz+10
+Přiznání přišlo samo. {z} nabízí i zelenou.
+The confession comes unasked. {z} also has green on offer.
+=omluva 0 xy+15 yx+12 x.p:usmireny:y x.t:opatrnost+2
+{x} se omlouvá. {y} si za to nechává přebarvit plot zpátky.
+{x} apologises. {y} gets the fence repainted as compensation.
+=spor 0 yx-25 xy-10 y.p:krivda:x z.s:tajnostkar
+Pravda zůstala skrytá. {y} je uražený člověk a {z} mlčí.
+The truth stays hidden. {y} is offended and {z} says nothing.
+
+@ztrata_ k 2 pytel dar xy>-10
+Ztracená věc § Something lost
+=start 1 x.c:smutek
+{x} nemůže najít věc, na které hodně záleží. Pomáhá hledat {y}.
+{x} cannot find something that matters a lot. {y} helps to look.
+> nalez + 45 y.smysly y.trpelivost
+> hloub 0 35 x.tvrdohlavost
+> vzdat - 25 -x.trpelivost
+=hloub 2 xy+6 yx+6
+Hledá se už i v komíně. {x} a {y} si u toho povídají.
+The search has reached the chimney. {x} and {y} chat along the way.
+> nalez + 45 x.stesti y.smysly
+> nova + 35 y.velkorysost y.fantazie
+> podez - 25 -x.klidnost x.opatrnost
+=podez 1 xy-18 y.c:smutek
+{x} začíná podezírat i toho, kdo pomáhá.
+{x} begins to suspect the one who is helping.
+> kapsa + 50 x.svedomi
+> zlost - 40 y.vznetlivost y.pycha
+=nalez 0 xy+25 yx+10 x.s:nalada x.c:vdecnost
+Našlo se to. Leželo to celou dobu na stole.
+Found. It was on the table the whole time.
+=nova 0 xy+30 yx+12 x.ve x.c:dojeti
+{y} vyrobí novou. {x} říká, že je lepší než ta stará.
+{y} makes a new one. {x} says it is better than the old one.
+=vzdat 0 x.t:odolnost+3 x.s:klidnyS
+{x} přestává hledat a zjišťuje, že to jde i bez toho.
+{x} gives up the search and finds that life goes on without it.
+=kapsa 0 xy+20 yx+6 x.s:zahanbeny
+{x} sáhne do kapsy. Je to tam.
+{x} reaches into a pocket. It is there.
+=zlost 0 yx-28 y.p:zklamani:x xy-5
+{y} odchází a bouchne dveřmi, i když tam žádné nejsou.
+{y} walks out and slams a door that is not even there.
+
+@ucednik d 2 kniha mluv xy>5
+Mistr a učedník § Master and apprentice
+=start 3 yx+8 y.t:pracovitost+1
+{y} se chce všechno naučit. Učí {x}.
+{y} wants to learn everything. The teacher is {x}.
+> pokrok + 50 y.pracovitost x.trpelivost
+> chyba - 35 -y.soustredeni -x.trpelivost
+=pokrok 3 y.t:bystrost+3 x.c:pycha
+{y} dělá pokroky a {x} se chlubí po celé osadě.
+{y} is improving and {x} brags about it everywhere.
+> prekona 0 45 y.bystrost y.dravost
+> mistr + 45 x.velkorysost y.vernost
+=chyba 2 x.c:vztek y.c:stud
+Druhá zbouraná zeď za týden. {x} počítá do deseti.
+The second collapsed wall this week. {x} is counting to ten.
+> vyhazov - 40 x.vznetlivost -x.trpelivost
+> pokrok + 45 x.trpelivost y.odolnost
+=prekona 2 xy-6 x.c:zavist
+{y} už to umí líp. Všichni to vidí, i {x}.
+{y} is better at it now. Everyone can see it, including {x}.
+> hrdost + 50 x.velkorysost -x.pycha
+> zast - 40 x.pycha x.zarlivost
+=mistr 0 y.r:drice y.p:ucitel:x x.p:zak:y xy+25 yx+30 o.y+4
+{y} dostává vlastní nářadí. {x} se tváří, že to nic není.
+{y} is given a set of tools. {x} pretends it is no big deal.
+=vyhazov 0 yx-20 xy-10 y.t:nezavislost+4 y.s:odhodlany
+{x} učení ukončí. {y} si to dodělá po svém.
+{x} calls it off. {y} will figure out the rest alone.
+=hrdost 0 xy+20 yx+30 x.s:hrdyS y.p:vzor:x x.p:zak:y
+{x} se chodí učit k vlastnímu učedníkovi. Vyučuje {y}.
+{x} now takes lessons from the former apprentice, {y}.
+=zast 0 xy-25 x.p:souper:y y.p:souper:x
+{x} to neunese. Z učení je soupeření.
+{x} cannot bear it. The lessons turn into a rivalry.
+
+@fama k 3 mluv_ lest
+Drb, co se utrhl ze řetězu § A rumour off the leash
+=start 1 z.c:pobaveni
+{z} povídá, že {x} má doma medvěda.
+{z} is saying that {x} keeps a bear at home.
+> roste - 55 z.vyrecnost y.vyrecnost
+> overeni + 35 y.bystrost y.zvedavost
+=roste 2 x.c:zmatek o.x-3
+{y} už ví, že medvědi jsou dva a že {x} s nimi mluví.
+{y} has heard there are two bears, and that {x} talks to them.
+> panika - 40 y.bazlivost
+> vyuzije + 35 x.humor x.sebejistota
+> overeni 0 25 y.zvedavost
+=overeni 1 y.t:zvedavost+2
+{y} jde nakouknout oknem.
+{y} goes to peek through the window.
+> kozich + 55 y.humor
+> panika - 30 y.bazlivost
+=panika 0 o.x-10 x.s:zlomeneS x.p:krivda:z xz-30
+Lidé obcházejí dům velkým obloukem. {x} ví, komu za to poděkovat.
+People give the house a wide berth. {x} knows whom to thank.
+=vyuzije 0 x.j+4 o.x+7 x.s:slavny xz+15
+{x} vybírá jídlo za prohlídku medvěda. Medvěd má zrovna volno.
+{x} charges food to see the bear. The bear happens to have the day off.
+=kozich 0 yx+12 xy+8 z.s:zahanbeny o.x+3
+Medvěd je starý kožich na věšáku. {z} tvrdí, že to říkal někdo jiný.
+The bear is an old fur coat on a hook. {z} insists that somebody else started it.
+
+@kapelaS k 3 nota zabava xy>0
+Tři lidé a jedna písnička § Three people and one song
+=start 2 x.c:nadseni y.c:nadseni z.c:nadseni
+{x}, {y} a {z} zakládají kapelu. Nikdo z nich na nic nehraje.
+{x}, {y} and {z} start a band. None of them can play anything.
+> zkouska + 55 x.pracovitost z.hlas
+> nazev - 40 x.tvrdohlavost y.tvrdohlavost
+=zkouska 2 *+6 o.x-2
+Zkoušejí každý večer. Sousedé začali chodit spát dřív.
+They rehearse every evening. The neighbours have started going to bed early.
+> koncert + 55 x.hlas y.hlas z.hlas
+> nazev - 30 y.pycha z.pycha
+=nazev 2 *-6
+Hádají se o název. Zatím vede „Ještě nevíme“.
+They argue about the name. “Not Sure Yet” is in the lead.
+> koncert + 45 x.pruznost y.pruznost
+> rozpad - 40 x.pycha y.vznetlivost
+> solo 0 25 z.nezavislost z.dravost
+=koncert 1 o.x+3 o.y+3 o.z+3
+Koncert začíná. Pes vyje v přesně správné tónině.
+The concert begins. A dog howls in exactly the right key.
+> slava + 55 x.hlas x.sebejistota
+> fiasko - 35 -x.hlas -y.hlas
+=slava 0 *+25 x.s:slavny y.s:slavny z.s:slavny o.x+6 o.y+6 o.z+6
+Lidé chtějí přídavek. {x}, {y} a {z} hrají tu jedinou písničku pětkrát.
+People want more. {x}, {y} and {z} play their only song five times.
+=fiasko 0 *+15 x.t:odolnost+3 y.t:odolnost+3 z.t:odolnost+3 x.c:trapas
+Publikum odešlo po druhé notě. Kapela to považuje za úspěch.
+The audience left after the second note. The band considers it a success.
+=rozpad 0 *-15 x.p:zklamani:y
+Kapela končí kvůli uměleckým neshodám. Vydržela o něco míň než ty neshody.
+The band splits over artistic differences, which outlive the band.
+=solo 0 z.s:hrdyS xz-15 yz-15 z.t:sebejistota+4
+{z} pokračuje bez ostatních a s vlastním názvem.
+{z} carries on alone under a new name.
+
+@strasid d 2 duch svet
+Něco chodí v noci § Something walks at night
+=start 1 x.c:strach
+{x} slyší v noci kroky. {y} tvrdí, že je to vítr.
+{x} hears footsteps at night. {y} says it is the wind.
+> hlidka + 50 x.odolnost y.zvedavost
+> nespi - 35 x.bazlivost
+=hlidka 1 xy+8 yx+8
+{x} a {y} hlídají celou noc pod jednou dekou.
+{x} and {y} keep watch all night under one blanket.
+> jezek + 45 y.smysly
+> duchP 0 30 x.duchovno y.duchovno
+> utek - 25 -x.odolnost -y.odolnost
+=nespi 2 x.s:nevyspaly yx+4
+{x} nespí už druhou noc a mluví s dveřmi.
+{x} has not slept for two nights and is talking to the door.
+> hlidka + 50 y.soucit
+> utek - 35 x.bazlivost
+=jezek 0 xy+15 yx+15 x.s:nalada x.c:uleva
+Je to ježek v botě. Dostává jméno.
+It is a hedgehog in a boot. It gets a name.
+=duchP 0 x.t:duchovno+6 y.t:duchovno+6 x.s:pozehnani x.p:spiklenec:y y.p:spiklenec:x
+Nikdy neřeknou, co viděli. {x} a {y} se od té doby jen usmívají.
+They never tell what they saw. {x} and {y} just smile about it.
+=utek 0 x.s:prokleti y.c:strach xy+6
+Vyběhnou ven v noční košili a vzbudí celou osadu.
+They run out in their nightshirts and wake the whole settlement.
+
+@spiknuti d 3 klobouk navrh xy>10
+Spiknutí tří § A plot of three
+=start 2 x.p:spiklenec:y y.p:spiklenec:x x.s:tajnostkar
+{x} a {y} se scházejí po setmění a mají plán. Nikdo neví jaký.
+{x} and {y} meet after dark and have a plan. Nobody knows what it is.
+> nabor 0 50 x.vyrecnost y.vernost
+> zrada - 30 -y.vernost
+=nabor 2 zx+6
+Přibírají třetího člověka. {z} kývá, ale moc tomu nerozumí.
+They bring in a third. {z} nods without quite understanding.
+> prevrat - 40 x.dravost x.vudcovstvi
+> oslava + 40 x.velkorysost y.hravost
+> zrada - 30 z.uprimnost -z.vernost
+=zrada 1 x.c:vztek
+Někdo to vykecal. {x} hledá, kdo to byl.
+Somebody talked. {x} wants to know who.
+> rozchodS - 50 x.pomstychtivost
+> smich + 35 x.humor
+=prevrat 0 x.m+20 o.x-5 x.s:odhodlany
+{x} vstoupí doprostřed návsi a oznámí, že teď rozhoduje. Někteří tleskají, jiní odcházejí.
+{x} steps onto the green and announces who is in charge now. Some clap, others leave.
+=oslava 0 *+20 o.x+8 o.y+8 o.z+8
+Celý tajný plán byl oslava pro všechny.
+The whole secret plan was a party for everyone.
+=rozchodS 0 xy-25 yx-20 x.p:zklamani:y y.s:podezrivavy
+Ze spiknutí zbylo jen podezírání.
+Nothing is left of the plot but suspicion.
+=smich 0 *+10 x.c:pobaveni
+Plán byl tak zamotaný, že mu nerozuměli ani oni sami.
+The plan was so tangled that even they did not understand it.
+
+@nemocny_ k 2 nemoc dar
+U postele § At the bedside
+=start 1 x.s:unaveny_ x.c:smutek
+{x} leží a nic nechutná. {y} sedí vedle.
+{x} is in bed and nothing tastes good. {y} sits beside them.
+> polevka + 55 y.soucit y.trpelivost
+> kouzla 0 30 y.podivinstvi y.duchovno
+> odchod - 25 -y.trpelivost
+=polevka 2 xy+12 y.s:unaveny_
+{y} vaří polévku, vypráví a zase vaří polévku.
+{y} makes soup, tells stories and makes more soup.
+> zdravi + 65 x.zdravi x.odolnost
+> prenos - 25 -y.zdravi
+=kouzla 1 x.c:zmatek
+{y} přikládá na čelo teplý kámen a syrovou cibuli.
+{y} applies a warm stone and a raw onion.
+> zdravi + 45 x.duchovno
+> kychani 0 40 x.humor
+=zdravi 0 xy+30 yx+12 x.s:vyspaly x.t:zdravi+3 x.p:zachrance:y y.p:zachraneny:x
+{x} vstává a jí za tři. Zásluhu na tom má {y}.
+{x} gets up and eats for three, thanks to {y}.
+=prenos 0 y.z20 xy+20 yx+6
+Teď leží {y} a polévku vaří {x}.
+Now {y} is in bed and {x} is making the soup.
+=kychani 0 xy+15 yx+10 x.s:nalada
+Cibule nepomohla, ale smích ano.
+The onion did not help, but the laughter did.
+=odchod 0 xy-15 x.t:nezavislost+3 y.c:vina
+{y} odejde pro vodu a nevrátí se. {x} se uzdraví ze vzteku.
+{y} goes to fetch water and does not come back. {x} recovers out of spite.
+
+@vareni d 3 stul zabava
+Velká kuchařská bitva § The great cook-off
+=start 1 x.c:nadseni y.c:nadseni
+{x} a {y} vaří o závod. Porotu dělá {z}.
+{x} and {y} compete at the stove. The judge is {z}.
+> vune + 50 x.smysly y.smysly
+> sabotaz - 30 -x.svedomi -y.svedomi
+=vune 1 o.x+2 o.y+2
+Voní to až k řece. Lidé si nosí vlastní lžíce.
+The smell reaches the river. People bring their own spoons.
+> vyhraX 0 38 x.smysly x.trpelivost
+> vyhraY 0 38 y.smysly y.trpelivost
+> plichta + 28 z.pruznost z.stud
+=sabotaz 1 xy-10 yx-10
+Někdo vyměnil sůl za písek.
+Someone has swapped the salt for sand.
+> kase + 45 x.humor y.humor
+> bitva - 45 x.vznetlivost y.vznetlivost
+=vyhraX 0 x.s:hrdyS x.t:sebejistota+2 zx+10 o.x+6 yx+4
+{z} si přidává potřetí. Vyhrává {x}.
+{z} takes a third helping. {x} wins.
+=vyhraY 0 y.s:hrdyS y.t:sebejistota+2 zy+10 o.y+6 xy+4
+{z} si přidává potřetí. Vyhrává {y}.
+{z} takes a third helping. {y} wins.
+=plichta 0 z.s:prejedeny *+12
+{z} se nedokáže rozhodnout a sní všechno.
+{z} cannot decide and eats everything.
+=kase 0 *+20 x.c:pobaveni y.c:pobaveni
+Písková kaše se nedá jíst, ale staví se z ní pěkně.
+Sand porridge is inedible but excellent for building.
+=bitva 0 *+4 x.s:zablaceny y.s:zablaceny z.s:zablaceny xy-12 yx-12
+Jídlo létá vzduchem. {z} dává oběma nulu.
+Food is flying. {z} gives both of them zero points.
+
+@rivalove d 2 pest zle xy<5
+Souboj, který odkládají § The duel they keep postponing
+=start 1 x.s:odhodlany y.s:odhodlany
+{x} vyzývá na souboj. Výzvu přijímá {y}.
+{x} issues a challenge. {y} accepts.
+> odklad 0 50 x.opatrnost y.opatrnost
+> souboj - 40 x.dravost y.dravost
+=odklad 2 xy+4 yx+4
+Souboj se odkládá kvůli dešti, který nepřišel.
+The duel is postponed because of rain that never came.
+> odklad2 0 45 x.opatrnost
+> souboj - 35 x.vznetlivost
+> caj + 30 x.klidnost y.soucit
+=odklad2 2 xy+4 yx+4
+Souboj se odkládá podruhé. {x} nemá čisté boty.
+The duel is postponed again. {x} has no clean boots.
+> caj + 65 x.humor y.humor
+> souboj - 30 y.vznetlivost
+=souboj 1 xy-6 yx-6
+Stojí proti sobě a nikdo nechce začít.
+They face each other and neither wants to begin.
+> ranaX - 35 x.vydrz x.hbitost
+> ranaY - 35 y.vydrz y.hbitost
+> obetiP + 30 x.soucit y.soucit
+=caj 0 xy+20 yx+20 x.p:usmireny:y y.p:usmireny:x
+Místo souboje je čaj. {x} i {y} tvrdí, že by to bylo dopadlo jinak.
+There is tea instead of a duel. {x} and {y} both claim it would have gone differently.
+=ranaX 0 y.z25 x.s:hrdyS yx-20 x.p:souper:y y.p:souper:x
+{x} vyhrává a {y} kulhá domů.
+{x} wins and {y} limps home.
+=ranaY 0 x.z25 y.s:hrdyS xy-20 x.p:souper:y y.p:souper:x
+{y} vyhrává a {x} kulhá domů.
+{y} wins and {x} limps home.
+=obetiP 0 xy+30 yx+30 x.p:pritel:y y.p:pritel:x x.c:uleva
+Oba odhodí hole. {x} a {y} se obejmou.
+Both drop their sticks. {x} and {y} embrace.
+
+@novacek k 3 dvere dar
+Nový člověk ve skupině § Someone new in the group
+=start 2 z.c:nervozita
+{z} chce patřit k ostatním. {x} a {y} se na to dívají každý jinak.
+{z} wants to belong. {x} and {y} see it differently.
+> zkouska 0 45 x.hravost y.opatrnost
+> naruc + 40 x.soucit y.soucit
+> stranou - 30 -x.soucit y.pycha
+=zkouska 1 z.t:odolnost+2
+Zkouška: přinést z lesa něco, co tam není.
+The test: bring back something from the forest that is not there.
+> obstal + 55 z.fantazie z.humor
+> stranou - 30 -z.sebejistota
+=naruc 0 *+22 z.c:vdecnost z.t:sebejistota+3
+Žádná zkouška. {x} a {y} prostě posunou lavici.
+No test at all. {x} and {y} simply make room on the bench.
+=obstal 0 *+25 z.s:hrdyS z.p:kumpan:x x.p:kumpan:z
+{z} přináší ticho v krabici. Všichni uznávají, že je to dobré.
+{z} brings back some silence in a box. Everyone agrees that it is good.
+=stranou 2 z.c:osameni zx-10 zy-10
+{z} sedí stranou.
+{z} sits apart from the others.
+> obrat + 45 x.svedomi y.svedomi
+> vlastni 0 40 z.nezavislost
+=obrat 0 xz+20 zx+15 x.t:soucit+3 x.p:ochrance:z
+{x} si přisedne. Nic neříká, jen podá půlku chleba.
+{x} sits down next to them, says nothing and hands over half a loaf.
+=vlastni 0 z.t:nezavislost+5 z.s:odhodlany o.z+5
+{z} si najde vlastní lavici. Druhý den je plná.
+{z} finds another bench. The next day it is full.
+
+@milenci d 2 zlomene laska par:xy
+Když to skřípe § When it creaks
+=start 2 xy-8 yx-8 x.c:osameni
+{x} a {y} spolu mluví jen o tom, kdo přinese vodu.
+{x} and {y} only talk about who fetches the water.
+> rec_ + 45 x.uprimnost y.uprimnost
+> ticho_ - 35 x.tvrdohlavost y.tvrdohlavost
+> prekvap + 25 x.fantazie y.humor
+=ticho_ 2 xy-10 yx-10
+Doma je takové ticho, že je slyšet růst obilí.
+It is so quiet at home that you can hear the wheat grow.
+> rec_ + 45 x.svedomi
+> vyhroc - 35 x.vznetlivost y.vznetlivost
+=rec_ 1 x.c:uleva y.c:uleva
+Povídají si do rána. Poprvé po dlouhé době.
+They talk until dawn for the first time in ages.
+> znovu + 65 x.vernost y.vernost
+> pravdaB - 25 x.nezavislost y.nezavislost
+=prekvap 0 xy+25 yx+25 x.s:zamilovanost y.s:zamilovanost
+{x} vyzdobí dům listím. {y} předstírá, že kvůli alergii teče slza.
+{x} decorates the house with leaves. {y} blames the tear on allergies.
+=vyhroc 0 xy-25 yx-25 x.s:rozcileny y.s:rozcileny
+Talíře létají. Zbyly dva a oba jsou prasklé.
+Plates fly. Two are left and both are cracked.
+=znovu 0 xy+30 yx+30 x.s:klidnyS y.s:klidnyS
+Začínají znovu, jen už se znají.
+They start over, only this time they know each other.
+=pravdaB 0 xy-5 yx-5 x.t:uprimnost+3 y.t:uprimnost+3 x.s:zamyslen y.s:zamyslen
+Řeknou si pravdu a zatím nevědí, co s ní.
+They tell each other the truth and do not know what to do with it yet.
+
+@vynalez_ d 2 zarovka prace
+Stroj na všechno § A machine for everything
+=start 2 x.s:inspirace
+{x} staví stroj. {y} drží šrouby a ptá se, k čemu to je.
+{x} is building a machine. {y} holds the screws and asks what it is for.
+> bezi_ + 45 x.bystrost y.trpelivost
+> dym - 40 -x.opatrnost
+=bezi_ 2 xy+8 yx+8
+Stroj běží. Zatím dělá jen hluk, ale velmi spolehlivě.
+The machine runs. So far it only makes noise, but very reliably.
+> uspech + 45 x.fantazie x.bystrost
+> dym - 35 -x.opatrnost -x.poradek
+> umeniS 0 25 x.podivinstvi y.fantazie
+=dym 1 x.c:strach y.c:strach
+Ze stroje se kouří. Stroj přitom vůbec nemá hořet.
+Smoke rises from the machine. Nothing in it is supposed to burn.
+> vybuch - 45 -x.stesti
+> uspech + 35 y.bystrost y.klidnost
+=uspech 0 x.d+6 y.d+4 x.s:hrdyS xy+18 yx+18 o.x+5
+Stroj štípe dřevo. Nikdo to neplánoval.
+The machine chops wood. Nobody planned that.
+=vybuch 0 x.z15 x.s:zablaceny y.s:zablaceny yx-8 x.t:opatrnost+4 y.c:pobaveni
+Bum. {x} a {y} mají černé obličeje a žádné obočí.
+Boom. {x} and {y} have black faces and no eyebrows.
+=umeniS 0 x.s:slavny xy+12 yx+12 o.x+4
+Stroj se postaví na podstavec a prohlásí se za sochu.
+The machine is put on a pedestal and declared a sculpture.
+
+@hranice_ d 2 kytka prace
+Čí je ta hruška § Whose pear is it
+=start 2
+Strom roste na jednom pozemku a hrušky padají na druhý. {x} a {y} je sbírají v noci.
+The tree grows on one plot and the pears fall on the other. {x} and {y} both collect them at night.
+> potkani 0 60 x.tajemnost y.tajemnost
+> plotV - 35 x.hromadeni y.hromadeni
+=potkani 1 x.c:trapas y.c:trapas
+Potkají se v noci s košíkem. Oba tvrdí, že jdou na houby.
+They meet at night with baskets. Both claim to be picking mushrooms.
+> kolac + 55 x.humor y.velkorysost
+> plotV - 35 x.dravost y.dravost
+=plotV 2 xy-12 yx-12 x.d-2
+{x} staví uprostřed sadu zástěnu z prken.
+{x} puts up a wall of planks in the middle of the orchard.
+> kolac + 30 y.pruznost
+> pila_ - 40 y.vznetlivost y.dravost
+=kolac 0 x.j+4 y.j+4 xy+25 yx+25 x.p:usmireny:y y.p:usmireny:x
+Pečou společný hruškový koláč. Je obrovský.
+They bake a shared pear pie. It is enormous.
+=pila_ 0 xy-25 yx-25 x.d+5 y.p:nepritel:x x.p:nepritel:y
+{y} strom pokácí. Hrušky nemá nikdo a dřevo leží na obou stranách.
+{y} cuts the tree down. Nobody has pears and there is wood on both sides.
+
+@sazkaV d 3 kostka lest
+Velká sázka § The big bet
+=start 1 x.c:nadseni
+{x} se vsadí, že {z} se do tří dnů začne smát. {y} sází proti.
+{x} bets that {z} will laugh within three days. {y} bets against it.
+> pokusy + 60 x.humor x.fantazie
+> podplat - 30 -y.svedomi y.dravost
+=pokusy 2 x.c:pobaveni z.c:zmatek
+{x} zkouší klobouk z ryby, chůzi po rukou a projev ke studni.
+{x} tries a fish hat, walking on hands and a speech to the well.
+> smichZ + 50 z.humor x.humor
+> kamenZ 0 40 -z.humor z.klidnost
+=podplat 1 y.j-2 z.j+2
+{y} dává jídlo za to, že {z} zůstane v klidu.
+{y} pays in food so that {z} keeps a straight face.
+> smichZ + 35 z.humor
+> kamenZ 0 35 z.klidnost
+> praskne - 40 z.uprimnost
+=smichZ 0 x.j+4 y.j-4 zx+18 z.s:nalada x.s:hrdyS
+{z} vyprskne smíchy. {x} vyhrává.
+{z} bursts out laughing. {x} wins.
+=kamenZ 0 y.j+4 x.j-4 y.s:hrdyS xz+6 z.s:klidnyS
+{z} nehne ani brvou. {y} vyhrává a třetí den se směje jen {z}, ale až doma.
+{z} does not move a muscle. {y} wins, and {z} only laughs once safely at home.
+=praskne 0 xy-22 o.y-6 y.s:zahanbeny z.t:uprimnost+2
+Podplácení prasklo. {y} platí dvakrát.
+The bribe comes out. {y} pays twice.
+
+@pratelstvi k 2 ruce dar xy>-15 xy<25
+Dva cizí lidé § Two strangers
+=start 2 xy+6 yx+6
+{x} a {y} zjistí, že oba sbírají stejné kamínky.
+{x} and {y} discover that they collect the same pebbles.
+> casto + 60 x.zvedavost y.hravost
+> rozdil - 30 -x.pruznost -y.pruznost
+=casto 2 xy+12 yx+12
+Chodí spolu k vodě a ani nemusí mluvit.
+They walk to the water together without having to talk.
+> navzdy + 60 x.vernost y.vernost
+> zkouskaP 0 40 x.stesti
+=zkouskaP 1 x.c:nervozita
+{x} má průšvih a {y} musí volit, na čí straně být.
+{x} is in trouble and {y} has to choose sides.
+> navzdy + 60 y.vernost y.odolnost
+> zrada_ - 35 -y.vernost y.opatrnost
+=rozdil 0 xy-6 yx-6 x.s:zamyslen
+Zbytek nesedí. Zůstanou jen kamínky.
+Nothing else matches. Only the pebbles remain.
+=navzdy 0 xy+40 yx+40 x.p:pritel:y y.p:pritel:x x.ve y.ve
+Vymění si nejhezčí kamínek. {x} a {y} jsou přátelé.
+They trade their finest pebbles. {x} and {y} are friends.
+=zrada_ 0 xy-30 yx-5 x.p:zklamani:y y.c:vina
+{y} se dívá jinam. {x} to vidí.
+{y} looks the other way, and {x} notices.
+
+@hvezdaP d 2 hvezda zabava
+Náhlá sláva § Sudden fame
+=start 2 x.s:slavny o.x+3
+{x} se ze dne na den stává hvězdou. Nikdo přesně neví proč.
+{x} becomes a star overnight. Nobody is quite sure why.
+> pada - 45 x.pycha -x.klidnost
+> skromne + 40 -x.pycha x.klidnost
+> manazer 0 35 y.dravost y.vyrecnost
+=manazer 2 y.j+2
+{y} se prohlásí za zástupce a vybírá vstupné.
+{y} takes on the role of agent and charges for admission.
+> pada - 45 y.dravost
+> dvojice + 40 x.humor y.svedomi
+=pada 1 o.x-6 yx-8
+{x} chce, aby se před domem čekalo ve frontě.
+{x} wants people to queue outside the house.
+> zem + 50 y.uprimnost x.bystrost
+> samaS - 35 x.pycha
+=skromne 0 o.x+9 x.t:klidnost+3 xy+8
+{x} se na slávu usměje a jde nosit vodu.
+{x} smiles at the fame and goes to fetch water.
+=dvojice 0 x.p:kumpan:y y.p:kumpan:x xy+22 yx+22 x.j+3 y.j+3
+{x} a {y} spolu objíždějí okolní dvory.
+{x} and {y} go on a tour of the nearby yards.
+=zem 0 xy+15 yx+10 x.s:zahanbeny x.t:pycha-5
+{y} řekne pravdu do očí. {x} se začne zase zdravit s lidmi.
+{y} says it to their face. {x} starts greeting people again.
+=samaS 0 x.s:zlomeneS o.x-5 x.t:samota+4
+Fronta nepřijde. {x} čeká před domem na lidi, kteří mají jinou hvězdu.
+The queue never comes. {x} waits for people who already have another star.
+
+@dary_ k 3 dar dar
+Dárek, který obešel svět § The gift that went around
+=start 2 xy+10 x.c:radost
+{x} dává dárek. Dostává ho {y}, komu se vůbec nelíbí.
+{x} gives a present to {y}, who does not like it at all.
+> dal_ - 50 -y.uprimnost y.hromadeni
+> pravdaD + 35 y.uprimnost
+=dal_ 2 zy+12
+{y} ho tajně předává dál. Teď ho má {z}.
+{y} secretly passes it on. Now {z} has it.
+> kruh - 45 z.velkorysost
+> libi + 40 z.citlivost
+=kruh 0 z.c:pobaveni xz+8 x.c:zmatek y.s:zahanbeny xy-10
+{z} ho daruje dál. Obdarovaný člověk: {x}.
+{z} gives it away again. The lucky recipient is {x}.
+=libi 0 zy+15 z.s:nalada xy-4 xz+12
+{z} dárek miluje a nosí ho všude. {x} si toho všimne.
+{z} loves it and takes it everywhere. {x} notices.
+=pravdaD 0 yx+15 xy+12 y.t:uprimnost+2 x.c:pobaveni
+{y} se přizná. {x} taky: ten dárek kdysi dostal{x:|a} od někoho, kdo ho nechtěl.
+{y} admits it. So does {x}: it was once a gift from somebody who did not want it.
+
+@snilek_ d 2 mesic svet
+Odejít, nebo zůstat § To leave or to stay
+=start 2 x.s:zamyslen x.c:stesk
+{x} balí ranec a dívá se k obzoru. {y} dělá, že si toho nevšímá.
+{x} packs a bundle and looks at the horizon. {y} pretends not to notice.
+> slova + 50 y.uprimnost y.citlivost
+> mlci - 40 y.stud y.tvrdohlavost
+=slova 1 xy+12
+{y} řekne, co doteď nešlo přes rty.
+{y} finally says what would not come out before.
+> zustane + 60 x.vernost
+> spolecne 0 35 y.vzruseni x.vzruseni
+=mlci 1 y.c:smutek
+{x} jde k poslednímu domu a zpomaluje.
+{x} walks towards the last house, slowing down.
+> slova + 45 y.svedomi
+> zustane 0 30 x.pohodli
+> dalka - 35 x.nezavislost
+=zustane 0 xy+22 yx+22 x.s:klidnyS
+{x} ranec zase vybalí. Byl v něm jen sýr.
+{x} unpacks the bundle. There was only cheese inside.
+=spolecne 0 xy+30 yx+30 x.t:vzruseni+4 y.t:vzruseni+4 x.p:kumpan:y y.p:kumpan:x
+Vyrazí spolu za kopec a večer jsou zpátky. Stačilo to.
+They go over the hill together and are back by evening. It was enough.
+=dalka 0 x.t:nezavislost+5 y.s:zlomeneS yx-8 x.s:odhodlany
+{x} spí tu noc pod širým nebem a od té doby chodí svou cestou.
+{x} spends the night under the open sky and has walked a separate path ever since.
+
+@klub k 3 hvezda svet
+Tajný klub § The secret club
+=start 2 *+6 x.c:nadseni
+{x}, {y} a {z} zakládají klub. První pravidlo zní, že se o něm nemluví.
+{x}, {y} and {z} found a club. The first rule is not to talk about it.
+> mluvi - 45 y.vyrecnost z.vyrecnost
+> ukol + 50 x.fantazie
+=mluvi 1 o.x+3 o.y+3
+Do večera se chce přidat dvacet lidí.
+By evening twenty people want to join.
+> otevre + 50 x.velkorysost -y.samota
+> prisnost - 35 x.vudcovstvi x.poradek
+=ukol 2 *+6
+Úkol klubu: vyhrabat jezero. Zatím mají louži.
+The mission of the club: dig a lake. So far they have a puddle.
+> louze + 60 x.humor y.odolnost
+> prisnost - 30 x.poradek
+=otevre 0 o.x+8 *+15 x.s:rozjareny
+Klub otevírá dveře. Už není tajný, ale je v něm veselo.
+The club opens its doors. It is no longer secret, but it is a lot of fun.
+=prisnost 0 yx-15 zx-15 y.p:spiklenec:z z.p:spiklenec:y
+{x} píše čtyřicet pravidel. {y} a {z} si zakládají vlastní klub.
+{x} writes forty rules. {y} and {z} start a club of their own.
+=louze 0 *+25 x.s:zablaceny y.s:zablaceny z.s:zablaceny
+Louže dostává jméno, břeh i kapitána. {x}, {y} a {z} jsou na ni pyšní.
+The puddle gets a name, a shore and a captain. {x}, {y} and {z} are proud of it.
+
+@soudN d 3 vahy navrh xy<5
+Kdo má pravdu § Who is right
+=start 1 xy-6 yx-6
+{x} a {y} chtějí, aby jejich spor někdo rozsoudil. Volba padá na třetího: {z}.
+{x} and {y} want someone to settle their dispute. They pick {z}.
+> posl + 55 z.trpelivost z.soucit
+> mince 0 35 z.humor z.pohodli
+=posl 2 xz+6 yz+6
+{z} poslouchá obě strany. Každá mluví celý den.
+{z} hears both sides. Each talks for a whole day.
+> dohodaN + 50 z.bystrost z.klidnost
+> stranaX 0 28 x.vyrecnost
+> stranaY 0 28 y.vyrecnost
+=mince 0 z.c:pobaveni xz-6 yz-6 o.z+4 xy+8 yx+8
+{z} hodí kamínkem do vzduchu. Spadne na střechu a spor končí.
+{z} tosses a pebble. It lands on a roof and the dispute is over.
+=dohodaN 0 xy+25 yx+25 o.z+9 z.s:hrdyS x.p:usmireny:y y.p:usmireny:x
+Oba odcházejí spokojení. {z} to sepíše, aby se na to nezapomnělo.
+Both leave satisfied. {z} writes it down so that nobody forgets.
+=stranaX 0 xz+18 yz-22 yx-12 x.s:hrdyS y.p:krivda:z
+{z} dává za pravdu jedné straně. Ve výhodě je {x}.
+{z} rules for one side, and it is {x}.
+=stranaY 0 yz+18 xz-22 xy-12 y.s:hrdyS x.p:krivda:z
+{z} dává za pravdu jedné straně. Ve výhodě je {y}.
+{z} rules for one side, and it is {y}.
+
+@pomsta_ d 2 maska zle xy<-5
+Dlouho plánovaná pomsta § A long-planned revenge
+=start 2 x.s:tajnostkar x.c:vztek
+{x} už týden něco kreslí do země a bručí. V plánku je i {y}.
+{x} has been drawing plans in the dirt and muttering for a week. {y} is in the drawing.
+> cin_ - 45 x.pomstychtivost x.dravost
+> pochyb + 40 x.svedomi x.soucit
+=pochyb 2 x.c:vina
+{x} zjistí, že {y} má dnes smůlu i bez cizí pomoci.
+{x} finds out that {y} is having a bad day without any help.
+> pusti + 60 x.soucit x.humor
+> cin_ - 30 x.tvrdohlavost
+=cin_ 1 yx-15 y.c:zmatek
+V noci se něco stane se střechou. Ráno na ní pase koza a bydlí pod ní {y}.
+Something happens to a roof overnight. In the morning a goat is grazing on it. It is the roof of {y}.
+> pravdaP + 40 y.humor
+> valka - 45 y.pomstychtivost y.vznetlivost
+=pusti 0 xy+18 x.s:klidnyS x.t:pomstychtivost-6
+{x} plán smaže nohou. Úleva je větší než radost z pomsty.
+{x} rubs the plan out with a foot. The relief beats any revenge.
+=pravdaP 0 xy+14 yx+8 y.c:pobaveni x.p:usmireny:y
+{y} si kozu nechá. {x} neví, co na to říct.
+{y} decides to keep the goat. {x} is lost for words.
+=valka 0 xy-25 yx-35 y.p:nepritel:x x.p:nepritel:y y.s:odhodlany
+{y} začíná kreslit vlastní plánek.
+{y} starts drawing a plan too.
+
+@sbor_ d 3 ohen navrh
+Každý chce něco jiného § Everyone wants something else
+=start 2
+{x} chce uprostřed osady ohniště, {y} jezírko a {z} klid.
+{x} wants a fire pit in the middle of the settlement, {y} a pond and {z} some quiet.
+> schuzeZ 0 55 x.vyrecnost y.vyrecnost
+> kopou - 40 x.dravost y.dravost
+=schuzeZ 1 *-3
+Mluví se do tmy. Všichni souhlasí, že se nesouhlasí.
+They talk until dark. Everyone agrees that they disagree.
+> spojeni + 50 z.fantazie x.pruznost y.pruznost
+> kopou - 35 x.tvrdohlavost
+> nic_ 0 30 x.pohodli y.pohodli
+=kopou 2 xy-10 yx-10
+{x} přes den kope ohniště a {y} do něj v noci nosí vodu.
+{x} digs a fire pit by day and {y} fills it with water by night.
+> spojeni + 45 x.humor y.humor
+> bahno - 45 x.vznetlivost y.vznetlivost
+=spojeni 0 *+22 o.x+5 o.y+5 o.z+5
+Vznikne teplé jezírko a kolem něj ticho. Nikdo tomu nevěří.
+The result is a warm pond surrounded by silence. Nobody can believe it.
+=bahno 0 *-14 x.s:zablaceny y.s:zablaceny z.s:rozcileny
+Uprostřed osady je bahno. Nejhlasitější je kvůli tomu {z}.
+There is mud in the middle of the settlement, and {z} is the loudest about it.
+=nic_ 0 *+6 z.s:klidnyS
+Nestane se nic. {z} to považuje za vítězství.
+Nothing happens. {z} considers it a victory.
+
+@zvireS k 2 tlapa dar
+Komu patří kocour § Whose cat is it
+=start 2 x.c:radost y.c:radost
+Toulavý kocour jí u dvou lidí a má dvě jména. Krmí ho {x} a {y}.
+A stray cat eats at two houses and has two names. It is fed by {x} and {y}.
+> zjisti 0 60 x.zvedavost y.zvedavost
+> pretah - 35 x.zarlivost y.zarlivost
+=zjisti 1 x.c:pobaveni
+{x} a {y} se potkají u stejné misky.
+{x} and {y} meet over the same bowl.
+> stridat + 55 x.velkorysost y.velkorysost
+> pretah - 35 x.zarlivost
+=pretah 2 xy-12 yx-12
+Kdo má lepší rybu, má kocoura. Kocour tloustne.
+Whoever has the better fish has the cat. The cat is getting fat.
+> treti 0 50 x.stesti
+> stridat + 40 x.humor y.humor
+=stridat 0 xy+25 yx+25 x.p:kumpan:y y.p:kumpan:x
+Kocour dostane třetí jméno a pevný rozvrh, který ignoruje.
+The cat gets a third name and a schedule, which it ignores.
+=treti 0 xy+10 yx+10 x.c:stesk y.c:stesk
+Kocour se odstěhuje k někomu třetímu. {x} a {y} se utěšují navzájem.
+The cat moves in with someone else. {x} and {y} console each other.
+
+@snidane_ d 2 nuda klid
+Den, kdy se nic nestalo § The day nothing happened
+=start 1 x.c:nuda y.c:nuda
+{x} a {y} sedí na lavici a čekají, jestli se něco stane.
+{x} and {y} sit on a bench and wait for something to happen.
+> mrak 0 55 x.trpelivost y.trpelivost
+> vymysli + 45 x.fantazie y.vzruseni
+=mrak 1 xy+8 yx+8
+Prošel mrak. Shodli se, že připomínal rybu.
+A cloud passed. They agreed that it looked like a fish.
+> klid_ + 60 x.klidnost y.klidnost
+> hadkaO - 30 x.tvrdohlavost y.tvrdohlavost
+=vymysli 0 xy+15 yx+15 x.t:fantazie+3 y.t:fantazie+3 o.x+3
+Vymyslí hru, která se dá hrát jen vsedě. Do večera ji hraje půlka osady.
+They invent a game that can only be played sitting down. Half the settlement plays it by evening.
+=klid_ 0 xy+20 yx+20 x.s:klidnyS y.s:klidnyS
+Byl to prý nejlepší den v roce.
+They say it was the best day of the year.
+=hadkaO 0 xy-12 yx-12 x.c:vzdor y.c:vzdor
+{x} trvá na tom, že to byl kapr. {y} slyší jen o štice.
+{x} insists it was a carp. {y} will hear of nothing but pike.

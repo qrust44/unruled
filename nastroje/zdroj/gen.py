@@ -7,7 +7,7 @@ def js(o): return '{ ' + ', '.join((k if re.match(r'^[A-Za-z_]\w*$', k) else q(k
 def blok(o, n=6):
     L = list(o.items()); return '{\n' + '\n'.join('  ' + js(dict(L[i:i + n]))[2:-2] + ',' for i in range(0, len(L), n)) + '\n}'
 cin, cinT = {}, {}
-for l in cti('ciny.txt') + cti('ciny2.txt'):
+for l in cti('ciny.txt') + cti('ciny2.txt') + cti('ciny3.txt'):
     p = [x.strip() for x in l.split('§')]
     if len(p) != 4: chyby.append('řádek ' + l[:60]); continue
     if p[0] in cin: chyby.append('dvakrát ' + p[0])
@@ -26,7 +26,7 @@ T['ry_'] = dva('RYSY', 2, 3); T['po_'] = dva('CITY', 2, 3); T['pr1_'] = dva('CIT
 T['prez_'] = dva('PREZ', 1, 2); T['cs_'] = dva('SKUP', 2, 3); T['na_'] = dva('NAZORY', 1, 2); T['naA_'] = dva('NAZORY', 3, 4); T['naB_'] = dva('NAZORY', 5, 6); T['bo_'] = dva('STRACHY', 1, 2)
 N = {'st_': dva('STAVY', 3, 4), 'lib_': dva('LIB', 2, 3), 're_': dva('REAKCE', 4, 5), 'pov_': dva('POVEST', 1, 2)}
 # příhody
-pr, pt = {}, {}; L = cti('prihody.txt'); i = 0
+pr, pt = {}, {}; L = cti('prihody.txt') + cti('prihody2.txt'); i = 0
 while i < len(L):
     assert L[i][0] == '@', L[i]; k, *h = L[i][1:].split(' '); assert len(h) == 5, L[i]
     if k in pr: chyby.append('příhoda dvakrát ' + k)
@@ -72,4 +72,33 @@ export const NOVE5 = {{
 }};
 """
 open(J + 'texty5.js', 'w', encoding='utf8').write(o)
+# zápletky: příběhy mezi dvěma nebo třemi lidmi, které se větví podle povah
+ATRY = {g for r in S['ATR'] for g in [r[1]]} | set(re.findall(r"'(\w+)'", re.search(r'ATR_SK = \{(.*?)\}', open(J + 'povahy.js', encoding='utf8').read()).group(1)))
+Z, ZT, k, L = {}, {}, None, cti('zapletky.txt'); i = 0
+while i < len(L):
+    l = L[i]
+    if l[0] == '@':
+        k, h = l[1:].split(' ', 1); h = h.split(' '); Z[k] = [' '.join(h[:4]) + '|' + ' '.join(h[4:])]; a, b = L[i + 1].split(' § '); ZT[k] = [a, b]; n3 = h[1] == '3'; i += 2
+    elif l[0] == '=':
+        f, dn, *e = l[1:].split(' '); cs, en = L[i + 1], L[i + 2]; ZT[k + '.' + f] = [cs, en]; i += 3; V = []
+        if not n3 and '{z' in cs + en: chyby.append(f'zápletka {k}.{f}: třetí člověk')
+        while i < len(L) and L[i][0] == '>':
+            c, z, vh, *at = L[i][2:].split(' '); i += 1
+            for w in at:
+                m = re.match(r'^-?([xyz])\.(\w+)$', w)
+                if not m or m.group(2) not in ATRY or m.group(1) == 'z' and not n3: chyby.append(f'zápletka {k}.{f}: {w}')
+            if z not in '+-0' or not vh.isdigit(): chyby.append(f'zápletka {k}.{f}: {c}')
+            V.append('>' + ' '.join([c, z, vh, *at]))
+        if (dn == '0') != (not V): chyby.append(f'zápletka {k}.{f}: konec')
+        Z[k].append('|'.join([f + ' ' + dn, ' '.join(e), *V]))
+    else: chyby.append('zápletka ' + l); i += 1
+for k, F in Z.items():
+    J2 = {x.split(' ')[0] for x in F[1:]}; C = {v.split(' ')[0] for x in F[1:] for v in x.split('|>')[1:]}
+    if C - J2 or J2 - C - {'start'}: chyby.append(f'zápletka {k}: nesedí {C ^ J2 - {"start"}}')
+open(J + 'zapletky2.js', 'w', encoding='utf8').write(f"""// Unruled – zápletky: data a texty. Vyrábí nastroje/zdroj/gen.py ze zapletky.txt, ručně se neupravuje.
+// První řádek: "k děti i dospělí / d dospělí, kolik lidí, ikona, barva|podmínky". Další: "krok dní|účinky|>kam ráz váha vlastnosti".
+export const ZAPLETKY = {blok(Z, 1)};
+export const ZAPT = {blok(ZT, 1)};
+""")
+print(len(Z), 'zápletek', sum(len(x) - 1 for x in Z.values()), 'kroků')
 print(*chyby, sep='\n'); print(len(cin), 'činů', len(pr), 'příhod', {k: len(v) for k, v in S.items()}); sys.exit(1 if chyby else 0)
