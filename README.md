@@ -4,7 +4,7 @@ Pixelartové pískoviště v prohlížeči: osada, kde nikdo nevládne. Hráč j
 
 Hra nic neobhajuje a nemá skóre. Každý způsob soužití v ní může vyjít i selhat. Předpoklady modelu jdou na začátku změnit a hra otevřeně píše, co neumí.
 
-**Stav:** verze 1.3.0. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
+**Stav:** verze 1.3.1. Hra pro jednoho hráče, anglicky a česky. Bez účtu, bez sledování, ukládá se jen v prohlížeči.
 **Adresa:** https://unruled.hrot.org/
 
 ## Spuštění
@@ -33,6 +33,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/svet.js` | kreslení světa a postav |
 | `js/kresby.js`, `js/kresby2.js`, `js/kresby3.js` | kresby krajů, domů, staveb, hlav, doplňků, zvířat a divů |
 | `js/zive.js` | co kdo právě dělá, kdo je uvnitř, pocity nad hlavou, kliknutí, polární záře, povodeň, mlha. Jen kreslí |
+| `js/uvod.json` | hotová osada pro úvodní obrazovku, vyrábí ji `node nastroje/uvod.mjs` |
 | `js/ikony.js` | malé ikony 9×9 |
 | `js/app.js` | okna a ovládání |
 | `js/texty.js`, `js/texty2.js`, `js/texty3.js`, `js/texty4.js`, `js/texty5.js`, `js/texty6.js` | všechny texty `[česky, anglicky]` |
@@ -42,7 +43,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 `npm test` zkontroluje stránku, texty, rodinu, všechny činy (`test/ciny.mjs`), okolí a výpravy (`test/okoli.mjs`), krajní kombinace (`test/extremy.mjs`) a půl minuty náhodně rozbíjí simulaci. V prohlížeči (Playwright, server na 8123): `test/opice.cjs`, `test/krajnosti.cjs`, `test/chovani.cjs`, `test/nove.cjs`, `test/pestrost.cjs`, `test/klikac.cjs` (každé tlačítko v každém okně), `test/cas.cjs` (čas se po kartě zase rozběhne), `test/displeje.cjs`, `test/poskozene.cjs`, `test/okem.cjs`. Vyvážení: `test/hrani.mjs`, `test/zivot.mjs`.
 
 ## Nová verze
-Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spustit `node nastroje/kontrola.mjs`.
+Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spustit `node nastroje/uvod.mjs` (jen když se měnila simulace) a `node nastroje/kontrola.mjs`.
 
 ## Licence písem
 Alegreya Sans: SIL OFL (`pisma/LICENSE-alegreya-sans.txt`). Pixelové písmo je vlastní.

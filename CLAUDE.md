@@ -19,4 +19,5 @@
 - Každý čin patří do skupiny (`SKUPINY`) a ta určuje barvu na tlačítku, ve zprávě i nad hlavou. Nový čin potřebuje text, ikonu, postoj a musí projít `test/ciny.mjs`.
 - **Přehlednost:** co kdo dělá, je vidět i uvnitř domu. Barva a ikona tlačítka mají význam, každé kliknutí je vidět, návrh na první pohled říká kdo, proti komu a co se stane.
 - **Srozumitelnost pro člověka, který hry nehraje:** běžná slova, na každé obrazovce jedno zřejmé tlačítko, podrobná nastavení sbalená. První kroky (`KROKY` v `js/app.js`) se splní samy tím, že je hráč udělá. Otazník vždycky poradí, co dál. Když čas zastaví karta, po jejím zavření se zase rozběhne (`test/cas.cjs`).
+- **Úvod je plakát:** živá osada v podvečerním světle přes celou obrazovku, text rovnou na ní bez krabice, kamera pomalu pluje. Logo musí být vidět hned, ještě než se načte svět (`#start` v `index.html`).
 - Kdo je na výpravě (`p.pryc`), není na mapě a nic se s ním doma nesmí dít.
