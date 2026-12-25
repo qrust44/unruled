@@ -98,7 +98,7 @@ export function bublina(g, k, X, Y, cas = 0, bar = null) { const c = ikona(k, 1)
 // L: [plátno s hlavou, ja]; ik: ikona činnosti; X = střed, Y = vršek střechy
 export function uvnitrJe(g, L, k, X, Y, cas) {
   const n = Math.min(4, L.length), w = n * 11 + 12 + (L.length > 4 ? 6 : 0), x = Math.round(X - w / 2), y = Math.round(Y - 16); obdelnik(g, x, y, w, 12, '#26302b'); R(g, '#3f4c44', x, y, w, 1); R(g, I, X - 2, y + 13, 5, 1); R(g, I, X - 1, y + 14, 3, 1); R(g, I, X, y + 15, 1, 1);
-  for (let i = 0; i < n; i++) { const [c, ja, e] = L[i], b = Math.sin(cas * 5 + e * 1.7) > .35 ? 1 : 0; g.drawImage(c, x + i * 11, y + b, 11, 12 - b); if (ja) { R(g, '#7fe6d0', x + i * 11 + 1, y + 12, 9, 1); R(g, '#7fe6d0', x + i * 11 + 4, y - 4 - (cas * 2 | 0) % 2, 3, 2); } }
+  for (let i = 0; i < n; i++) { const [c, ja, e] = L[i]; if (ja) R(g, '#2f7d70', x + i * 11 - 1, y, 13, 12); const b = Math.sin(cas * 5 + e * 1.7) > .35 ? 1 : 0; g.drawImage(c, x + i * 11, y + b, 11, 12 - b); if (ja) { R(g, '#7fe6d0', x + i * 11 - 1, y + 12, 13, 1); jaSipka(g, x + i * 11 + 5, y + 25, cas); } }
   if (L.length > 4) { R(g, '#e8c36a', x + 45, y + 5, 5, 1); R(g, '#e8c36a', x + 47, y + 3, 1, 5); } g.drawImage(ikona(k), x + w - 10, y + 2);
 }
 // Postavička přejde za oknem.
@@ -121,6 +121,12 @@ export function cesta(g, L, ox, oy, cas) {
 }
 // Rohy kolem toho, nad čím je kurzor nebo co je vybrané. x, y, w, h v bodech plátna.
 export function rohy(g, x, y, w, h, c, cas, silne) { const o = silne ? Math.round(Math.sin(cas * 4)) : 0, L = Math.min(6, w / 3 | 0, h / 3 | 0) + 1; x = Math.round(x) - 2 - o; y = Math.round(y) - 2 - o; w = Math.round(w) + 4 + o * 2; h = Math.round(h) + 4 + o * 2; for (const [k, z] of [[I, 1], [c, 0]]) for (const [a, b, e, f] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) { R(g, k, e > 0 ? a : a - L, b + z, L, 1); R(g, k, a - (e < 0 ? 1 : 0) + z * e, f > 0 ? b : b - L, 1, L); } }
+// Hráčova postava: světlý kruh pod nohama, vlna, která se od něj šíří, a velká šipka nad hlavou.
+export function jaKruh(g, X, Y, cas) {
+  X = Math.round(X); Y = Math.round(Y) - 1; const el = (r, c, a) => { g.globalAlpha = a; for (let y = -Math.round(r / 2); y <= Math.round(r / 2); y++) { const w = Math.round(r * Math.sqrt(Math.max(0, 1 - (y / (r / 2 + .3)) ** 2))); R(g, c, X - w, Y + y, w * 2 + 1, 1); } g.globalAlpha = 1; }, kr = (r, c, a) => { g.globalAlpha = a; const n = Math.ceil(r * 6); let z = ''; for (let q = 0; q < n; q++) { const u = q / n * 6.2832, x = Math.round(X + Math.cos(u) * r), y = Math.round(Y + Math.sin(u) * r * .5), k = x + ',' + y; if (k !== z) R(g, c, x, y); z = k; } g.globalAlpha = 1; };
+  el(11, '#7fe6d0', .3); kr(12, I, .8); kr(11, '#7fe6d0', 1); const u = cas * .6 % 1; kr(12 + u * 9, '#c4fff2', (1 - u) * .8);
+}
+export function jaSipka(g, X, Y, cas) { X = Math.round(X); const y = Math.round(Y - 34 + Math.sin(cas * 4) * 1.6); for (let q = 0; q < 7; q++) R(g, I, X - 7 + q, y - 1 + q, 15 - q * 2, 3); for (let q = 0; q < 6; q++) R(g, q ? '#7fe6d0' : '#d8fff6', X - 5 + q, y + q, 11 - q * 2, 1); }
 export function krouzek(g, X, Y, c, cas) { const r = 9 + Math.sin(cas * 4) * .8; for (let q = 0; q < 26; q++) { const a = q / 26 * 6.283 + cas * .6; if (q % 13 > 9) continue; const x = Math.round(X + Math.cos(a) * r), y = Math.round(Y - 1 + Math.sin(a) * r * .5); R(g, I, x, y + 1, 1, 1); R(g, c, x, y, 1, 1); } }
 
 /* ---------- polární záře ---------- */

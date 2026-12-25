@@ -1,0 +1,285 @@
+@tichoStul k x - stul klid
+Ticho u stolu|{y} jí naproti a už deset minut neřekl{y:/a} ani slovo.
+Silence at the table|{y} is eating across from you and has not said a word for ten minutes.
++ pozornost 65|v+10 w+4 c:klid|v-3 c:trapas
+Zeptat se, co se děje>Chvíli nic. Pak všechno najednou.>„Nic,“ řekne {y} tónem, který znamená opak.
+Ask what is wrong>Nothing at first. Then everything at once.>“Nothing,” says {y} in a tone that means the opposite.
++ trpelivost 100|v+5 s:vyrovnany
+Mlčet taky>Je to nakonec příjemné ticho.
+Stay silent too>It turns out to be a pleasant silence.
++ humor 55|v+8 o+2 c:pobaveni|v-6 c:stud
+Udělat obličej>{y} vyprskne polévku.>{y} se zvedne a odejde i s miskou.
+Pull a face>{y} spits out the soup laughing.>{y} gets up and leaves with the bowl.
+@pujcKniha k x - kniha zle
+Půjčená věc|{y} ti vrací, co si půjčil{y:/a}. Je to ohnuté, polité a chybí kus.
+A borrowed thing|{y} returns something borrowed. It is bent, stained and missing a piece.
++ uprimnost 100|v-4 s:vyrovnany
+Říct, že tě to mrzí>{y} se začervená a slíbí, že to spraví.
+Say it upsets you>{y} blushes and promises to fix it.
++ velkorysost 100|v+7 c:klid
+Mávnout nad tím rukou>Je to jen věc.
+Wave it off>It is only a thing.
++ pomstychtivost 60|v-10 c:pobaveni|v-14 o-3 c:vztek
+Půjčit si něco na oplátku>Vrátíš to ve stejném stavu.>{y} to pozná hned a je oheň na střeše.
+Borrow something in return>You return it in the same state.>{y} notices at once, and sparks fly.
+@triPravdy k - - vahy mluv
+Tři verze jedné věci|Tři lidé ti vyprávějí totéž a pokaždé je viníkem někdo jiný.
+Three versions of one story|Three people tell you the same story, and each time somebody else is to blame.
++ bystrost 60|o+5 a:bystrost+2|o-3 c:zmatek
+Složit z toho pravdu>Pravda byla uprostřed a trochu vlevo.>Teď existuje čtvrtá verze a je tvoje.
+Piece the truth together>The truth was in the middle and slightly to the left.>Now there is a fourth version, and it is yours.
++ vyrecnost 50|o+3 c:pobaveni|o-6 c:stud
+Vyprávět ještě lepší verzi>Všichni souhlasí, že tahle je nejlepší.>Všichni tři se urazili.
+Tell an even better version>Everyone agrees that this one is the best.>All three took offence.
++ samota 100|c:klid
+Nechat to být>Není to tvoje starost.
+Leave it>It is not your problem.
+@zmenaNaz k x - vymena mluv
+Změna názoru|{y} dnes tvrdí pravý opak toho, co včera. A tváří se, jako by to tak bylo vždycky.
+A change of mind|{y} claims the exact opposite of yesterday, as if it had always been so.
++ pamet 60|v-5 c:pobaveni a:pamet+1|v-8 c:trapas
+Připomenout včerejšek>{y} si to pamatuje jinak, ale ví, že máš pravdu.>Oba teď nevíte, co kdo řekl.
+Remind them of yesterday>{y} remembers it differently but knows you are right.>Now neither of you knows who said what.
++ pruznost 100|v+8 a:pruznost+1
+Změnit názor taky>Je to osvěžující.
+Change your mind too>It is refreshing.
++ zvedavost 100|v+6 c:zvedavost
+Zeptat se, co se stalo>Stala se jedna dlouhá noc a jeden rozhovor.
+Ask what happened>One long night happened, and one conversation.
+@komplim2 k x - hvezda dar
+Pochvala, kterou nejde přijmout|{y} tě před ostatními dlouho chválí. Je to moc.
+Praise that is hard to take|{y} praises you at length in front of everyone. It is a bit much.
++ -stud 100|v+6 s:oceneny
+Poděkovat a užít si to>Občas je hezké být vidět.
+Say thanks and enjoy it>It is nice to be seen now and then.
++ stud 100|v+2 c:trapas
+Schovat se za hrnek>Hrnek je malý.
+Hide behind a mug>The mug is small.
++ velkorysost 100|v+9 o+4 c:dojeti
+Chválit zpátky>Trvá to půl hodiny a nikdo neprohrál.
+Praise them back>It takes half an hour, and nobody loses.
+@zachytSlz k x - kapka_ laska
+Slzy za stodolou|Za stodolou pláče {y} a zjevně tam chtěl{y:/a} být {y:sám/sama}.
+Tears behind the barn|{y} is crying behind the barn and clearly wanted to be alone.
++ soucit 70|v+14 w+6 c:dojeti|v-4 c:trapas
+Sednout si vedle>Nemluvíte. Nemusíte.>„Prosím ne,“ řekne {y}.
+Sit down beside them>You do not talk. You do not have to.>“Please, no,” says {y}.
++ pozornost 100|v+6 s:zadumanaS
+Potichu odejít a pak přinést čaj>{y} se nezeptá, od koho je.
+Leave quietly and bring tea later>{y} does not ask who it is from.
++ vyrecnost -tajemnost 100|v-10 o+2
+Říct to ostatním>Večer se {y} ptá pět lidí, jestli je v pořádku.
+Tell the others>In the evening five people ask {y} if everything is all right.
+@hraOMisto d x - dum tlak
+Kdo tu byl dřív|{y} tvrdí, že tohle místo na slunci je {y:jeho/její}. Vždycky bylo.
+Who was here first|{y} says this spot in the sun belongs to them. It always has.
++ dravost 50|m+2 v-8 c:pycha|v-10 c:vztek
+Neuhnout>{y} odejde. Slunce taky.>{y} si sedne těsně vedle a mlaská.
+Stay put>{y} leaves. So does the sun.>{y} sits down right next to you and smacks their lips.
++ pruznost 100|v+8 c:klid
+Uhnout kousek vedle>Místa na slunci je dost pro dva.
+Move over a little>There is enough sun for two.
++ bystrost 60|v+6 o+2 c:pobaveni|v-5 c:nuda
+Navrhnout rozpis>Pondělky máš ty.>{y} chce všechny dny.
+Suggest a schedule>You get Mondays.>{y} wants every day.
+@prosbaLez d x - maska lest
+Prosba o malou lež|{y} chce, abys potvrdil{x:/a}, že jste včera byli spolu.
+Asked for a small lie|{y} wants you to confirm that you were together yesterday.
++ vernost 100|v+14 p:tajnustka s:tajnostkar
+Potvrdit to>Teď máte společné včerejšky, které se nestaly.
+Confirm it>Now you share a yesterday that never happened.
++ uprimnost 100|v-8 s:vyrovnany
+Odmítnout>{y} si najde jiného svědka.
+Refuse>{y} finds another witness.
++ zvedavost 60|v+4 c:zvedavost|v-6 c:podezreni
+Nejdřív chtít vědět proč>Důvod je tak trapný, že musí být pravda.>{y} raději odejde.
+Ask why first>The reason is so embarrassing that it must be true.>{y} would rather leave.
+@noveJm k x - klobouk zabava
+Přezdívka|{y} ti začal{y:/a} říkat Bábovka a chytá se to.
+A nickname|{y} has started calling you Dumpling, and it is catching on.
++ humor 100|v+8 o+4 c:pobaveni
+Vzít to za své>Do týdne ti tak říkají i slepice.
+Embrace it>Within a week even the hens are using it.
++ vznetlivost 45|v-8 c:pycha|v-10 o-4 c:vztek
+Zakázat to>Nikdo to neříká. Nahlas.>Teď ti tak říkají všichni.
+Forbid it>Nobody says it. Not out loud.>Now everyone calls you that.
++ bystrost 100|v+6 p:souper
+Vymyslet horší přezdívku pro druhé>{y} teď slyší na jméno Vařečka.
+Come up with a worse one for them>{y} now answers to Wooden Spoon.
+@dvaDarky k x - dar dar
+Stejný dárek|Přinášíš dárek a {y} v ruce drží úplně stejný. Pro tebe.
+The same gift|You bring a gift, and {y} is holding exactly the same one. For you.
++ humor 100|v+14 c:pobaveni p:kumpan
+Vyměnit si je>Každý má, co měl, a oba jste rádi.
+Swap them>Each has what they had, and both of you are happy.
++ stud 100|v+4 c:trapas
+Schovat ten svůj za záda>{y} ho samozřejmě viděl{y:/a}.
+Hide yours behind your back>{y} saw it, of course.
+@posledniS k x - rec zle
+Poslední slovo|Hádka s {y:ním/ní} skončila před hodinou. Teprve teď tě napadla dokonalá odpověď.
+The last word|The argument with {y} ended an hour ago. Only now have you thought of the perfect reply.
++ -trpelivost 45|v-6 c:pycha|v-10 o-3 c:trapas
+Vrátit se a říct ji>Byla opravdu dokonalá.>{y} už spal{y:/a}.
+Go back and say it>It really was perfect.>{y} was already asleep.
++ klidnost 100|c:klid a:klidnost+1
+Nechat si ji pro sebe>Zůstane dokonalá navždy.
+Keep it to yourself>It will stay perfect forever.
++ svedomi 70|v+12 c:uleva p:pritel|v-2 c:vzdor
+Místo toho se omluvit>{y} říká, že je to nejlepší odpověď.>{y} potřebuje ještě den.
+Apologise instead>{y} says it is the best reply of all.>{y} needs another day.
+@spolPlan k x - mapa navrh
+Velký plán|{y} má plán, jak změnit všechno. Potřebuje k tomu jen tebe a hodně dřeva.
+A big plan|{y} has a plan to change everything. All it takes is you and a lot of wood.
++ optimismus vzruseni 50|v+12 d+3 c:nadseni p:inspirace_|d-2 v+4 c:pobaveni
+Jít do toho>Změnilo se skoro všechno. Hlavně plot.>Zůstala po tom díra a dobrá historka.
+Go for it>Almost everything changed. Mainly the fence.>It left a hole and a good story.
++ opatrnost 100|v-3 a:opatrnost+1
+Mít otázky>Otázek je sedmnáct.
+Have questions>You have seventeen questions.
++ soustredeni 60|v+8 a:poradek+1|v-4 c:nuda
+Rozepsat to na kroky>První krok: spát.>{y} ztratil{y:/a} zájem u druhého kroku.
+Break it into steps>Step one: sleep.>{y} lost interest at step two.
+@kdoPlati d x - vahy zle
+Drobný dluh|{y} ti dluží jednu misku polévky. Už rok.
+A small debt|{y} owes you a bowl of soup. It has been a year.
++ pamet 55|j+2 v-2 c:pobaveni|v-8 c:zmatek
+Připomenout to>Polévka je tady. Byla celou dobu na plotně, řekne {y}.>{y} si pamatuje, že je to obráceně.
+Bring it up>The soup is here. It was on the stove all along, says {y}.>{y} remembers it the other way round.
++ velkorysost 100|v+5 c:uleva
+Zapomenout na to>Bez dluhů se lépe dýchá.
+Let it go>It is easier to breathe without debts.
++ hromadeni 100|v-4 s:nadrzeny_
+Počítat úroky>Do jara to bude celý hrnec.
+Count the interest>By spring it will be a whole pot.
+@pravidlaH k p - kostka zabava
+Pravidla se mění|{y} během hry potřetí mění pravidla. Pokaždé ve svůj prospěch.
+Changing the rules|{y} is changing the rules for the third time during the game, always in their own favour.
++ hravost 100|v+10 c:pobaveni
+Měnit je taky>Nikdo už neví, co hrajete, a je to nejlepší hra roku.
+Change them too>Nobody knows what you are playing any more, and it is the best game of the year.
++ poradek 60|v-3 c:uleva|v-8 c:vzdor
+Trvat na původních>Hra končí nudnou remízou.>{y} hází kostky do křoví.
+Insist on the old ones>The game ends in a boring draw.>{y} throws the dice into the bushes.
++ tvrdohlavost 100|v-5 s:rozcileny
+Přestat hrát>Vyhrál{y:/a} {y}, tvrdí {y}.
+Stop playing>{y} won, says {y}.
+@ozvenaL k - - ozvena_ divne
+Slyšet o sobě|Za plotem někdo mluví o tobě a neví, že stojíš na druhé straně.
+Overhearing yourself|Behind the fence somebody is talking about you, not knowing you are on the other side.
++ zvedavost 55|c:dojeti s:oceneny|c:smutek s:prehlizeny
+Poslouchat>Je to hezčí, než by se do očí řeklo.>Teď to víš. A chtěl{x:/a} jsi to vědět.
+Listen>It is kinder than anyone would say to your face.>Now you know. And you wanted to know.
++ uprimnost 60|o+4 c:pobaveni|o-4 c:trapas
+Pozdravit přes plot>Ticho. A pak smích.>Ticho. Dlouhé.
+Say hello over the fence>Silence. Then laughter.>Silence. A long one.
++ svedomi 100|s:vyrovnany
+Odejít>Některé věci je lepší nevědět.
+Walk away>Some things are better left unheard.
+@omylDop d x - svitek laska
+Dopis bez podpisu|U dveří leží vyznání bez podpisu. Písmo má podobné {y}.
+An unsigned letter|There is an unsigned confession at your door. The handwriting looks like that of {y}.
++ sebejistota 55|v+14 w+8 c:nadseni|v-4 c:trapas
+Jít se zeptat>{y} rudne a kývne.>Psal to někdo úplně jiný a {y} chce vědět kdo.
+Go and ask>{y} blushes and nods.>Somebody else wrote it, and {y} wants to know who.
++ tajemnost 100|v+6 c:zvedavost
+Odpovědět taky bez podpisu>Vzniká z toho podivná a milá hra.
+Reply without a signature too>It turns into a strange and sweet game.
++ -citlivost 100|v-3
+Zatopit s ním>Hoří dobře.
+Light the stove with it>It burns well.
+@zavodPom k x - ruce dar
+Kdo pomůže víc|{y} ti pomáhá tak horlivě, že je víc práce s pomocí než bez ní.
+Too much help|{y} helps so eagerly that the help is more work than the work.
++ trpelivost 100|v+9 a:trpelivost+1
+Vydržet to>Nakonec je hotovo. Jinak, ale hotovo.
+Put up with it>In the end it is done. Differently, but done.
++ bystrost 65|v+8 d+1 c:pobaveni|v-7 c:trapas
+Najít pro pomocníka důležitý úkol>Hlídat, jestli neprší, je opravdu důležité.>{y} pozná, že úkol není úkol.
+Find an important task for the helper>Watching for rain really does matter.>{y} can tell that the task is not a task.
++ uprimnost 50|v-2 c:uleva|v-12 c:vina
+Poprosit o klid>{y} chápe a sedne si do stínu.>{y} už ti nikdy s ničím nepomůže.
+Ask for some peace>{y} understands and sits down in the shade.>{y} will never help you again.
+@snOnem k x - mesic divne
+Zdálo se mi o tobě|{y} ti ráno vypráví, co jsi dělal{x:/a} v {y:jeho/jejím} snu. Zlobí se.
+I dreamed about you|In the morning {y} tells you what you did in a dream, and is angry about it.
++ humor 60|v+8 c:pobaveni|v-8 c:zmatek
+Omluvit se za sen>Omluva přijata.>„To není vtipné.“
+Apologise for the dream>Apology accepted.>“This is not funny.”
++ fantazie 100|v+6 c:zvedavost
+Chtít slyšet zbytek>Na konci jsi byl{x:/a} racek.
+Ask to hear the rest>By the end you were a seagull.
++ -trpelivost 100|v-6 c:vzdor
+Odmítnout odpovědnost>Právně čisté, lidsky chladné.
+Deny all responsibility>Legally sound, humanly cold.
+@darPes k dite - tlapa dar
+Nalezené zvíře|{y} drží v náručí něco chlupatého a ptá se, jestli si to může nechat.
+A foundling|{y} is holding something furry and asks if it can stay.
++ soucit 100|v+16 c:dojeti
+Říct ano>Má to už tři jména.
+Say yes>It already has three names.
++ poradek 100|v-8 c:vina
+Říct ne>Od té doby se zpod postele ozývá podezřelé kňučení.
+Say no>Since then a suspicious whimpering has been coming from under the bed.
++ bystrost 60|v+10 c:pobaveni|v-4 c:zmatek
+Zeptat se, co si o tom myslí to zvíře>Zvíře souhlasí.>Zvíře tě kouslo.
+Ask what the animal thinks>The animal agrees.>The animal bit you.
+@otazDite k dite - otaznik mluv
+Těžká otázka|„A proč lidi umírají?“ ptá se {y} u snídaně.
+A hard question|“Why do people die?” asks {y} at breakfast.
++ uprimnost 100|v+9 c:dojeti
+Říct, co si opravdu myslíš>Je z toho nejdelší snídaně v životě.
+Say what you really think>It becomes the longest breakfast ever.
++ fantazie 60|v+8 c:klid|v-3 c:trapas
+Vymyslet příběh>{y} ho vypráví dál celý týden.>{y} pozná, že si vymýšlíš.
+Make up a story>{y} keeps retelling it all week.>{y} can tell you are making it up.
++ bazlivost 100|c:nervozita
+Změnit téma na kaši>Kaše je dobré téma.
+Change the subject to porridge>Porridge is a good subject.
+@soucetK k - - lide navrh
+Rozhodnutí za všechny|Ostatní se nemůžou dohodnout a najednou se všichni dívají na tebe.
+A decision for everyone|The others cannot agree, and suddenly everyone is looking at you.
++ vudcovstvi 60|o+6 m+2 c:pycha|o-6 c:trapas
+Rozhodnout>Nikdo neremcá. Skoro nikdo.>Teď se shodnou aspoň na tom, kdo za to může.
+Decide>Nobody grumbles. Almost nobody.>Now at least they agree on who is to blame.
++ hravost 100|o+3 c:pobaveni
+Hodit si kamínkem>Kamínek rozhodl moudře.
+Flip a pebble>The pebble decided wisely.
++ nezavislost 100|o-2 s:klidnyS
+Odejít>Dohodli se hned, jak jsi zmizel{x:/a}.
+Walk away>They agreed as soon as you had gone.
+@staraFot d x - zrcadlo_ laska
+Vzpomínka na někoho jiného|{y} tě v hovoru osloví cizím jménem a zarazí se.
+Somebody else’s name|{y} calls you by another name mid-conversation and freezes.
++ soucit 100|v+10 c:dojeti
+Zeptat se, kdo to byl>Byl to někdo důležitý.
+Ask who it was>It was somebody important.
++ zarlivost 45|v-6 c:zavist|v-12 c:vztek
+Urazit se>{y} se omlouvá až do večera.>Hádka o člověka, kterého jsi nikdy neviděl{x:/a}.
+Take offence>{y} apologises until evening.>A quarrel about someone you have never met.
++ pozornost 100|v+5 c:klid
+Dělat, že nic>{y} je ti vděčn{y:ý/á}.
+Pretend not to notice>{y} is grateful.
+@prvniOmyl k n - dvere dar
+Nesprávné dveře|V noci ti do domu vejde {y}, lehne si a usne. Je to omyl.
+The wrong door|At night {y} walks into your house, lies down and falls asleep. By mistake.
++ soucit 100|v+14 c:pobaveni
+Přikrýt a nechat spát>Ráno je to pro oba velmi trapné a velmi milé.
+Cover them and let them sleep>In the morning it is very awkward and very sweet for both.
++ -trpelivost 100|v-8 c:unava
+Vzbudit>{y} tvrdí, že je to {y:jeho/její} dům.
+Wake them>{y} insists that it is their house.
++ humor 60|v+9 c:pobaveni|v-5 c:strach
+Jít si lehnout k {y:němu/ní} domů>Vyměnili jste si na jednu noc život.>U {y:něho/ní} doma je zima a něco tam bydlí.
+Go and sleep at their place>You swapped lives for one night.>It is cold there, and something lives in it.
+@velkaTaj d x - klic_ lest
+Tíha tajemství|{y} ti říká: „To, co jsem ti řekl{y:/a}, prosím zapomeň.“ Nepamatuješ si, co to bylo.
+The weight of a secret|“Please forget what I told you,” says {y}. You cannot remember what it was.
++ uprimnost 100|v+3 c:pobaveni
+Přiznat, že netušíš>{y} si oddechne a zároveň se urazí.
+Admit you have no idea>{y} is relieved and offended at the same time.
++ tajemnost 50|v+5 c:zvedavost|v-9 c:trapas
+Tvářit se, že víš>Teď ti to {y} pro jistotu zopakuje.>{y} tě vyzkouší a ty propadneš.
+Pretend you know>{y} repeats it, just to be sure.>{y} tests you, and you fail.
++ vernost 100|v+10 p:tajnustka
+Slíbit to>Lehčí slib jsi nikdy nedal{x:/a}.
+Promise>You have never made an easier promise.

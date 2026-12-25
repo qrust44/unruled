@@ -1,0 +1,79 @@
+## RYSY
+prostrednik § lide_ trpelivost+12 vyrecnost+12 § usmiřuje, i když o to nikdo nestojí § makes peace even when nobody asked
+rozdmych § lide_ vzruseni+14 klidnost-12 § z jiskry udělá požár § turns a spark into a blaze
+drzitelT § lide_ tajemnost+22 vernost+8 § tajemství {x:s ním|s ní} jde do hrobu § takes secrets to the grave
+sito § lide_ tajemnost-22 vyrecnost+10 § nic neudrží pro sebe § cannot keep anything to themselves
+slibySv § lide_ svedomi+16 pamet+10 § co slíbí, to platí § a promise is a promise
+slibyVz § lide_ svedomi-14 pamet-12 § slíbí cokoliv a hned to zapomene § promises anything and forgets it at once
+hostitelR § lide_ velkorysost+14 samota-14 § pořád někoho hostí § always has guests
+vecnyHost § lide_ pohodli+12 hromadeni+8 § přijde na skok a zůstane do rána § drops by for a minute and stays till morning
+tykac § lide_ stud-14 sebejistota+10 § s každým si hned rozumí § friends with everyone at once
+odstup § lide_ samota+12 opatrnost+12 § k tělu si nikoho nepustí § keeps everyone at arm’s length
+omlouvac § lide_ stud+12 svedomi+12 § omlouvá se i stromům § apologises even to trees
+neomaly § lide_ stud-16 citlivost-10 § nikdy se neomluví § never says sorry
+pamatNar § lide_ pamet+16 pozornost+12 § pamatuje si, kdo má kdy narozeniny § remembers every birthday
+pletJmena § lide_ pamet-16 humor+6 § plete si jména § mixes up names
+starsiR § lide_ vudcovstvi+12 soucit+10 § stará se o všechny jako starší sourozenec § looks after everyone like an older sibling
+benjamin § lide_ nezavislost-14 hravost+12 § nechá o sebe pečovat § likes to be looked after
+zrcadloR § lide_ pruznost+16 nezavislost-10 § s každým mluví jinak § talks differently to everybody
+svuj § lide_ nezavislost+18 pruznost-8 § je {x:svůj|svá} za všech okolností § always their own person
+hrajeSi § lide_ hravost+16 pycha-8 § s dětmi si rozumí líp než s dospělými § gets on better with children than with adults
+prisnyR § lide_ poradek+14 hravost-14 § vychovává i dospělé § tells off even the grown-ups
+zarazeny § lide_ stud+14 vyrecnost-12 § zčervená, když na {x:něj|ni} někdo promluví § blushes when spoken to
+exhibR § lide_ stud-18 vyrecnost+8 § miluje, když se všichni dívají § loves it when everyone is watching
+druhaS § lide_ soucit+14 trpelivost+8 § každému dá druhou šanci § gives everybody a second chance
+jednaS § lide_ pomstychtivost+12 trpelivost-10 § kdo jednou zklame, má utrum § one strike and you are out
+spojovat § lide_ vyrecnost+10 pozornost+12 § dává lidi dohromady § brings people together
+vlkS § lide_ samota+20 nezavislost+8 § nejlíp {x:mu|jí} je bez lidí § happiest without people
+tesitel § lide_ soucit+16 klidnost+8 § chodí za {x:ním|ní} každý, kdo má trápení § everyone with a worry comes to them
+srandista § lide_ humor+16 soucit-6 § i na pohřbu má vtip § has a joke even at a funeral
+vyzyvat § lide_ dravost+14 vzruseni+12 § na každého má výzvu § has a dare for everyone
+nevyzvi § lide_ opatrnost+14 dravost-12 § nenechá se vyprovokovat § will not be provoked
+citlivkaR § lide_ citlivost+20 odolnost-8 § bere si k srdci každé slovo § takes every word to heart
+teflon § lide_ citlivost-18 odolnost+12 § všechno po {x:něm|ní} steče § everything slides off them
+pravidelny § lide_ poradek+16 vzruseni-10 § zvyky drží, i kdyby hořelo § keeps habits even if the house is on fire
+nestaly § lide_ poradek-14 vzruseni+12 § na nic nechodí včas § is never on time
+zvedavecL § lide_ zvedavost+14 stud-8 § ptá se na věci, na které se nikdo neptá § asks what nobody else asks
+diskretni § lide_ pozornost+8 tajemnost+14 § všimne si a neřekne nic § notices and says nothing
+## STAVY
+zradeny § zlomene zle 5 § vernost-14 opatrnost+12 § pocit zrady § feeling betrayed
+oceneny § hvezda dar 4 § sebejistota+14 stesti+6 § pocit, že si {x:ho|jí} někdo váží § feeling appreciated
+prehlizeny § samota zle 3 § sebejistota-12 citlivost+10 § pocit přehlížení § feeling overlooked
+vyrovnany § vahy klid 5 § vznetlivost-12 trpelivost+12 § čisté svědomí § a clear conscience
+napumpov § blesk zabava 2 § dravost+16 bazlivost-14 § chuť něco dokázat § eager to prove something
+rozmluven § rec mluv 2 § vyrecnost+16 samota-10 § sdílná nálada § in a talkative mood
+zadumanaS § mlha klid 3 § citlivost+12 vyrecnost-10 § zamlklost § gone quiet
+rozpacity § otaznik divne 2 § sebejistota-14 stud+8 § rozpaky § embarrassed and unsure
+soudrzny § ruce dar 4 § vernost+14 samota-12 § pocit, že sem {x} patří § a sense of belonging
+nadrzeny_ § oko lest 3 § pozornost+12 soucit-10 § číhání na příležitost § waiting for a chance
+prejezMluv § nota zle 1 § vyrecnost-18 trpelivost+4 § dost řečí na celý týden § talked out for the week
+odlehceny § slunce dar 3 § klidnost+12 optimismus+14 § úleva po přiznání § relief after owning up
+## REAKCE
+obejmeZas § dojeti,uleva,stesk k ruce § soucit vernost § 6 5 § drží a nepouští § holds on and will not let go
+mrkne § pobaveni,zvedavost,nadseni k oko § hravost sebejistota § 3 2 § mrkne zpátky § winks back
+zatleska § nadseni,uzas,radost k hvezda § optimismus velkorysost § 4 3 § tleská § applauds
+zamumla § trapas,stud,zmatek k mlha § stud -vyrecnost § 0 0 § něco zamumlá do límce § mumbles into the collar
+prevrati § vztek,vzdor,odpor k blesk § bystrost vznetlivost § -5 -6 § vrátí to slovo za slovo § gives it back word for word
+usedne § smutek,unava,osameni k smutek § citlivost -odolnost § -1 2 § sedne si na zem a mlčí § sits down on the ground in silence
+podaRuku § uleva,vdecnost,klid k ruce § svedomi klidnost § 5 6 § podává ruku § offers a hand
+zapiseSi § zvedavost,podezreni,soustred k list § pamet poradek § 0 0 § zapisuje si to § writes it down
+protahneT § nuda,unava,zmatek k spi § pohodli -pozornost § -2 -2 § okatě zívá § yawns on purpose
+pohladi § dojeti,klid,vdecnost k srdce § citlivost klidnost § 4 4 § usměje se jen očima § smiles with the eyes only
+zastoupi § strach,vzdor,vztek k stit § odolnost -bazlivost § -3 -4 § postaví se zpříma a neuhne § stands tall and will not move
+vypravuje § radost,nadseni,pobaveni k mluv_ § vyrecnost hravost § 3 3 § hned to jde říct ostatním § runs off to tell the others
+ztichne § vina,stud,strach k nuda § svedomi citlivost § 0 2 § ztichne na celý den § goes quiet for the whole day
+nabidneC § zmatek,trapas,smutek k jidlo § soucit pohodli § 3 3 § nabídne kus chleba, aby zahnal{x:|a} ticho § offers bread to break the silence
+## POUTA
+mirotvor § ruce dar § usmířil § made peace for
+hecovani § cil zabava § výzva mezi nimi § dares with
+tajnustka § klic_ lest § společná tajnost § shares a secret with
+starost § srdce dar § starost § worries about
+nevyrizene § vahy zle § nevyřízený účet § unfinished business with
+inspirace_ § zarovka dar § inspirace § inspired by
+## SNY
+slovo_ § dodržet tři sliby § keeping three promises
+hostitel_ § svolat dvě sešlosti § hosting two gatherings
+dvojzvyk § mít s někým stálý zvyk § having a lasting habit with somebody
+rozhovory_ § zažít čtyři opravdové rozhovory § having four real conversations
+smirce3 § usmířit dva znesvářené § making peace between two rivals
+vyzvy3 § splnit tři výzvy § completing three dares

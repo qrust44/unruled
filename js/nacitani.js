@@ -1,7 +1,7 @@
 // Načítací obrazovka: noční krajina s bránou. Poutníci a zvířata přicházejí i vycházejí, dá se do toho klepat.
 // Obyčejný skript (ne modul), aby běžel dřív než hra. Pohyby jsou v CSS a Web Animations, takže jedou i když se hra zrovna skládá.
 (() => {
-  const SOUBORU = 31, NEJMIN = 1500, E = document.querySelector('#start'), K = E.querySelector('.krajina'), P = E.querySelector('p'), start = performance.now(), klid = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const SOUBORU = 35, NEJMIN = 1500, E = document.querySelector('#start'), K = E.querySelector('.krajina'), P = E.querySelector('p'), start = performance.now(), klid = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let l = '', n = 0, i = Math.random() * 8 | 0, konec = false, hotovo = null; const nah = (a, b) => a + Math.random() * (b - a), z = () => K.offsetHeight / 128;
   try { l = JSON.parse(localStorage.getItem('unruled:nastaveni') || '{}').jazyk || ''; } catch { /* bez úložiště */ }
   const T = (l ? l === 'cs' : /^(cs|sk)\b/i.test(navigator.language || '')) ? ['Lidé si balí věci na cestu', 'Někdo rozdělává oheň', 'Kozy hledají, co by snědly', 'Sousedé se už stihli pohádat', 'Brána se otevírá', 'Slepice jde první', 'Někdo zapomněl klíče', 'Ladí se kytara'] : ['People are packing for the road', 'Someone is lighting a fire', 'The goats are looking for a snack', 'The neighbours have already argued', 'The gate is opening', 'The hen goes first', 'Someone forgot their keys', 'A guitar is being tuned'];
@@ -16,7 +16,7 @@
     if (konec || K.querySelectorAll('.tvor').length > 13) return; const s = Math.random() < .5 ? -1 : 1, y = nah(94, 114), hr = hrany(), A = [s * hr, y], B = [nah(-3, 3), 87], [a, b] = ven ? [B, A] : [A, B], e = tvor(kdo, a[0], a[1], b[0] > a[0] ? 1 : -1), dl = Math.hypot(hr, 20) / nah(13, 24) * 1000;
     e.style.zIndex = 90; const w = e.animate([{ transform: kde(...a), opacity: ven ? 0 : 1 }, { opacity: 1, offset: .06 }, { opacity: 1, offset: .95 }, { transform: kde(...b), opacity: ven ? 1 : 0 }], { duration: dl, fill: 'both' }); w.currentTime = cast * dl; if (ven && !cast) zablesk(); w.onfinish = () => { e.remove(); if (!ven) zablesk(); };
   }
-  const poskoc = (e) => { const v = e.firstChild; v.animate([{ translate: '0 0' }, { translate: `0 ${-9 * z()}px` }, { translate: '0 0' }, { translate: `0 ${-4 * z()}px` }, { translate: '0 0' }], { duration: 620, easing: 'ease-out' }); const c = el('cit', e); c.textContent = '!?…'[Math.random() * 4 | 0]; setTimeout(() => c.remove(), 1100); };
+  const poskoc = (e) => { const v = e.firstChild; v.animate([0, -9, 0, -4, 0].map((y) => ({ transform: `translateY(${y * z()}px)` })), { duration: 620, easing: 'ease-out' }); const c = el('cit', e); c.textContent = '!?…'[Math.random() * 4 | 0]; setTimeout(() => c.remove(), 1100); };
   function hvezda(x = nah(-90, 60), y = nah(6, 26)) { const e = el('kom'); e.animate([{ transform: kde(x, y), opacity: 1 }, { transform: kde(x + 46, y + 18), opacity: 0 }], { duration: 750, fill: 'both' }).onfinish = () => e.remove(); }
   function kytka(x, y) { const e = el('kyt'); e.style.backgroundPositionX = `${(Math.random() * 5 | 0) * 25}%`; e.style.left = `calc(50% + ${(x - 4.5) * z()}px)`; e.style.top = `${(y - 11) * z()}px`; e.style.zIndex = Math.round(y); const L = K.querySelectorAll('.kyt'); if (L.length > 40) L[0].remove(); }
   E.addEventListener('pointerdown', (q) => {
