@@ -53,3 +53,6 @@ Platí pro hrot.org, Sousto, Panev, Hraz, Kujon, Unruled i každý nový projekt
   - `version.json` v kořeni projektu (`version`, `state`: `live` / `in-store` / `store-pending` / `prep` / `in-development`, `updated` RRRR-MM-DD).
   Stránka hrot.org/projects.html čte `version.json` živě a GitHub Action v qrust44/hrot (`.github/workflows/versions.yml`) každé tři hodiny přepíše čísla i do HTML, takže tam není potřeba nic dělat ručně. Popisy novinek na hrot.org/web-development.html se ale píšou ručně. Nový projekt přidat na projects.html i web-development.html.
 <!-- společná pravidla: konec -->
+- **Jednoduché na první pohled:** okno nejdřív ukáže pár věcí, které se teď hodí, a pod nimi dlaždice s oddíly (`js/prehled.js`: `rozcestnik`, `zalozky`, `dlazdice`). Dlouhý seznam tlačítek do prvního pohledu nepatří. Spodní lišta má pět tlačítek: Já, Lidé, Stavět, Kronika, Nabídka. Nová věc jde do existujícího oddílu, ne vedle něj.
+- **Společné plány** jsou v `js/plany.js`, nové kresby od 1.6 v `js/kresby4.js`, nové texty v `js/texty9.js`. Klíč v `NOVE…` nesmí přepsat starší klíč, hlídá to `test/texty.mjs`.
+- Po každé změně oken pustit i `test/divoch.cjs` aspoň na čtyřech semínkách.

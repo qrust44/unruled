@@ -2,6 +2,7 @@
 import { PAL, mix, hs, vn, R, RT, tony, telo } from './svet.js';
 import { koule, valec, kabat, okno, dvere, kameny } from './kresby.js';
 import { novaStavba3, dumStyl3, drobnost4, SVETLA3, zvire3, div3, kopule, tyc } from './kresby3.js';
+import { novaStavba4, SVETLA4, drobnost5, zvire4, div4, hlava4, klobouk4, doplnek4, vzor4 } from './kresby4.js';
 const I = '#0f1412', SV = '#f3d48a', SN = '#dfe5e2', KU = '#4a3423';
 export const cihly = (c) => (a, b) => (b % 4 === 3 || (a + (b >> 2) * 4) % 8 === 0 ? mix(c, I, .45) : hs(a >> 3, b >> 2, 7) > .7 ? mix(c, SV, .14) : null);
 // Rovná stěna se světlem zleva a volitelnou kresbou zdiva
@@ -17,7 +18,7 @@ export function zaZady(g, x, y, k, dir, r, to) {
   if (k.dopl === 9) { for (let e = 0; e < 13; e++) R(g, e > 9 ? '#c9973a' : e % 5 === 0 ? '#dfe5e2' : '#9aa4a2', x + (dir > 0 ? 1 + e : 13 - e) - 1, y + 17 - e, 2, 1); }
 }
 export function vzorSatu(g, x, y, n, to) {
-  const s = mix(to, SV, .5), t = mix(to, I, .55); if (n === 1) for (const b of [8, 10, 13]) R(g, s, x + 3, y + b, 8, 1); if (n === 2) for (const a of [4, 6, 8]) R(g, s, x + a, y + 8, 1, 7); if (n === 3) for (let b = 8; b < 15; b++) for (let a = 3; a < 11; a++) if ((a + b) % 2 && b !== 12) R(g, t, x + a, y + b); if (n === 4) for (const [a, b] of [[4, 8], [8, 9], [5, 10], [9, 13], [4, 14], [7, 14]]) R(g, s, x + a, y + b);
+  const s = mix(to, SV, .5), t = mix(to, I, .55); if (n > 7) return vzor4(g, x, y, n, s, t); if (n === 1) for (const b of [8, 10, 13]) R(g, s, x + 3, y + b, 8, 1); if (n === 2) for (const a of [4, 6, 8]) R(g, s, x + a, y + 8, 1, 7); if (n === 3) for (let b = 8; b < 15; b++) for (let a = 3; a < 11; a++) if ((a + b) % 2 && b !== 12) R(g, t, x + a, y + b); if (n === 4) for (const [a, b] of [[4, 8], [8, 9], [5, 10], [9, 13], [4, 14], [7, 14]]) R(g, s, x + a, y + b);
   if (n === 5) { R(g, '#3a2c22', x + 3, y + 8, 2, 7); R(g, '#33261d', x + 8, y + 8, 3, 7); R(g, SV, x + 5, y + 10); R(g, SV, x + 5, y + 13); } if (n === 6) { R(g, '#cfc6a8', x + 4, y + 10, 5, 7); R(g, '#a89c7e', x + 8, y + 10, 1, 7); R(g, '#cfc6a8', x + 5, y + 7, 1, 3); } if (n === 7) { R(g, '#8a6a3a', x + 4, y + 9, 2, 2); R(g, '#4a6a5f', x + 8, y + 13, 2, 2); R(g, '#8c3b2a', x + 7, y + 8, 2, 1); }
 }
 export function dalsiUces(g, x, y, u, dir, r, vlas) {
@@ -28,7 +29,7 @@ export function dalsiVousy(n, r, vlas, V, Q) {
   if (n === 4) { vlas(4, 5, 6, 3); vlas(5, 8, 4, 5); vlas(6, 13, 2, 2); r(Q[0], 7, 6, 2, 1); } if (n === 5) { vlas(4, 3, 1, 4); vlas(9, 5, 1, 2); r(V[1], 4, 5, 2, 2); } if (n === 6) { vlas(6, 6, 3, 1); vlas(7, 7, 2, 3); } if (n === 7) { r(V[1], 5, 5, 6, 1); r(V[1], 4, 4, 1, 1); r(V[1], 11, 4, 1, 1); }
 }
 export function dalsiKlobouk(g, x, y, h, dir, r, to) {
-  const c2 = (a, b, w, e, c) => RT(g, c, x + a, y + b, w, e, 1);
+  const c2 = (a, b, w, e, c) => RT(g, c, x + a, y + b, w, e, 1); if (h > 25) return klobouk4(g, x, y, h, dir, r);
   if (h === 10) { for (const a of [4, 6, 8]) R(g, '#d6a63f', x + a, y - 3, 1, 2); c2(4, -1, 6, 2, '#d6a63f'); R(g, '#8c3b2a', x + 6, y - 1); }
   if (h === 11) { c2(3, -1, 8, 4, '#8a9290'); R(g, '#c9cec8', x + 4, y - 2, 5, 1); R(g, I, x + 4, y + 4, 6, 1); c2(4, 5, 6, 2, '#7b8280'); R(g, '#8c3b2a', x + 6, y - 5, 2, 3); }
   if (h === 12) { c2(2, -2, 10, 10, '#a8763a'); R(g, '#d9a85a', x + 3, y - 3, 7, 1); R(g, I, x + 4, y + 1, 6, 5); R(g, '#5f8f98', x + 5, y + 2, 4, 3); R(g, '#a5d8d8', x + 5, y + 2, 2, 1); }
@@ -49,6 +50,7 @@ export function dalsiKlobouk(g, x, y, h, dir, r, to) {
 // Hlavy, které nejsou lidské. V = odstíny vlasů, Q = odstíny kůže.
 export function jinaHlava(g, x, y, n, dir, r, V, Q) {
   const H = (P, a = 3, b = 1, w = 8, h = 6) => { for (let e = 0; e < h; e++) for (let f = 0; f < w; f++) { if ((e === 0 || e === h - 1) && (f === 0 || f === w - 1)) continue; const l = .5 - f / w - e / h * .4 + (hs(f, e, n) - .5) * .3; R(g, P[l > .3 ? 3 : l > -.15 ? 2 : 1], x + a + f, y + b + e); } }, oci = (c, a = 5, b = 9, y0 = 3) => { r(c, a, y0, 1, 1); r(c, b, y0, 1, 1); };
+  if (n > 10) return hlava4(g, x, y, n, r, H, tony, oci);
   if (n === 1) { H(V); R(g, V[2], x + 3, y - 1, 2, 3); R(g, V[1], x + 9, y - 1, 2, 3); oci('#a5d86a'); r('#c98a7a', 8, 5, 1, 1); r('#e6decb', 6, 5, 1, 1); r('#e6decb', 10, 5, 2, 1); }
   if (n === 2) { const P = tony('#b8622f'); H(P); R(g, P[2], x + 3, y - 2, 2, 3); R(g, P[1], x + 9, y - 2, 2, 3); r('#e6decb', 7, 5, 4, 1); r('#e6decb', 10, 4, 2, 1); r(I, 12, 4, 1, 1); oci(I); }
   if (n === 3) { const P = tony('#5f8a42'); H(P, 3, 2, 8, 5); for (const a of [3, 8]) { R(g, P[3], x + a, y, 3, 3); R(g, '#e8c36a', x + a + 1, y + 1, 1, 1); R(g, I, x + a + 1, y + 1); } R(g, P[0], x + 4, y + 5, 6, 1); }
@@ -61,7 +63,7 @@ export function jinaHlava(g, x, y, n, dir, r, V, Q) {
   if (n === 10) for (let e = 0; e < 10; e++) { const w = e < 5 ? 1 + e * .7 : 4; for (let a = -Math.round(w); a <= w; a++) R(g, a < -1 ? '#d6f0f4' : a < 2 ? mix('#6fc6d6', V[2], .3) : '#3a6a86', x + 7 + a, y - 3 + e); }
 }
 export function doplnek(g, x, y, k, dir, r, to) {
-  const d = k.dopl; if (d === 1) { r('#2c2f38', 5, 3, 3, 1); r('#2c2f38', 8, 3, 3, 1); r('#a5cfd6', 6, 4, 1, 1); r('#a5cfd6', 9, 4, 1, 1); } if (d === 2) { R(g, I, x + 4, y + 3, 6, 1); r(I, 6, 3, 2, 2); }
+  const d = k.dopl; if (d > 12) return doplnek4(g, x, y, d, dir, r, to); if (d === 1) { r('#2c2f38', 5, 3, 3, 1); r('#2c2f38', 8, 3, 3, 1); r('#a5cfd6', 6, 4, 1, 1); r('#a5cfd6', 9, 4, 1, 1); } if (d === 2) { R(g, I, x + 4, y + 3, 6, 1); r(I, 6, 3, 2, 2); }
   if (d === 3) { const c = '#a8432f'; R(g, c, x + 4, y + 7, 6, 2); R(g, mix(c, SV, .4), x + 5, y + 7, 1, 2); r(c, 4, 9, 2, 5); r(mix(c, SV, .4), 4, 11, 2, 1); } if (d === 4) R(g, '#c9973a', x + 6, y + 7, 2, 1); if (d === 5) { R(g, '#4a3f26', x + 4, y + 8, 1, 4); R(g, '#4a3f26', x + 9, y + 8, 1, 4); }
   if (d === 7) { for (const [a, b] of [[4, 7], [5, 8], [8, 8], [9, 7]]) R(g, '#e8c36a', x + a, y + b); R(g, '#7fe6d0', x + 6, y + 9, 2, 2); } if (d === 8) { for (let e = 0; e < 19; e++) r(e % 5 === 4 ? '#59432f' : '#8a6b4a', 13, 3 + e, 1, 1); r('#a884e0', 12, 1, 3, 2); }
   if (d === 10) { r('#3a4038', 6, 4, 5, 3); r('#8fb0a0', 6, 3, 2, 1); r('#8fb0a0', 9, 3, 2, 1); r('#59605c', 10, 6, 3, 2); } if (d === 11) { r('#4f9a5a', 1, 4, 3, 4); r('#c4422f', 1, 3, 2, 2); r('#e8c36a', 3, 4, 1, 1); r('#2f6f80', 1, 8, 1, 3); } if (d === 12) { r('#4a3729', 12, 11, 1, 3); r(I, 11, 14, 4, 5); r('#ffcf78', 12, 15, 2, 3); }
@@ -85,7 +87,7 @@ export function dumStyl2(g, c, x, y, o, d, pust, B) {
 
 /* ---------- stavby ---------- */
 export function novaStavba2(g, c, typ, x, y, W, o) {
-  const m = x + W / 2, tr = o === 3 ? SN : null; if (novaStavba3(g, c, typ, x, y, W, o)) return; c.zare = []; c.para = [];
+  const m = x + W / 2, tr = o === 3 ? SN : null; if (novaStavba3(g, c, typ, x, y, W, o) || novaStavba4(g, c, typ, x, y, W, o)) return; c.zare = []; c.para = [];
   switch (typ) {
     case 'vcelin': RT(g, '#59432f', x, y - 4, W, 4, 3); [[2, '#c9973a'], [12, '#5f8a9a'], [22, '#a85a3a']].forEach(([a, C], i) => { for (let r = 0; r < 3; r++) RT(g, r % 2 ? mix(C, SV, .2) : C, x + a, y - 11 - r * 7, 9, 7, 3); RT(g, '#8a8e88', x + a - 1, y - 28, 11, 3, 3); R(g, I, x + a + 2, y - 7, 5, 1); for (let q = 0; q < 4; q++) R(g, q % 2 ? '#e8c36a' : I, x + a + hs(i, q) * 8, y - 24 + hs(q, i, 3) * 19, 1, 1); }); break;
     case 'sadky': for (let b = 0; b < 25; b++) for (let a = 0; a < W; a++) R(g, a < 3 || a > W - 4 || b < 3 || b > 21 ? ((a + b) % 7 ? '#80654a' : '#59432f') : a >= (W >> 1) - 1 && a <= (W >> 1) + 1 ? '#6b5039' : vn(a / 5, b / 2, 4) > .64 ? '#5b8a90' : b < 7 ? '#2a5560' : '#35707a', x + a, y - 25 + b); for (const [a, b] of [[9, 14], [16, 19], [30, 12], [38, 18], [32, 21]]) { R(g, '#d98a4a', x + a, y - 25 + b, 4, 2); R(g, '#e6c08a', x + a - 1, y - 24 + b, 1, 1); } RT(g, '#6b5039', x + W - 7, y - 40, 3, 18, 2); for (let e = 0; e < 9; e++) for (let a = 0; a < 10 - e; a++) R(g, e === 0 ? '#59432f' : (a + e) % 2 ? '#c4bda6' : '#6c675c', x + W - 17 + (e >> 1) + a, y - 38 + e); break;
@@ -108,7 +110,7 @@ export function novaStavba2(g, c, typ, x, y, W, o) {
 
 /* ---------- drobnosti ---------- */
 export function drobnost3(g, typ, id, x, y, o) {
-  if (drobnost4(g, typ, id, x, y, o)) return; const D = '#4a3729', m = x + 8; switch (typ) {
+  if (drobnost4(g, typ, id, x, y, o) || drobnost5(g, typ, id, x, y, o)) return; const D = '#4a3729', m = x + 8; switch (typ) {
     case 'totem': ['#a8432f', '#2f6f80', '#c9973a'].forEach((C, i) => { const Y = y - 10 - i * 9; RT(g, mix(C, '#6b4f38', .35), x + 3, Y, 10, 9 + (i ? 0 : 1), 2); R(g, SV, x + 4, Y + 2, 3, 2); R(g, SV, x + 9, Y + 2, 3, 2); R(g, I, x + 5, Y + 3); R(g, I, x + 10, Y + 3); R(g, I, x + 5, Y + 6, 6, 1); if (i === 2) { RT(g, '#6b5039', x - 1, Y + 1, 4, 3, 3); RT(g, '#59432f', x + 13, Y + 1, 4, 3, 3); } }); break;
     case 'zvon': for (const a of [1, 13]) RT(g, D, x + a, y - 24, 2, 24, 2); RT(g, '#6b5039', x - 1, y - 27, 18, 3, 3); koule(g, m, y - 14, 5, 8, '#b98a34', 3, y - 11); R(g, '#d6a63f', x + 2, y - 11, 12, 2); R(g, I, m - 1, y - 9, 2, 3); break;
     case 'trampolina': for (const a of [0, 5, 10, 14]) R(g, '#6c726c', x + a, y - 7, 1, 7); koule(g, m, y - 8, 9, 3.4, '#2f6f80', 2); koule(g, m, y - 8, 6.6, 2.2, '#23282a', 2); break;
@@ -123,7 +125,7 @@ export function drobnost3(g, typ, id, x, y, o) {
     case 'akvarium': RT(g, '#59432f', x + 1, y - 6, 14, 6, 2); for (let b = 0; b < 13; b++) for (let a = 0; a < 16; a++) R(g, a === 0 || a === 15 || b === 0 ? '#a5cfd6' : b > 10 ? '#c6ae78' : vn(a / 4, b / 3, id) > .6 ? '#3f94a0' : '#2f7a86', x + a, y - 19 + b); R(g, '#ff9a4a', x + 4, y - 14, 3, 2); R(g, '#e8c36a', x + 10, y - 11, 2, 1); R(g, '#5fae6a', x + 12, y - 13, 1, 5); break;
   } if (o === 3 && ['totem', 'zvon', 'budka', 'kolotoc', 'delo'].includes(typ)) R(g, SN, x + 1, y - { totem: 29, zvon: 28, budka: 32, kolotoc: 32, delo: 14 }[typ], typ === 'delo' ? 6 : 14, 1);
 }
-export const SVETLA2 = { plamenak: '#ff8ab0', budka: '#ffd890', akvarium: '#6fd6e6', kolotoc: '#ffb060', ...SVETLA3 };
+export const SVETLA2 = { plamenak: '#ff8ab0', budka: '#ffd890', akvarium: '#6fd6e6', kolotoc: '#ffb060', ...SVETLA3, ...SVETLA4 };
 
 /* ---------- zvířata ---------- */
 export function zvire2(g, z, x, y, n, r, noha, d) {
@@ -137,7 +139,7 @@ export function zvire2(g, z, x, y, n, r, noha, d) {
     case 'mamut': { const c = z.id % 2 ? '#6e4a34' : '#59402f', t = mix(c, I, .35); g.fillRect(x - 15, y - 1, 31, 4); noha(t, -8 - n, 9, 4, 1); noha(t, 5 + n, 9, 4, 1); T([[-2, -14, 12, 8, c], [-4, -19, 7, 6, c], [8, -19, 6, 6.6, c], [6, -24, 4, 3.6, c]]); noha(c, -11 + n, 9, 4); noha(c, 2 - n, 9, 4); for (let i = 0; i < 9; i++) r(t, -12 + i * 2.4, -9 + (i % 3), 1, 5); for (let e = 0; e < 13; e++) r(c, 12 + Math.sin(e / 4) * 1.6, -18 + e, 3, 1); for (let e = 0; e < 8; e++) r('#e6dfc8', 10 + e, -11 + (e > 4 ? 8 - e : e < 2 ? e : 3), 2, 1); r(t, 4, -21, 3, 6); r(I, 11, -21, 1, 1); break; }
     case 'drak': { const c = ['#8c3b2a', '#3f7a5a', '#4a4a7a'][z.id % 3], t = mix(c, I, .4); g.fillRect(x - 12, y - 1, 25, 3); noha(t, -5 - n, 6, 3, 1); noha(t, 4 + n, 6, 3, 1); for (let e = 0; e < 11; e++) { const h = 11 - Math.abs(e - 4) - (n ? 3 : 0); for (let b = 0; b < h; b++) r(e % 4 === 3 ? t : mix(c, SV, .22), -9 + e, -15 - h + b + (n ? 5 : 0), 1, 1); } T([[-11, -7, 4, 1.8, c], [-14.4, -9, 2.4, 1.6, t], [-1, -10, 8, 5, c], [6.6, -15, 2.6, 5, c], [9.6, -19, 3.6, 2.6, c], [12.6, -18, 2, 1.6, c]]); noha(c, -7 + n, 6, 3); noha(c, 2 - n, 6, 3); for (const a of [-6, -3, 0, 3]) r(SV, a, -15 - (a & 1), 2, 2); r('#e6dfc8', 7, -23, 1, 3); r('#ffcf60', 10, -20, 1, 1); if (z.id % 2 === n % 2) { r('#ff9a3c', 15, -18, 3, 2); r('#ffe6a0', 15, -18, 1, 1); } break; }
     case 'duch': { for (let e = 0; e < 17; e++) { const w = e < 4 ? 2 + e : 5; for (let a = -w; a <= w; a++) { if (e > 13 && (a + 20 + n) % 4 < 2) continue; R(g, a < -1 ? '#dcecf0' : a < 3 ? '#a9c9d6' : '#7fa0b4', x + a, y - 21 + e); } } r('#1a2a36', 0, -16, 2, 2); r('#1a2a36', 3, -16, 2, 2); r('#1a2a36', 1, -13, 2, 2); break; }
-    default: return zvire3(g, z, x, y, n, r, noha, d);
+    default: return zvire3(g, z, x, y, n, r, noha, d) || zvire4(g, z, x, y, n, r, noha, d);
   } return true;
 }
 
@@ -152,7 +154,7 @@ export function div2(g, c, typ, x, y, W, o) {
     case 'hodiny': RT(g, '#59432f', m - 13, y - 14, 26, 14, 2); koule(g, m, y - 30, 19, 19, '#a8863a', 3); koule(g, m, y - 30, 15.5, 15.5, '#ded8c0', 4, 1e9, -1e9, (X, Y) => (vn(X / 5, Y / 5, 6) > .74 ? '#b0a888' : null)); for (let q = 0; q < 12; q++) R(g, '#33302c', m + Math.cos(q * .5236) * 12.6 - 1, y - 30 + Math.sin(q * .5236) * 12.6 - 1, 2, 2); for (let e = 0; e < 10; e++) R(g, I, m + e * .5, y - 30 - e, 2, 1); for (let e = 0; e < 7; e++) R(g, I, m - e, y - 30 - e * .25, 1, 2); koule(g, m, y - 30, 2, 2, '#8c3b2a', 1); for (let a = 0; a < W; a += 2) R(g, '#6d5068', x + a, y - hs(a, 5) * 7, 1, 7); break;
     case 'ufo': for (let b = -26; b < 14; b++) for (let a = -34; a < 35; a++) { const X = a * .96 + b * .28, Y = b * .96 - a * .28, q = Math.hypot(X / 32, Y / 9), h = Math.hypot(X / 14, (Y + 8) / 11); if (Y < -3 && h < 1) R(g, X < -4 ? '#c9f0ee' : X < 4 ? '#6fb8c0' : '#3a7a8a', m + a, y - 17 + b); else if (q < 1) R(g, Math.abs(Y) < 1 && Math.abs(X) % 9 < 4 ? '#7fe66a' : Y < -2 ? (X < 6 ? '#b0b8b4' : '#8a928e') : Y < 3 ? '#6c7472' : '#474d4b', m + a, y - 17 + b); } for (let i = 0; i < 26; i++) R(g, i % 2 ? '#6b4f38' : '#5d7538', x + hs(i, 1) * W, y - hs(i, 2) * 6, 4, 3); c.zare.push([m, y - 20, 54, '#7fe66a', .8]); c.para.push([m + 18, y - 24]); break;
     case 'chapadla': for (let b = -7; b < 3; b++) for (let a = -30; a < 31; a++) if (Math.hypot(a / 30, (b + 2) / 5) < 1) R(g, Math.hypot(a / 30, (b + 2) / 5) > .82 ? '#6f8a52' : vn(a / 5, b / 2, 3) > .6 ? '#3f6056' : '#263d3c', m + a, y + b); [[-22, 30, 1], [-8, 46, -1], [9, 40, 1], [23, 27, -1]].forEach(([a, h, s], i) => { for (let e = 0; e < h; e++) { const w = 5 * (1 - e / h) + 1.2, X = m + a + Math.sin(e / 8 + i) * (2 + e * .14) * s; koule(g, X, y - 3 - e, w, 1.6, '#8a4a68', i + e, 1e9, -1e9); if (e % 5 === 2 && w > 2) R(g, '#d9a0b0', X - s * w * .5, y - 3 - e, 2, 2); } }); break;
-    default: return div3(g, c, typ, x, y, W, o);
+    default: return div3(g, c, typ, x, y, W, o) || div4(g, c, typ, x, y, W, o);
   } return true;
 }
 // Létající talíř nad krajem

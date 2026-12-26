@@ -129,6 +129,13 @@ function pouzij(s, p, b, D) {
   else if (b.typ === 'piano') { if (p.zpDen !== D && (p.zpDen = D)) OS.umi(p, 'pisen'); L.forEach((q) => { if (S.vz2(q, b) < 14) { S.zmen(q, p, .05); n++; } }); }
   else if (b.typ === 'automat') { if (p.jidlo < 1) return { ok: false }; const u = Math.floor(S.rnd(s) * 5); p.jidlo += [-1, 2, -1, 0, -1][u]; if (u === 3) OS.dejVec(p, 'kov'); if (u === 4) OS.dejVec(p, 'krystal', S.rnd(s) < .3 ? 1 : 0); return { ok: true, autom: u }; }
   else if (b.typ === 'gril') { if (p.jidlo < 3) return { ok: false }; p.jidlo -= 2; L.forEach((q) => { if (S.vz2(q, b) < 12) { q.jidlo += .5; S.zmen(q, p, .07); n++; } }); }
+  else if (b.typ === 'knihobudka') { OS.umi(p, ['kniha', 'basen', 'uceni', 'vynalez', 'leceni'][Math.floor(S.rnd(s) * 5)], .5); S.vic(p, .02); }
+  else if (b.typ === 'studankaP') { if (p.jidlo < 1) return { ok: false }; p.jidlo -= 1; const u = S.rnd(s); n = u < .2 ? 1 : u < .4 ? 2 : u < .5 ? 3 : 0; if (n === 1) p.jidlo += 6; if (n === 2) p.drevo += 5; if (n === 3) L.forEach((q) => S.zmen(q, p, .06)); return { ok: true, n }; }
+  else if (b.typ === 'jezirko') { if (S.rnd(s) < .45) { p.jidlo += 1.5; n = 1; } else S.vic(p, .02); }
+  else if (b.typ === 'terc') { const U = L.filter((q) => S.vz2(q, b) < 14); n = Math.min(10, Math.floor(S.rnd(s) * 7 + p.od * 4)); U.forEach((q) => S.zmen(q, p, n > 7 ? .06 : .01)); if (n > 7) S.vic(p, .03); }
+  else if (b.typ === 'stul' || b.typ === 'ohrivac') { L.forEach((q) => { if (S.vz2(q, b) < 12) { S.zmen(q, p, .05); S.zmen(p, q, .04); n++; } }); S.vic(p, .01); }
+  else if (b.typ === 'telka') { n = Math.floor(S.rnd(s) * 4); S.vic(p, .015); L.forEach((q) => { if (S.vz2(q, b) < 10) S.zmen(q, p, .03); }); }
+  else if (b.typ === 'vana') { S.vic(p, .03); if (p.nem) p.nem.sila -= .1; n = L.filter((q) => S.vz2(q, b) < 10).length; }
   else if (b.typ === 'hamaka') { S.vic(p, .02); if (p.nem) p.nem.sila -= .08; }
   else { const q = L.filter((r) => S.vz2(r, b) < 18).sort((a, c) => S.vz2(a, b) - S.vz2(c, b))[0]; if (!q) return { ok: true, n: 0 }; S.zmen(q, p, .1); S.zmen(p, q, .08); return { ok: true, n: 1, kdo: q.id }; }
   return { ok: true, n };

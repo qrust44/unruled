@@ -7,7 +7,7 @@ def js(o): return '{ ' + ', '.join((k if re.match(r'^[A-Za-z_]\w*$', k) else q(k
 def blok(o, n=6):
     L = list(o.items()); return '{\n' + '\n'.join('  ' + js(dict(L[i:i + n]))[2:-2] + ',' for i in range(0, len(L), n)) + '\n}'
 cin, cinT = {}, {}
-for l in cti('ciny.txt') + cti('ciny2.txt') + cti('ciny3.txt') + cti('ciny4.txt'):
+for l in cti('ciny.txt') + cti('ciny2.txt') + cti('ciny3.txt') + cti('ciny4.txt') + cti('ciny5.txt'):
     p = [x.strip() for x in l.split('§')]
     if len(p) != 4: chyby.append('řádek ' + l[:60]); continue
     if p[0] in cin: chyby.append('dvakrát ' + p[0])
@@ -26,7 +26,7 @@ T['ry_'] = dva('RYSY', 2, 3); T['po_'] = dva('CITY', 2, 3); T['pr1_'] = dva('CIT
 T['prez_'] = dva('PREZ', 1, 2); T['cs_'] = dva('SKUP', 2, 3); T['na_'] = dva('NAZORY', 1, 2); T['naA_'] = dva('NAZORY', 3, 4); T['naB_'] = dva('NAZORY', 5, 6); T['bo_'] = dva('STRACHY', 1, 2)
 N = {'st_': dva('STAVY', 3, 4), 'lib_': dva('LIB', 2, 3), 're_': dva('REAKCE', 4, 5), 'pov_': dva('POVEST', 1, 2)}
 # příhody
-pr, pt = {}, {}; L = cti('prihody.txt') + cti('prihody2.txt') + cti('prihody3.txt'); i = 0
+pr, pt = {}, {}; L = cti('prihody.txt') + cti('prihody2.txt') + cti('prihody3.txt') + cti('prihody4.txt'); i = 0
 while i < len(L):
     assert L[i][0] == '@', L[i]; k, *h = L[i][1:].split(' '); assert len(h) == 5, L[i]
     if k in pr: chyby.append('příhoda dvakrát ' + k)
@@ -74,7 +74,7 @@ export const NOVE5 = {{
 open(J + 'texty5.js', 'w', encoding='utf8').write(o)
 # zápletky: příběhy mezi dvěma nebo třemi lidmi, které se větví podle povah
 ATRY = {g for r in S['ATR'] for g in [r[1]]} | set(re.findall(r"'(\w+)'", re.search(r'ATR_SK = \{(.*?)\}', open(J + 'povahy.js', encoding='utf8').read()).group(1)))
-Z, ZT, k, L = {}, {}, None, cti('zapletky.txt') + cti('zapletky3.txt'); i = 0
+Z, ZT, k, L = {}, {}, None, cti('zapletky.txt') + cti('zapletky3.txt') + cti('zapletky4.txt'); i = 0
 while i < len(L):
     l = L[i]
     if l[0] == '@':
@@ -102,7 +102,7 @@ export const ZAPT = {blok(ZT, 1)};
 """)
 # dění mezi lidmi: rozhovory, tajemství, sliby, sešlosti, zvyky dvojic a vzpomínky (mezi.txt)
 M, sek = {}, None
-for l in cti('mezi.txt') + (cti('mezi_b.txt') if os.path.exists(os.path.join(D, 'mezi_b.txt')) else []):
+for l in cti('mezi.txt') + (cti('mezi_b.txt') + cti('mezi_c.txt')):
     if l.startswith('## '): sek = l[3:]; M.setdefault(sek, [])
     else: M[sek].append([x.strip() for x in l.split('§')])
 SL = {'TEMA': 7, 'TON': 14, 'KONEC': 3, 'TAJ': 4, 'SLIB': 4, 'SES': 10, 'MOMENT': 4, 'RITUAL': 4, 'DYN': 4, 'POTESI': 3, 'RANI': 3, 'HADA': 3, 'NAKLON': 3, 'VZP': 4, 'VYZVA': 9, 'SMIR': 8, 'NALADA': 4, 'PROJEV': 8, 'POSTOJ': 6}

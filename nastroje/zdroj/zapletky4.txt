@@ -1,0 +1,201 @@
+@stehujSe d 2 dvere dar xy>5
+Dva pod jednou střechou § Two under one roof
+=start 2 xy+6 yx+6
+{x} přijde o klid doma a {y} nabídne kout. Prý jen na pár dní.
+{x} has no peace at home, and {y} offers a corner. Only for a few days.
+> zvykNa + 30 x.poradek y.klidnost
+> nervy - 40 x.hromadeni y.poradek
+=zvykNa 2 xy+8 yx+8
+Ukáže se, že oba snídají ve stejnou hodinu a oba u toho mlčí.
+It turns out they both have breakfast at the same hour, and both in silence.
+> zustane + 45 x.vernost y.samota
+> odejde 0 35 x.nezavislost
+=nervy 2 xy-10 yx-14 y.c:vztek
+{x} nechává všude ponožky. {y} je začne počítat.
+{x} leaves socks everywhere. {y} starts counting them.
+> odejde 0 40 x.stud
+> vyhazov - 45 y.vznetlivost
+=zustane 0 xy+25 yx+25 x.c:klid y.c:klid
+Pár dní se protáhlo na celé roční období a nikomu to nevadí.
+A few days have turned into a whole season, and nobody minds.
+=odejde 0 xy+10 yx+10
+{x} se odstěhuje zpátky a {y} má najednou až moc ticha.
+{x} moves back, and {y} suddenly has too much silence.
+=vyhazov 0 xy-20 yx-20 x.s:rozcileny
+{y} vynese věci před dveře. Je mezi nimi osmnáct ponožek.
+{y} puts everything outside the door. Eighteen socks among it.
+
+@velkyRek k 3 korbel lest xy>0
+Hrdina, který tam nebyl § The hero who was not there
+=start 2 x.c:pycha
+{x} vypráví, jak zachránil{x:|a} člověka z řeky. {y} poslouchá s otevřenou pusou.
+{x} tells how they pulled somebody out of the river. {y} listens open-mouthed.
+> svedekZ - 40 z.uprimnost z.pamet
+> oslavaH + 40 x.vyrecnost
+=oslavaH 2 yx+10 x.s:oceneny
+Příběh roste. Teď už to byli tři lidé a medvěd.
+The story grows. By now it was three people and a bear.
+> svedekZ - 50 z.uprimnost
+> skutecny + 30 x.odolnost x.svedomi
+=svedekZ 2 z.c:podezreni
+{z} u té řeky tehdy taky byl{z:|a}. A pamatuje si to jinak.
+{z} was at the river that day too. And remembers it differently.
+> prozrad - 45 z.uprimnost z.pomstychtivost
+> mlci 0 40 z.soucit z.tajemnost
+=skutecny 0 yx+20 zx+20 x.s:odhodlany
+A pak do řeky opravdu někdo spadne. {x} skočí první.
+And then somebody really does fall in. {x} is the first to jump.
+=prozrad 0 yx-15 xz-20 x.s:zahanbeny
+{z} to řekne před všemi. {x} toho dne poprvé mlčí.
+{z} says so in front of everyone. For the first time, {x} is silent.
+=mlci 0 xz+20 zx+8
+{z} jen mrkne. {x} ví, že {z} ví.
+{z} just winks. {x} knows that {z} knows.
+
+@spolZvire k 2 tlapa dar xy>-10
+Jedno zvíře, dva majitelé § One animal, two owners
+=start 2 x.c:radost y.c:radost
+{x} i {y} krmí stejného toulavého psa. Každý mu říká jinak.
+{x} and {y} are feeding the same stray dog. Each calls it something else.
+> zjisti 0 60 x.bystrost y.bystrost
+=zjisti 1 x.c:zmatek y.c:zmatek
+Potkají se u stejné misky ve stejnou chvíli.
+They meet at the same bowl at the same moment.
+> dohodaZ + 50 x.velkorysost y.velkorysost
+> hadkaZ - 40 x.dravost y.zarlivost
+=dohodaZ 0 xy+24 yx+24
+Pes má dvě jména, dvě misky a je z nich nejspokojenější.
+The dog has two names and two bowls, and is the happiest of the three.
+=hadkaZ 2 xy-12 yx-12
+Oba volají. Pes sedí uprostřed a rozhoduje se.
+They both call. The dog sits in the middle and thinks.
+> odesel 0 45 -x.trpelivost -y.trpelivost
+> vybral - 35 x.stesti
+> dohodaZ + 30 x.humor y.humor
+=vybral 0 yx-14 y.c:smutek x.c:radost
+Pes si vybral. {x} se snaží netvářit vítězně.
+The dog has chosen. {x} tries not to look triumphant.
+=odesel 0 xy+12 yx+12 x.c:stesk y.c:stesk
+Pes odešel za třetím člověkem. {x} a {y} se utěšují navzájem.
+The dog went off to a third person. {x} and {y} console each other.
+
+@tajnyDarce k 3 dar zabava yz>-20
+Tajný dárce § The secret giver
+=start 2 z.c:zvedavost
+Každé ráno leží přede dveřmi něco malého. {z} netuší, od koho.
+Every morning there is something small on the doorstep. {z} has no idea who it is from.
+> hlida 0 40 z.zvedavost z.bystrost
+> omylD - 35 z.optimismus
+=omylD 2 zy+15 y.c:zmatek
+{z} si myslí, že to je {y}, a hezky poděkuje. {y} to nepopře.
+{z} thinks it is {y} and says a warm thank you. {y} does not deny it.
+> priznaD + 45 y.svedomi y.uprimnost
+> vyuzijeD - 40 y.dravost
+=hlida 1 z.s:nevyspaly
+{z} čeká celou noc za dveřmi.
+{z} waits behind the door all night.
+> chyti + 55 z.vydrz z.trpelivost
+> usneD 0 40 -z.vydrz
+=priznaD 0 zx+22 zy+10 xy+15
+{y} ukáže na správného člověka. {x} se zakoktá a zrudne.
+{y} points to the right person. {x} stammers and turns red.
+=vyuzijeD 0 xy-24 zy+8 x.c:vztek
+{y} si nechá poděkovat ještě jednou. {x} to vidí z okna.
+{y} enjoys being thanked once more. {x} sees it from the window.
+=chyti 0 zx+25 xz+15
+{x} stojí ve dveřích s kytkou v ruce a neví, co říct. {z} taky ne.
+{x} stands in the doorway with a flower and does not know what to say. Neither does {z}.
+=usneD 0 zx+5 z.c:pobaveni
+Ráno leží vedle {z:něj|ní} deka a pod ní teplý chléb.
+In the morning there is a blanket over {z}, and warm bread beside it.
+
+@mostNebo d 2 kamen prace
+Kudy povede cesta § Which way the path goes
+=start 2 xy-6 yx-6
+{x} chodí vlevo kolem kamene, {y} vpravo. Oba chtějí vyšlapat tu pravou cestu.
+{x} walks left of the stone, {y} to the right. Each wants theirs to be the path.
+> znacky - 40 x.tvrdohlavost y.tvrdohlavost
+> pohneK + 35 x.fantazie y.pracovitost
+=znacky 2 xy-10 yx-10
+Vyrostou tu cedule. Pak cedule, které ukazují na ty první.
+Signs appear. Then signs pointing at the first signs.
+> obaP 0 40 x.humor y.humor
+> kamenLez - 35 x.vznetlivost y.vznetlivost
+=pohneK 0 xy+22 yx+22 x.c:pycha y.c:pycha
+Společně ten kámen odvalí. Cesta vede rovně.
+Together they roll the stone away. The path goes straight.
+=obaP 0 xy+14 yx+14 x.c:pobaveni y.c:pobaveni
+Lidé chodí tam zleva a zpátky zprava. {x} i {y} mají pravdu.
+People go one way on the left and come back on the right. {x} and {y} are both right.
+=kamenLez 0 xy-18 yx-18
+Každý si sedne na svou stranu kamene a sedí tam dodnes. Aspoň to tak vypadá.
+Each sits down on their own side of the stone and is still sitting there. Or so it seems.
+
+@proroctvi k 3 krystal svet
+Předpověď, která sedí § The prediction that came true
+=start 2 x.c:pobaveni
+{x} si vymyslí předpověď, aby {y} dal{y:|a} pokoj. Druhý den se to stane.
+{x} makes up a prediction just to get rid of {y}. The next day it happens.
+> druhaV 0 45 x.stesti
+> priznaV + 35 x.uprimnost
+=druhaV 2 yx+10 zx+8 x.c:nervozita
+Vyjde i druhá. {z} si přijde pro tu svou a nese jídlo.
+The second one comes true as well. {z} comes for a prediction and brings food.
+> verostV - 40 x.pycha x.tajemnost
+> priznaV + 35 x.svedomi
+> tretiV 0 30 x.podivinstvi
+=priznaV 0 yx+8 zx+4 x.c:uleva
+{x} přizná, že si to vymýšlí. Nikdo tomu nevěří.
+{x} admits to making it all up. Nobody believes it.
+=verostV 0 yx-15 zx-15 x.s:zahanbeny
+Třetí předpověď nevyjde a přišlo se na ni podívat dvacet lidí.
+The third prediction fails, and twenty people came to watch.
+=tretiV 0 x.c:strach x.t:duchovno+4
+Třetí předpověď {x} nikdy neřekl{x:|a} nahlas. Vyšla taky.
+{x} never said the third prediction out loud. It came true too.
+
+@skolaT k 3 bota_ zabava xy>-10
+Škola tance § Teaching somebody to dance
+=start 2 z.c:stud
+{z} neumí tančit. {x} i {y} to chtějí změnit, každý jinak.
+{z} cannot dance. {x} and {y} both want to change that, each in their own way.
+> metodaX 0 40 x.trpelivost
+> metodaY 0 40 y.trpelivost
+=metodaX 2 zx+12 z.c:soustred
+{x} počítá kroky. {z} počítá taky, ale něco jiného.
+{x} counts the steps. So does {z}, just not the same ones.
+> umiT + 45 z.vydrz z.hbitost
+> vlastniT 0 40 z.podivinstvi z.hravost
+=metodaY 2 zy+12 z.c:pobaveni
+{y} říká, ať na kroky zapomene. {z} zapomene i na zeď.
+{y} says to forget the steps. {z} forgets about the wall as well.
+> umiT + 35 z.hravost
+> vlastniT 0 40 z.podivinstvi
+=umiT 0 zx+14 zy+14 xy+12 yx+12 z.s:rozjareny
+{z} tančí. Není to krásné, ale nejde se na to nedívat.
+{z} is dancing. It is not beautiful, but nobody can look away.
+=vlastniT 0 z.t:sebejistota+4 z.c:nadseni xy+10 yx+10
+{z} vymyslel{z:|a} vlastní tanec. Do týdne ho umí všichni, kromě učitelů.
+{z} has invented a new dance. Within a week everybody can do it, except the teachers.
+
+@svatkyR d 3 stul navrh
+Kdy se slaví § When to celebrate
+=start 2 xy-8 yx-8
+{x} chce slavit první den zimy, {y} poslední den léta. {z} chce hlavně jíst.
+{x} wants to celebrate the first day of winter, {y} the last day of summer. {z} mostly wants to eat.
+> dvakrat + 40 z.vyrecnost x.pruznost
+> kazdySam - 40 x.tvrdohlavost y.tvrdohlavost
+=kazdySam 2 xy-12 yx-12 z.c:zmatek
+Jsou dvě oslavy ve stejnou chvíli na dvou koncích osady.
+There are two parties at the same time at opposite ends of the settlement.
+> spojeni + 45 z.hbitost z.humor
+> prazdno - 35 x.pycha y.pycha
+=dvakrat 0 xy+14 yx+14 zx+10 zy+10 z.s:prejedeny
+Slaví se obojí. {z} to celé vymyslel{z:|a} kvůli koláčům.
+Both are celebrated. {z} thought it all up for the cakes.
+=spojeni 0 xy+18 yx+18 z.c:pycha
+{z} běhá mezi nimi tak dlouho, až se obě oslavy potkají uprostřed.
+{z} runs back and forth until the two parties meet in the middle.
+=prazdno 0 x.c:osameni y.c:osameni
+Na obou oslavách zůstal jeden člověk. Vidí na sebe přes celou náves.
+One person is left at each party. They can see each other across the green.

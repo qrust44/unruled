@@ -1,6 +1,7 @@
 // Unruled – kresby krajů, druhů domů, novějších staveb a divů. Jen kreslení, nic nemění.
 import { div2, SVETLA2 } from './kresby2.js';
 import { KR3, VODY3, SKALY3, LISTI3, trs3, vec3, strom3 } from './kresby3.js';
+import { KR4, VODY4, SKALY4, LISTI4, trs4, vec4, strom4 } from './kresby4.js';
 import { mk, PAL, mix, hs, vn, R, RT, obrys, tony } from './svet.js';
 const I = '#0f1412', SV = '#f3d48a', SN = '#dfe5e2';
 
@@ -16,12 +17,12 @@ const KR = [
   { t: ['#c6ae78', '#b59a64', '#dac592', '#968852'], p: '#b08a50', s: .55 },
   { t: ['#2f5862', '#28474f', '#42787c', '#3b3563'], p: '#5a3a6a', s: .5 }];
 const ks = new Map();
-export function barvyKraje(b, o, trava) { if (!b) return trava; const q = b * 4 + o; let v = ks.get(q); if (!v) { const k = KR[b] || KR3[b], sn = ['#b4c0c0', '#a0afb1', '#cdd7d5', '#87999c']; v = k.t.map((c, i) => (o === 2 ? mix(c, k.p, .42) : o === 3 ? mix(c, sn[i], k.s) : o === 1 ? mix(c, '#c9a85a', .07) : c)); ks.set(q, v); } return v; }
+export function barvyKraje(b, o, trava) { if (!b) return trava; const q = b * 4 + o; let v = ks.get(q); if (!v) { const k = KR[b] || KR3[b] || KR4[b], sn = ['#b4c0c0', '#a0afb1', '#cdd7d5', '#87999c']; v = k.t.map((c, i) => (o === 2 ? mix(c, k.p, .42) : o === 3 ? mix(c, sn[i], k.s) : o === 1 ? mix(c, '#c9a85a', .07) : c)); ks.set(q, v); } return v; }
 // Voda v jezerech a tůních podle kraje: [základ, světlejší, odlesk, hloubka, okraj]
-export const VODY = { 2: ['#3a4a4a', '#465a58', '#7f9a90', '#2a3638', '#c4642a'], 3: ['#2f9a97', '#45b5a8', '#a5e6cf', '#1f7a86', '#e0973a'], 4: ['#33504a', '#3f6056', '#86a37c', '#263d3c', '#6f8a52'], 5: ['#3f6e70', '#4f8480', '#a5c4ae', '#2f5658', '#d09060'], 6: ['#3a8292', '#4c9aa4', '#c0e6da', '#2b6a7c', '#efe0b0'], 7: ['#2a5f9a', '#3a7ac0', '#a0c8ff', '#28407a', '#8f6fd6'], ...VODY3 };
-export const SKALY = { 2: '#2b2b32', 3: '#c0a878', 5: '#a8543a', 6: '#d0bc8c', 7: '#5a4a86', ...SKALY3 };
+export const VODY = { 2: ['#3a4a4a', '#465a58', '#7f9a90', '#2a3638', '#c4642a'], 3: ['#2f9a97', '#45b5a8', '#a5e6cf', '#1f7a86', '#e0973a'], 4: ['#33504a', '#3f6056', '#86a37c', '#263d3c', '#6f8a52'], 5: ['#3f6e70', '#4f8480', '#a5c4ae', '#2f5658', '#d09060'], 6: ['#3a8292', '#4c9aa4', '#c0e6da', '#2b6a7c', '#efe0b0'], 7: ['#2a5f9a', '#3a7ac0', '#a0c8ff', '#28407a', '#8f6fd6'], ...VODY3, ...VODY4 };
+export const SKALY = { 2: '#2b2b32', 3: '#c0a878', 5: '#a8543a', 6: '#d0bc8c', 7: '#5a4a86', ...SKALY3, ...SKALY4 };
 // Stromy: čtyři odstíny listí a jehličí
-export const LISTI = { 1: ['#2b3420', '#5c662c', '#8d8c3e', '#c4b356'], 2: ['#2a1512', '#5a211a', '#8f3524', '#c9552f'], 3: ['#1f3a34', '#2f5f52', '#4f8a6e', '#8fc29a'], 4: ['#1d2f22', '#35523a', '#557a4c', '#86a35f'], 5: ['#3a2a12', '#7a5a1e', '#b98a2e', '#e0b84a'], 6: ['#23301c', '#45552c', '#6b7a3c', '#98a255'], 7: ['#1d1a3a', '#3a2f6b', '#6a4fa0', '#b58ae0'], ...LISTI3 };
+export const LISTI = { 1: ['#2b3420', '#5c662c', '#8d8c3e', '#c4b356'], 2: ['#2a1512', '#5a211a', '#8f3524', '#c9552f'], 3: ['#1f3a34', '#2f5f52', '#4f8a6e', '#8fc29a'], 4: ['#1d2f22', '#35523a', '#557a4c', '#86a35f'], 5: ['#3a2a12', '#7a5a1e', '#b98a2e', '#e0b84a'], 6: ['#23301c', '#45552c', '#6b7a3c', '#98a255'], 7: ['#1d1a3a', '#3a2f6b', '#6a4fa0', '#b58ae0'], ...LISTI3, ...LISTI4 };
 
 /* ---------- tvary ---------- */
 function koule(g, cx, cy, rx, ry, c, z = 1, y1 = 1e9, y0 = -1e9, f = null) { const P = tony(c); for (let y = Math.max(y0, Math.floor(cy - ry)); y <= Math.min(y1, cy + ry); y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const u = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry; if (u * u + v * v > 1) continue; const l = -u * .55 - v * .72 + (hs(x >> 1, y, z) - .5) * .5; const Q = f && f(x, y, u, v), T = Q ? tony(Q) : P; R(g, T[l > .55 ? 3 : l > -.06 ? 2 : l > -.52 ? 1 : 0], x, y); } }
@@ -102,7 +103,7 @@ export function divSprite(typ, w, o) {
 /* ---------- porost a kameny krajů ---------- */
 // Drobný porost do dílce: jeden trs, x,y v pixelech dílce.
 export function trs(g, b, x, y, o, i, sk) {
-  if (b > 7) return trs3(g, b, x, y, o, i, sk);
+  if (b > 11) return trs4(g, b, x, y, o, i, sk); if (b > 7) return trs3(g, b, x, y, o, i, sk);
   const z = o === 3; if (b === 1) { const c = z ? '#8a7f8a' : ['#a56f98', '#8a4f7c', '#c08ab0'][i % 3]; R(g, '#3f3a30', x, y, 3, 1); R(g, c, x - 1, y - 2, 2, 2); R(g, mix(c, SV, .25), x + 1, y - 3, 2, 2); return; }
   if (b === 2) { if (sk % 3 === 0) { R(g, '#8a2f1a', x, y, 5, 1); R(g, '#ff8a3a', x + 1, y, 3, 1); if (i % 2) R(g, '#ff8a3a', x + 4, y + 1, 1, 2); } else R(g, sk % 3 === 1 ? (z ? '#8a9c9f' : '#7f8a45') : '#4f4e53', x, y, 3, 2); return; }
   if (b === 3) { R(g, i % 3 ? '#e6dcb8' : '#d98a3a', x, y, 4 - i % 2, 1); if (i % 4 === 0) R(g, '#8a9a52', x + 1, y - 2, 1, 2); return; }
@@ -124,12 +125,12 @@ export function vec(b, n, o) {
   if (b === 5) { if (v < 2) { for (let e = 0; e < 25; e++) { const w = e < 9 ? 7.5 - e * .4 : e < 18 ? 3.8 - v * .6 + (e > 15 ? e - 15 : 0) : 6.6 - (e - 18) * .5; for (let a = -Math.round(w); a <= w; a++) R(g, (e / 4 | 0) % 2 ? (a < 0 ? '#d08050' : '#a85838') : a < 0 ? '#b9643f' : '#8a402c', m + a, y - e); } } else if (v < 4) { const K = '#5f7d45'; valec(g, m - 3, y - 24, 6, 24, K, v, (a) => (a % 2 ? mix(K, I, .25) : null)); valec(g, m - 9, y - 17, 4, 7, K, 2); R(g, K, m - 7, y - 11, 5, 3); valec(g, m + 5, y - 21, 4, 8, K, 3); R(g, mix(K, I, .3), m + 2, y - 14, 5, 3); R(g, '#d9556a', m - 1, y - 26, 3, 2); } else { R(g, '#d9d3bd', m - 7, y - 3, 14, 2); koule(g, m - 6, y - 5, 4, 3.6, '#cfc6a8', 1, y); R(g, I, m - 8, y - 6, 2, 2); for (let a = 0; a < 3; a++) R(g, '#cfc6a8', m + a * 3, y - 7, 1, 5); } }
   if (b === 6) { if (v < 2) { RT(g, '#a89c86', 3, y - 4, 18, 4, 3); R(g, '#8a7f6a', 14, y - 8, 2, 5); } else if (v < 4) for (let i = 0; i < 11; i++) { const h = 6 + hs(i, v) * 9; for (let e = 0; e < h; e++) R(g, i % 2 ? '#8f9a52' : '#b5ad62', m + (i - 5) * (.6 + e * .09), y - e); } else balvan('#d0bc8c', 7); }
   if (b === 7) { if (v < 3) [[-5, 9, 4], [3, 15, 6], [7, 7, 3]].forEach(([a, h, r], i) => { const B = ['#5fd0d6', '#a884e0', '#7fe0b0'][(i + v) % 3]; valec(g, m + a - 1, y - h, 3, h, '#a9b4c6', i); koule(g, m + a, y - h, r, r * .8, B, i, y - h); }); else [[-5, 13], [0, 21], [5, 11]].forEach(([a, h], i) => { const B = ['#6fc6e6', '#b58ae0', '#7f9af0'][i]; for (let e = 0; e < h; e++) { const w = e > h - 4 ? (h - e) / 2 : 2.4; for (let q = -Math.round(w); q <= w; q++) R(g, q < 0 ? mix(B, '#ffffff', .45) : q < 2 ? B : mix(B, I, .4), m + a + q, y - e); } }); c.zare = v % 2 ? '#7fd8ff' : '#b08aff'; }
-  if (b > 7) vec3(g, b, v, o, c, m, y);
-  if (o === 3 && b !== 7 && b !== 3 && b !== 11 && b !== 8) snih(g, c, 24, 34, 0); obrys(c, 0); VC.set(q, c); return c;
+  if (b > 11) vec4(g, b, v, o, c, m, y); else if (b > 7) vec3(g, b, v, o, c, m, y);
+  if (o === 3 && b !== 7 && b !== 3 && b !== 11 && b !== 8 && b < 14) snih(g, c, 24, 34, 0); obrys(c, 0); VC.set(q, c); return c;
 }
 // Zvláštní stromy krajů: ohořelý, palma, obří houba. null = obyčejný strom v barvách kraje.
 export function jinyStrom(b, r, o, k) {
-  if (b > 7) return strom3(b, r, o, k);
+  if (b > 11) return strom4(b, r, o, k); if (b > 7) return strom3(b, r, o, k);
   const druh = b === 2 && k % 5 < 3 ? 1 : b === 6 && k % 2 ? 2 : b === 7 && k % 3 === 1 ? 3 : 0; if (!druh) return null; const c = mk(r * 4 + 10, r * 4 + 14), g = c.getContext('2d'), m = c.width >> 1, y = c.height - 2;
   if (druh === 1) { const vet = (X, Y, a, L, w) => { for (let e = 0; e < L; e++) { X += Math.cos(a); Y += Math.sin(a); a += (hs(e, k, L) - .5) * .35; R(g, w > 1 ? '#3a3230' : '#4a403c', X, Y, w, 1); if (e > L * .45 && hs(e, k, 7) > .82 && L > 5) vet(X, Y, a + (hs(e, k) > .5 ? .8 : -.8), L * .5, 1); } if (o < 3 && L < 9 && hs(k, L | 0) > .3) R(g, k % 2 ? '#8f3524' : '#c9552f', X - 1, Y - 1, 3, 2); }; vet(m, y, -1.57, r * 2.2, 3); vet(m, y - r, -2.3, r * 1.3, 2); vet(m, y - r * 1.2, -.8, r * 1.3, 2); }
   if (druh === 2) { const h = r * 3; let X = m; for (let e = 0; e < h; e++) { X = m + Math.sin(e / h * 1.4) * r * .7 * (k % 4 > 1 ? 1 : -1); R(g, e % 3 === 0 ? '#6b4f38' : '#a07f58', X, y - e, 3, 1); R(g, '#59432f', X + 2, y - e); } for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28, L = r * 1.25; for (let e = 0; e < L; e++) { const px = X + 1 + Math.cos(a) * e, py = y - h + Math.sin(a) * e * .5 + e * e * .045 - 2; R(g, o === 3 ? (e % 2 ? SN : '#6b7a4c') : e % 3 === 2 ? '#45552c' : Math.sin(a) < 0 ? '#8a9a4a' : '#6b7a3c', px, py, 2, 3); } } R(g, '#8a5a2a', X - 1, y - h, 2, 2); R(g, '#a8703a', X + 2, y - h + 1, 2, 2); }

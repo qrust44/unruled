@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
     for (const okno of ['tvorba', 'svet']) {
       for (let i = 0; i <= 5; i++) { await p.evaluate((q) => { const o = document.querySelector('#okno'); o.scrollTop = (o.scrollHeight - o.clientHeight) * q / 5; }, i); over(await vidi(), `${kde} ${okno}: náhled není vidět, posun ${i}/5`); }
       over(await p.evaluate(() => document.querySelector('#okno').scrollWidth <= document.querySelector('#okno').clientWidth), `${kde} ${okno}: přetéká do strany`);
-      await p.evaluate(() => document.querySelectorAll('#okno details').forEach((q) => { q.open = true; })); const pred = await otisk(); await p.locator(okno === 'tvorba' ? 'fieldset:nth-of-type(8) button[aria-pressed=false]' : 'fieldset:nth-of-type(2) button[aria-pressed=false]').nth(3).click();
+      await p.evaluate(() => document.querySelectorAll('#okno details').forEach((q) => { q.open = true; })); const pred = await otisk(); if (okno === 'tvorba') await p.locator('#okno .zal button').nth(1).click(); await p.locator(okno === 'tvorba' ? '#okno .zal ~ fieldset button[aria-pressed=false]' : 'fieldset:nth-of-type(2) button[aria-pressed=false]').nth(3).click();
       over(await otisk() !== pred, `${kde} ${okno}: náhled se nezměnil`); over(await vidi(), `${kde} ${okno}: po volbě náhled zmizel`);
       if (okno === 'tvorba') await p.click('.spodek .hl');
     }

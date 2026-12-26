@@ -2,6 +2,7 @@
 import { MW, MH, VODA, TRAVA, ix, uvnitr, volno, vedle } from './krajina.js';
 import * as ZP from './zapletky.js';
 import * as MZ from './mezi.js';
+import * as PL from './plany.js';
 import * as OK from './okoli.js';
 import * as S from './sim.js';
 import { VEKR, DEKO2, ZVER2, DIVY2, DOMA2, ZASAHY2, HLIDA, NEMOCI } from './veci.js';
@@ -11,7 +12,7 @@ import * as C from './ciny.js';
 const DEN = 240, clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 export const DEKO = ['kvetiny', 'lavicka', 'lucerna', 'strasak', 'ohen', 'cedule', 'socha', 'lampiony', 'neon', 'houpacka', 'fontana', 'robot', ...Object.keys(DEKO2)];
 // Jak daleko je v noci vidět na zloděje.
-export const SVITI = { lucerna: 7, lampiony: 7, neon: 8, vetrnik: 15, plamenak: 9, akvarium: 5, svatyne: 7, herna: 9, brana: 12, majak: 26, automat: 8, semafor: 6, gril: 5, fotokomora: 5, sapito: 14, nadrazi: 12 };
+export const SVITI = { lucerna: 7, lampiony: 7, neon: 8, vetrnik: 15, plamenak: 9, akvarium: 5, svatyne: 7, herna: 9, brana: 12, majak: 26, automat: 8, semafor: 6, gril: 5, fotokomora: 5, sapito: 14, nadrazi: 12, kino: 14, cajovna: 9, hrncirna: 7, ohrivac: 7, telka: 5, robotObr: 6 };
 export const ZVER = { slepice: { cena: 6, dava: .3, maso: 2, pase: 0 }, koza: { cena: 10, dava: .75, maso: 5, pase: 1 }, ovce: { cena: 9, dava: .65, maso: 6, pase: 1 }, lama: { cena: 14, dava: 1.1, maso: 7, pase: 1 }, krava: { cena: 18, dava: 1.5, maso: 10, pase: 2 }, pes: { cena: 8, dava: -.2, maso: 0, pase: 0 }, ...ZVER2 };
 export const ZASAHY = ['dest', 'sucho', 'hojnost', 'prichozi', 'skupina', 'kupec', 'muzikant', 'boure', 'povoden', 'pozar', 'nemoc', 'vlci', 'lupici', 'vyberci', 'meteor', 'vzducholod', 'otresy', 'stroj', ...ZASAHY2];
 
@@ -105,7 +106,7 @@ function dluhyDen(s, D) {
 }
 
 /* ---------- ozdoby ---------- */
-function ozdoby(s) { const n = s.stavby.filter((b) => DEKO.includes(b.typ)).length; if (n > 46 || S.rnd(s) > .16) return; const p = S.kus(s, S.osad(s)), d = p && S.dumOf(s, p); if (!d || d.hot < 1 || p.id === s.ja || p.drevo < 13) return; const typ = p.vi > .55 && S.rnd(s) < .4 ? 'lavicka' : p.od < .4 && S.rnd(s) < .6 ? 'lucerna' : S.roste(s) && S.rnd(s) < .25 ? 'strasak' : S.kus(s, ['kvetiny', 'kvetiny', 'lampiony', 'houpacka', 'neon', 'robot', 'fontana', 'totem', 'zvon', 'trampolina', 'plamenak', 'budka', 'dalekohled', 'kolotoc', 'balon', 'sachy', 'delo', 'akvarium', ...(S.obdobi(s) === 3 ? ['snehulak', 'snehulak', 'snehulak'] : [])]); for (let i = 0; i < 12; i++) { const x = d.x + Math.floor(S.rnd(s) * 9) - 3, y = d.y + Math.floor(S.rnd(s) * 7) - 1; if (!S.lzeStavet(s, typ, x, y)) continue; const b = S.postav(s, typ, x, y, p); if (b) { p.drevo -= S.CENY[typ].drevo; b.dr = S.CENY[typ].drevo; b.hot = 1; } break; } }
+function ozdoby(s) { const n = s.stavby.filter((b) => DEKO.includes(b.typ)).length; if (n > 46 || S.rnd(s) > .16) return; const p = S.kus(s, S.osad(s)), d = p && S.dumOf(s, p); if (!d || d.hot < 1 || p.id === s.ja || p.drevo < 13) return; const typ = p.vi > .55 && S.rnd(s) < .4 ? 'lavicka' : p.od < .4 && S.rnd(s) < .6 ? 'lucerna' : S.roste(s) && S.rnd(s) < .25 ? 'strasak' : S.kus(s, ['kvetiny', 'kvetiny', 'lampiony', 'houpacka', 'neon', 'robot', 'fontana', 'totem', 'zvon', 'trampolina', 'plamenak', 'budka', 'dalekohled', 'kolotoc', 'balon', 'sachy', 'delo', 'akvarium', 'houpadlo', 'pisek', 'knihobudka', 'ptacnik', 'slunecnik', 'stul', 'hodinyS', 'jezirko', 'oblouk', 'trpaslik', 'studankaP', 'terc', 'telka', 'vana', 'vlajecky', 'ohrivac', ...(S.obdobi(s) === 3 ? ['snehulak', 'snehulak', 'snehulak'] : [])]); for (let i = 0; i < 12; i++) { const x = d.x + Math.floor(S.rnd(s) * 9) - 3, y = d.y + Math.floor(S.rnd(s) * 7) - 1; if (!S.lzeStavet(s, typ, x, y)) continue; const b = S.postav(s, typ, x, y, p); if (b) { p.drevo -= S.CENY[typ].drevo; b.dr = S.CENY[typ].drevo; b.hot = 1; } break; } }
 
 /* ---------- divy: věci, které tu zbyly nebo spadly z nebe ---------- */
 export const DIVY = { kruh: [4, 3], kostra: [5, 2], obr: [3, 2], vrak: [5, 2], obelisk: [1, 1], hriby: [3, 2], krystal: [2, 2], lokomotiva: [5, 2], talir: [3, 2], prastrom: [3, 2], hlava: [2, 2], krater: [3, 2], ...DIVY2 };
@@ -122,11 +123,11 @@ export function prozkoumej(s, p, b) {
   S.zapis(s, 'nalez', { x: p, co: b.typ, jak: 'n' + jak }, p.id === s.ja ? 3 : jak === 'nic' ? 1 : 2);
 }
 // Z čeho si kdo postaví dům: často srub, jinak podle kraje a nálady. 0 srub, 1 jurta, 2 hliněný, 3 houba, 4 vagon, 5 věž.
-const SLOH = [[0, 8], [5, 13], [4, 15], [1, 9], [3, 6], [2, 10], [1, 12], [3, 14], [22, 18], [21, 17], [22, 16], [20, 23]]; export function slohDomu(s, x, y) { const u = S.rnd(s); return u < .4 ? 0 : u < .7 ? SLOH[s.k.kraj[ix(x, y)]][u < .56 ? 0 : 1] : 1 + Math.floor(S.rnd(s) * (S.SLOHY - 1)); }
+const SLOH = [[0, 8], [5, 13], [4, 15], [1, 9], [3, 6], [2, 10], [1, 12], [3, 14], [22, 18], [21, 17], [22, 16], [20, 23], [2, 17], [3, 21], [17, 23], [20, 11]]; export function slohDomu(s, x, y) { const u = S.rnd(s); return u < .4 ? 0 : u < .7 ? SLOH[s.k.kraj[ix(x, y)]][u < .56 ? 0 : 1] : 1 + Math.floor(S.rnd(s) * (S.SLOHY - 1)); }
 
 /* ---------- rány a návštěvy ---------- */
 export function spust(s, typ) {
-  const D = S.den(s), L = S.osad(s), ok = OK.zasah(s, typ) ?? ZP.zasah(s, typ) ?? MZ.zasah(s, typ); if (ok !== undefined) return ok; switch (typ) {
+  const D = S.den(s), L = S.osad(s), ok = OK.zasah(s, typ) ?? ZP.zasah(s, typ) ?? MZ.zasah(s, typ) ?? PL.zasah(s, typ); if (ok !== undefined) return ok; switch (typ) {
     case 'sucho': s.sucho = 1; s.dest = false; s.studny.forEach((w) => { w.hl *= .45; }); S.zapis(s, 'velkeSucho', { mx: s.stred.x, my: s.stred.y }, 4); return true;
     case 'hojnost': L.forEach((p) => { p.jidlo += 6; p.drevo += 3; }); s.ryby = 1; s.plody = 1; s.pastva = 1; S.zapis(s, 'hojnost', {}, 3); return true;
     case 'prichozi': return prijdou(s, 1); case 'skupina': return prijdou(s, 4, 1);

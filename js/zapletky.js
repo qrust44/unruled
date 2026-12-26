@@ -48,7 +48,7 @@ function proved(s, L, [t, i, a, b]) {
   }
 }
 // Jak je která cesta pravděpodobná. Kladný vliv tlačí ke smíru, záporný k vyhrocení.
-export function cesty(s, z) { const L = lide(s, z); return R[z.k].f[z.f].c.map((c) => { let v = 0; for (const [i, a, m] of c.vahy) v += m * (C.at(L[i], ATR[a]) - 50); let w = c.w * Math.max(.12, 1 + (c.vahy.length ? v / c.vahy.length / 34 : 0)); if (c.raz === '+') w *= 2 ** z.v; else if (c.raz === '-') w *= 2 ** -z.v; return { ...c, w: Math.max(1, w) }; }); }
+export function cesty(s, z) { const L = lide(s, z); return R[z.k].f[z.f].c.map((c) => { let v = 0; for (const [i, a, m] of c.vahy) if (L[i]?.at) v += m * (C.at(L[i], ATR[a]) - 50); let w = c.w * Math.max(.12, 1 + (c.vahy.length ? v / c.vahy.length / 34 : 0)); if (c.raz === '+') w *= 2 ** z.v; else if (c.raz === '-') w *= 2 ** -z.v; return { ...c, w: Math.max(1, w) }; }); }
 function vyber(s, z, raz = null) { let K = cesty(s, z); if (raz) { const M = K.filter((c) => c.raz === raz); if (M.length) K = S.rnd(s) < .85 ? M : K; } let u = S.rnd(s) * K.reduce((a, c) => a + c.w, 0); for (const c of K) if ((u -= c.w) <= 0) return c.kam; return K[0].kam; }
 // Které postoje má hráč na výběr, když je sám v zápletce. Nabízí se jen to, co může něco změnit.
 export const postoje = (z) => RAZY.filter((r) => R[z.k].f[z.f].c.some((c) => c.raz === r));

@@ -1,0 +1,5 @@
+// Zastávat se někoho mu má u ostatních spíš pomáhat. Jeden svět o tom nic neřekne, náhoda je větší než vliv, proto průměr z deseti.
+globalThis.document={documentElement:{}}; import * as S from '../js/sim.js'; import * as MZ from '../js/mezi.js';
+const dosp=(s)=>S.osad(s).filter(p=>p.id!==s.ja), od=1; let A=0,B=0,n=0;
+for(let q0=od;q0<od+10;q0++){ const r=(p)=>{const s=S.novySvet(q0,{pocatek:3},{jm:'K'});for(let i=0;i<240*20;i++)S.krok(s);s.karty=[];const me=S.ja(s);if(!me)return null;const L=dosp(s),q=L[1];for(const x of L)if(x!==q)x.vz[q.id]=-.2;const I=L.filter(x=>x!==q).map(x=>x.id);if(p)S.hrac(s,{typ:'mezi',co:'postoj',q:q.id,k:'stitP'});for(let d=0;d<30;d++){for(let i=0;i<240;i++)S.krok(s);s.karty=[];const m=S.ja(s);if(!m||!S.cl(s,q.id))break;m.jidlo=40;}const v=I.map(i=>S.cl(s,i)).filter(Boolean).map(x=>S.vztah(x,q));return v.reduce((a,b)=>a+b,0)/v.length;};const a=r(1),b=r(0);if(a!=null&&b!=null){A+=a;B+=b;n++;}} 
+const ok = n > 6 && A / n > B / n - .02; console.log(ok ? 'ok  zastání' : 'CHYBA zastání škodí', (A / n).toFixed(3), (B / n).toFixed(3)); process.exit(ok ? 0 : 1);

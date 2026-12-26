@@ -1,0 +1,84 @@
+## VYZVA
+zmrzlinaV § k smich zabava § humor- klidnost § nerozesmát se do večera § not laugh until evening § {x} má kamenný obličej a všichni kolem se válejí smíchy. § {x} keeps a stone face while everyone around is in tears. § {x} vydrží, dokud někdo neškytne. § {x} lasts until somebody hiccups.
+pozadV § k bota_ zabava § hbitost soustredeni § projít osadu se zavázanýma očima § cross the settlement blindfolded § {x} dojde až na konec a tleskají i ti, co se nedívali. § {x} makes it to the far end, and even those who were not watching clap. § {x} dojde do kurníku. § {x} makes it to the henhouse.
+hlasV § k rec zabava § hlas sebejistota § zavolat z kopce svoje největší přání § shout your greatest wish from the hill § {x} zakřičí a ozvěna to řekne ještě hezčeji. § {x} shouts, and the echo says it even better. § {x} otevře pusu a vyletí z ní jen „dobrý den“. § {x} opens up, and all that comes out is “good morning”.
+vezV § k kostka zabava § trpelivost hbitost § postavit věž ze všeho, co je po ruce § build a tower out of anything at hand § Věž stojí. Nahoře je židle a na ní {x}. § The tower stands, with a chair on top and {x} on the chair. § Věž stála přesně tak dlouho, než se {x} pochlubil{x:|a}. § The tower stood exactly until {x} started to brag.
+mlhaV § k mlha divne § sebejistota smysly § dojít v mlze k řece a zpět § walk to the river and back in the fog § {x} se vrací a nese oblázek na důkaz. § {x} comes back with a pebble as proof. § {x} se vrací z úplně jiné strany, než kam šel{x:|a}. § {x} comes back from an entirely different direction.
+basenV § k svitek zabava § fantazie vyrecnost § složit na místě báseň o řepě § make up a poem about beetroot on the spot § {x} skončí a někdo si utírá slzu. § {x} finishes, and somebody wipes away a tear. § {x} zjistí, že na řepu se nic nerýmuje. § {x} finds that nothing rhymes with beetroot.
+zebrikV § d dum tlak § hbitost sebejistota § přejít po hřebeni střechy § walk along the ridge of a roof § {x} přejde a seskočí do sena. § {x} walks across and jumps down into the hay. § {x} si nahoře sedne a čeká na žebřík. § {x} sits down up there and waits for a ladder.
+## SMIR
+vzpomenM § kniha mluv | pamet citlivost § Připomenout jim, jak se měli rádi § Remind them how fond they were § Chvíli ticho. Pak jeden řekl: „Pamatuješ ty švestky?“ § Silence. Then one of them said: “Remember those plums?” § Vzpomněli si. I na to, proč spolu nemluví. § They remembered. Including why they do not speak.
+zamkniM § klic_ tlak | fantazie tajemnost § Zavřít je spolu do kůlny § Lock them in a shed together § Ráno hráli karty a nechtěli ven. § By morning they were playing cards and did not want to come out. § Z kůlny zbyly tři stěny. § Three walls of the shed are left.
+hrouM § micek zabava | hravost humor § Dát je do jednoho týmu § Put them on the same team § Vyhráli a objali se dřív, než si vzpomněli. § They won and hugged before they remembered. § Oba stříleli na vlastní bránu. Schválně. § Both kept scoring own goals. On purpose.
+## NALADA
+hrave § micek zabava § hravost § playful
+zvedave § lupa svet § zvědavost § curious
+## TEMA
+velkaRadost § k smich zabava § optimismus pamet § největší radost § the happiest moment § Bylo to úplně obyčejné odpoledne. § It was a completely ordinary afternoon.
+jizvaT § k nemoc mluv § odolnost uprimnost § jizvy a jak k nim kdo přišel § scars and where they came from § Tahle je od slepice. Nesměj se. § This one is from a chicken. Do not laugh.
+prvniVec § k pytel klid § pamet hromadeni § věc, kterou nikdy nevyhodím § the one thing I would never throw away § Je rozbitá a stejně ji nosím pořád s sebou. § It is broken, and I still carry it everywhere.
+zahrobT § d duch divne § duchovno zvedavost § co je potom § what comes after § Doufám, že tam aspoň někdo umí vařit. § I hope at least somebody there can cook.
+vulgarT § k houba zabava § smysly fantazie § nejhorší jídlo na světě § the worst food in the world § Babička tomu říkala dort. § My grandmother called it cake.
+osamelost § k samota klid § samota citlivost § být sám mezi lidmi § being lonely in a crowd § Nejhůř mi je, když je kolem nejvíc hlasů. § It is worst when there are the most voices around.
+kdyzBudu § k hodiny svet § optimismus zvedavost § až mi bude sto let § when I am a hundred § Budu sedět před domem a všechno komentovat. § I will sit outside my house and comment on everything.
+zmenaT § k vymena mluv § pruznost uprimnost § co bych na sobě změnil{y:|a} § what I would change about myself § Asi nic. A to je přesně ten problém. § Probably nothing. And that is exactly the problem.
+duveraT § k ruce dar § vernost opatrnost § komu se dá věřit § who can be trusted § Tomu, kdo ti řekne, že máš něco na bradě. § Whoever tells you there is something on your chin.
+mesicT § k mesic svet § fantazie podivinstvi § kdo bydlí na měsíci § who lives on the moon § Někdo tam vždycky večer zhasne. § Somebody up there always puts the light out at night.
+## TAJ
+spicBot § k -2 bota_ § {x} spí v botách, kdyby bylo potřeba rychle odejít. § {x} sleeps with shoes on, in case it is necessary to leave quickly.
+mluviZr § k -3 zrcadlo_ § {x} si před zrcadlem zkouší, co komu řekne. § {x} practises conversations in front of a mirror.
+jedlHl § k 3 houba § {x} jednou z hladu snědl{x:|a} svíčku. § {x} once ate a candle out of hunger.
+kreslTaj § k 5 stetec § {x} kreslí portréty všech v osadě a nikomu je neukazuje. § {x} draws portraits of everyone here and never shows them.
+nesnasTan § k -2 nota § {x} předstírá bolavou nohu, aby nemusel{x:|a} tančit. § {x} fakes a bad leg to avoid dancing.
+psalPod § d -12 svitek § {x} psal{x:|a} ty nepodepsané vzkazy na dveřích. § {x} wrote those unsigned notes on people’s doors.
+kopalHr § d -9 lopata § {x} má na hřbitově prázdný hrob se svým jménem. Pro jistotu. § {x} has an empty grave with their own name on it. Just in case.
+sazelStr § k 7 strom § {x} v noci tajně sází stromy. § {x} secretly plants trees at night.
+vyhralPod § k -8 kostka § {x} má kostku, na které je dvakrát šestka. § {x} owns a die with two sixes.
+neumiPl § k -3 kapka § {x} neumí plavat a tváří se, že na to nemá náladu. § {x} cannot swim and pretends not to be in the mood.
+## SES
+pyzamS § k 0 spi zabava 4 § pyžamový večer § a pyjama evening § {x} zve všechny v tom, v čem spí. § {x} invites everyone to come in whatever they sleep in. § Nikdo už se nestydí a tři lidé tu rovnou usnuli. § Nobody is embarrassed any more, and three people fell asleep right there. § Přišli všichni v kabátě. § Everyone came in a coat.
+bubnovS § k 0 nota zabava 4 § bubnování na všechno § a night of drumming § {x} buší do hrnce a čeká, kdo se přidá. § {x} is banging on a pot, waiting for others to join. § Našli společný rytmus. Trvalo to jen hodinu. § They found a common rhythm. It only took an hour. § Sousedé přišli. Ne bubnovat. § The neighbours came. Not to drum.
+kopecS § k 0 slunce klid 3 § dívání na západ slunce § watching the sunset § {x} obsadil{x:|a} kopec a láká ostatní. § {x} has claimed the hill and is calling the others. § Slunce zapadlo a nikdo se nezvedl. § The sun went down, and nobody got up. § Přišla mlha přesně ve chvíli, kdy mělo být na co koukat. § Fog rolled in just when there was something to see.
+opravnaS § k 0 kladivo prace 3 § spravování rozbitých věcí § a mending afternoon § {x} říká: přineste, co nefunguje. § {x} says: bring whatever does not work. § Funguje skoro všechno a zbyly jen dva šroubky. § Nearly everything works, with only two screws left over. § Teď nefunguje ani to, co fungovalo. § Now even the things that worked are broken.
+blahopS § d 3 korbel zabava 4 § oslava ničeho § a celebration of nothing § {x} slaví, že není co slavit. § {x} is celebrating that there is nothing to celebrate. § Bylo to nejlepší nic za celý rok. § It was the best nothing of the year. § Lidé pátrali, co jim ostatní tají. § People kept wondering what was being kept from them.
+bojVodaS § k 0 kapka zabava 4 § velká vodní bitva § a great water fight § {x} má dvě vědra a jeden plán. § {x} has two buckets and one plan. § Suchý nezůstal nikdo. Ani ten, kdo šel jen kolem. § Nobody stayed dry. Not even those just passing by. § Studna je prázdná a nálada taky. § The well is empty, and so is the mood.
+listyS § k 0 svitek mluv 3 § čtení starých dopisů § reading old letters § {x} našel{x:|a} dopisy, které nikdy nedošly. § {x} has found letters that never arrived. § Jeden z nich konečně dostal člověk, kterému patřil. § One of them finally reached the person it was meant for. § Některé nedošly schválně. § Some had not arrived on purpose.
+strasS § k 0 svicka_ divne 3 § strašidelné historky § ghost stories § {x} zhasíná svíčky a začíná šeptat. § {x} puts out the candles and starts to whisper. § Domů se šlo ve dvojicích. § People walked home in pairs. § Nejstrašidelnější bylo, jak byly dlouhé. § The scariest thing was how long they were.
+## MOMENT
+spadneM § -2 trapas,pobaveni § {x} si sedne vedle židle. {y} dělá, že nic. § {x} sits down next to the chair. {y} pretends not to notice.
+prinesM § 6 vdecnost,radost § {x} přinese deku a hodí ji přes ramena. {y} se konečně zahřeje. § {x} brings a blanket, and {y} is finally warm.
+spolecM § 7 radost,uzas § {x} a {y} zjistí, že oba dělali v dětství tutéž hloupost. § {x} and {y} discover they did the same silly thing as children.
+opravM § -4 vztek,pycha § {x} opraví každé druhé slovo. {y} začne mluvit pomaleji. Mnohem pomaleji. § {x} corrects every other word. {y} starts talking more slowly. Much more slowly.
+mrknutiM § 4 pobaveni,zvedavost § {x} a {y} si vymění pohled a oba vědí. § {x} and {y} exchange a glance, and both know.
+nahradM § 5 vdecnost,dojeti § {x} se zastane někoho, kdo tu není. {y} to ocení. § {x} stands up for somebody who is not here. {y} appreciates it.
+kvizM § 3 soustred,pobaveni § {x} se zeptá, kolik je na nebi hvězd. {y} začne počítat. § {x} asks how many stars there are. {y} starts counting.
+hodinM § -3 nuda,unava § {x} vypráví totéž potřetí. {y} zívne potřetí. § {x} tells it for the third time. {y} yawns for the third time.
+## RITUAL
+cajR § k korbel § čaj ve stejnou hodinu § tea at the same hour
+kresR § k stetec § kreslit se navzájem § drawing each other
+kamenR § k kamen § přidat kámen na hromádku § adding a stone to the pile
+smichR § k smich § jeden vtip denně § one joke a day
+sluncR § k slunce § vítat spolu ráno § greeting the morning together
+otazR § k otaznik § jedna otázka, na kterou se nesmí lhát § one question that must be answered honestly
+cteniR § k kniha § předčítat si § reading aloud to each other
+## SLIB
+j8dve § k 5 dej:j:4 jidlo § uvařit pro oba § to cook for two
+d8dve § d 7 dej:d:6 drevo § nanosit dříví na zimu § to stock up the firewood
+kouzloS § k 6 cin:kuzlo maska § ukázat kouzlo § to show a magic trick
+mapaSl § k 6 cin:mapaS mapa § nakreslit spolu mapu § to draw a map together
+polstS § k 5 cin:polstare spi § dát polštářovou bitvu § to have a pillow fight
+tanciSl § k 6 cin:tanecP nota § zatančit si § to have a dance
+telo3S § k 8 sk:telo:3 bota_ § začít se víc hýbat § to get moving more
+obrS § d 9 sk:obrad:2 svicka_ § uctít to, na čem záleží § to honour what matters
+## DYN
+domaD § + dum § jsou si doma jeden u druhého § at home in each other’s company
+zrcadD § + zrcadlo_ § čím dál podobnější § growing more and more alike
+pauzaD § - nuda § dávají si od sebe pauzu § taking a break from each other
+## VZP
+planA § 9 mapa § společný plán, který vyšel § a shared plan that worked
+planZ § 2 mapa § společný plán, který se nepovedl § a shared plan that failed
+## PROJEV
+otazkaP § otaznik divne 6 5 uzas zmatek | bystrost podivinstvi § Položit všem jednu otázku § Ask everyone one question § Do večera se o ničem jiném nemluví. § By evening nobody is talking about anything else. § „Cože?“ řekne někdo a tím to skončí. § “What?” somebody says, and that is the end of it.
+pribehP § kniha mluv 8 4 dojeti nuda | vyrecnost fantazie § Vyprávět příběh na pokračování § Tell a story in instalments § Skončí to v nejlepším. Všichni přijdou zítra. § It stops at the best part. Everyone will be back tomorrow. § Všichni uhodnou konec. § Everyone guesses the ending.
+diky_P § srdce dar 9 3 vdecnost trapas | soucit pamet § Poděkovat každému zvlášť § Thank each person in turn § Každý se dozví něco, co o sobě nevěděl. § Everyone learns something about themselves. § {x} splete dvě jména a poděkuje studni. § {x} mixes up two names and thanks the well.
+napadP § zarovka navrh 6 5 nadseni podezreni | fantazie optimismus § Přijít s velkým nápadem § Announce a big idea § Tři lidé začnou hned kreslit. § Three people start sketching at once. § Přesně tohle už tu jednou bylo a shořelo to. § Exactly this has been tried here before, and it burned down.

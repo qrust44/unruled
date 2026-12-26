@@ -7,11 +7,11 @@ function hladky(x, y, z) { const a = Math.floor(x), b = Math.floor(y), u = x - a
 const vlny = (x, y, z) => hladky(x / 17, y / 17, z) * .6 + hladky(x / 7, y / 7, z + 1) * .3 + hladky(x / 3, y / 3, z + 2) * .1;
 
 // Kraje: louka, vřesoviště, lávová pole, horké prameny, mokřad, rudé skály, duny, světélkující les, ledová pláň, solná pláň, bambusový háj, květná pole. Jen vzhled a půda.
-export const KRAJE = ['louka', 'vres', 'lava', 'prameny', 'mokrad', 'rudy', 'duny', 'zare', 'led', 'sul', 'bambus', 'kvety'];
-const PUDA = [1, .86, 1.04, .84, .98, .8, .74, .92, .72, .68, 1.02, 1.08];
+export const KRAJE = ['louka', 'vres', 'lava', 'prameny', 'mokrad', 'rudy', 'duny', 'zare', 'led', 'sul', 'bambus', 'kvety', 'savana', 'houby', 'koral', 'mesic'];
+const PUDA = [1, .86, 1.04, .84, .98, .8, .74, .92, .72, .68, 1.02, 1.08, .86, .96, .8, .62];
 function kraje(z, chci, verze) {
-  const L = verze > 3 ? [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, Math.floor(sum(z, 3, 70) * 12), Math.floor(sum(z, 4, 70) * 12)] : [0, 0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(sum(z, i, 71) * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
-  if (chci) { const j = L.indexOf(chci - 1), i = [5, 6, 9, 10][z & 3]; [L[i], L[j]] = [L[j], L[i]]; } // vybraný kraj patří doprostřed
+  const L = verze > 4 ? [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].filter((k) => k !== 1 + Math.floor(sum(z, 3, 70) * 15) || k === chci - 1).slice(0, 17) : verze > 3 ? [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, Math.floor(sum(z, 3, 70) * 12), Math.floor(sum(z, 4, 70) * 12)] : [0, 0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(sum(z, i, 71) * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+  if (L.length > 16) L.splice(L.lastIndexOf(0), 1); if (chci) { const j = L.indexOf(chci - 1), i = [5, 6, 9, 10][z & 3]; [L[i], L[j]] = [L[j], L[i]]; } // vybraný kraj patří doprostřed
   const B = L.map((k, i) => ({ k, x: (i % 4 + .15 + sum(z, i, 72) * .7) * MW / 4, y: ((i >> 2) + .15 + sum(z, i, 73) * .7) * MH / 4 })), v = new Uint8Array(MW * MH);
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const X = x + (hladky(x / 6, y / 6, z + 74) - .5) * 11, Y = y + (hladky(x / 6, y / 6, z + 75) - .5) * 11; let b = 0, bd = 1e9; for (const q of B) { const d = (q.x - X) ** 2 + (q.y - Y) ** 2; if (d < bd) { bd = d; b = q.k; } } v[ix(x, y)] = b; }
   return { v, B };
@@ -32,7 +32,7 @@ export function teren(seed, verze = 4, chci = 0) {
   // Jezera a tůně. Starší uložené světy je nemají, aby se nikomu nezaplavil dům.
   const jezero = (cx, cy, r) => { for (let y = Math.floor(cy - r - 2); y <= cy + r + 2; y++) for (let x = Math.floor(cx - r * 1.5 - 2); x <= cx + r * 1.5 + 2; x++) { if (x < 4 || y < 4 || x > MW - 5 || y > MH - 5 || Math.abs(x - stred[y]) < 7) continue; const i = ix(x, y), d = Math.hypot((x - cx) / 1.4, y - cy) + (hladky(x / 2.5, y / 2.5, z + 80) - .5) * 1.6; if (d < r) { ter[i] = VODA; stromy[i] = 0; } else if (d < r + .8 && ter[i] === TRAVA) stromy[i] = 0; } };
   B.forEach((q, i) => { const a = sum(z, i, 81); if (q.k === 3) for (let n = 0; n < 4; n++) jezero(q.x + (sum(i, n, z + 82) - .5) * 17, q.y + (sum(i, n, z + 83) - .5) * 13, 1.1 + sum(i, n, z + 84) * .9); else if (q.k === 4) for (let n = 0; n < 3; n++) jezero(q.x + (sum(i, n, z + 82) - .5) * 16, q.y + (sum(i, n, z + 83) - .5) * 12, 1.4 + sum(i, n, z + 84) * 1.6); else if (a > .62) jezero(q.x, q.y, 2 + a * 1.6); });
-  const RID = [1, .55, .45, .5, 1, .4, .35, 1, .45, .12, 1, .4]; for (let i = 0; i < kraj.length; i++) { puda[i] *= PUDA[kraj[i]]; if (stromy[i] && sum(i % MW, i / MW | 0, z + 85) > RID[kraj[i]]) stromy[i] = 0; }
+  const RID = [1, .55, .45, .5, 1, .4, .35, 1, .45, .12, 1, .4, .3, .9, .4, .1]; for (let i = 0; i < kraj.length; i++) { puda[i] *= PUDA[kraj[i]]; if (stromy[i] && sum(i % MW, i / MW | 0, z + 85) > RID[kraj[i]]) stromy[i] = 0; }
   return { ter, puda, stromy, stred, kraj };
 }
 
