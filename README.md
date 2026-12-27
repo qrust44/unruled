@@ -53,3 +53,7 @@ Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/texty.js`, spus
 
 ## Licence písem
 Alegreya Sans: SIL OFL (`pisma/LICENSE-alegreya-sans.txt`). Pixelové písmo je vlastní.
+
+## Licence
+Vlastní kód, texty a obrázky: [MIT](LICENSE), © Hrot. Cizí části mají dál svou licenci:
+- písmo Alegreya Sans v `pisma/`: SIL OFL
