@@ -8,4 +8,7 @@ for (const m of c('index.html').matchAll(/(?:href|src)="((?!https?:)[^"#]+)"/g))
 // Znaky ▶ ❚ ◎ ♥ si každý telefon kreslí jinak (iPhone jako barevné emoji) a rozhodí rozvržení. Ikony patří do js/ikony.js nebo do svg.
 for (const f of ['index.html', ...J.filter((q) => q.endsWith('.js'))]) c(f).split('\n').forEach((l, i) => { const m = /[\u2190-\u2BFF\uFE0F\u{1F000}-\u{1FAFF}]/u.exec(l.replace(/(^|\s)\/\/.*$/, '').replace(/☕/g, '')); if (m && m[0] !== '−') zle.push(`${f}:${i + 1}: znak ${m[0]} místo ikony`); });
 const { ATR } = await import('../js/povahy.js'); for (const f of J.filter((q) => q.endsWith('.js'))) for (const m of c(f).matchAll(/\bat\(\w+, '(\w+)'\)|\bAI\.(\w+)/g)) if (!ATR.includes(m[1] || m[2])) zle.push(`${f}: neznámá vlastnost ${m[1] || m[2]}`);
+// Čísla, která o hře píše hrot.org (facts ve version.json), musí sedět s kódem hry.
+{ const P = await import('../js/povahy.js'), f = JSON.parse(c('version.json')).facts || {}, m = { qualities: P.ATR.length, groups: Object.keys(P.ATR_SK).length, traits: P.RYSU.length, acts: P.CINU.length };
+  for (const k in m) if (f[k] !== m[k]) zle.push(`version.json: facts.${k} je ${f[k]}, ve hře je ${m[k]}`); }
 console.log(zle.length ? 'ZLE\n' + zle.join('\n') : `ok  stránka ${V}, offline souborů ${J.length}`); process.exit(zle.length ? 1 : 0);

@@ -4,5 +4,11 @@
   "state": "in-development",
   "updated": "2026-12-26",
   "url": "https://unruled.hrot.org/",
-  "code": "https://github.com/qrust44/unruled"
+  "code": "https://github.com/qrust44/unruled",
+  "facts": {
+    "qualities": 48,
+    "groups": 8,
+    "traits": 204,
+    "acts": 703
+  }
 }
