@@ -1,0 +1,45 @@
+# Runs the whole test suite (npm test) and the main browser tests on every push. A red cross next to a commit means something broke;
+# the details are in the Actions tab.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: The game in a browser (offline start, edge cases, behaviour, damaged saves, world to a file and back)
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1
+          node test/offline.cjs
+          node test/krajnosti.cjs
+          node test/chovani.cjs
+          node test/poskozene.cjs
+          node test/soubor.cjs

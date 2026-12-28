@@ -1,0 +1,14 @@
+// Svět do souboru a zpátky: uložení z Nastavení, nahrání na úvodní obrazovce v čistém prohlížeči, špatný soubor.  node test/soubor.cjs  (server na 8123)
+const { chromium } = require('playwright'); const fs = require('fs'), os = require('os'), path = require('path'); (async () => { const b = await chromium.launch(); let zle = 0; const ok = (n, v) => { if (!v) zle++; console.log(v ? 'ok  ' : 'CHYBA', n); };
+  const nova = async () => { const c = await b.newContext({ locale: 'cs-CZ', viewport: { width: 1200, height: 760 }, acceptDownloads: true }), ch = []; const p = await c.newPage(); p.on('pageerror', (e) => ch.push(e.message)); await p.goto('http://localhost:8123/'); await p.waitForSelector('.hl'); return { c, p, ch }; };
+  const { p, ch, c } = await nova(); await p.click('.hl'); await p.click('.spodek .hl'); await p.click('.spodek .hl'); await p.click('.ti'); await p.keyboard.press('3'); await p.waitForTimeout(1500);
+  const seed = await p.evaluate(() => __unruled.s.seed), lidi = await p.evaluate(() => __unruled.s.lide.length);
+  await p.evaluate(() => document.querySelector('[data-o=menu]')?.click()); await p.waitForTimeout(200); await p.getByText('Nastavení', { exact: false }).first().click(); await p.waitForTimeout(200);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.getByText('Uložit svět do souboru').click()]); const soubor = path.join(os.tmpdir(), 'unruled-test.json'); await dl.saveAs(soubor);
+  const d = JSON.parse(fs.readFileSync(soubor, 'utf8')); ok('soubor je uložený svět ' + dl.suggestedFilename(), d.seed === seed && Array.isArray(d.lide) && /^unruled-.*\.json$/.test(dl.suggestedFilename())); await c.close();
+  const n = await nova(); const [fc] = await Promise.all([n.p.waitForEvent('filechooser'), n.p.getByText('Nahrát svět ze souboru').click()]); await fc.setFiles(soubor); await n.p.waitForTimeout(1200);
+  ok('v čistém prohlížeči se nahraje ten samý svět', await n.p.evaluate(() => window.__unruled?.s?.seed) === seed && await n.p.evaluate(() => __unruled.s.lide.length) >= Math.min(lidi, 1));
+  ok('a uloží se', await n.p.evaluate(() => JSON.parse(localStorage.getItem('unruled:svet') || '{}').seed) === seed); await n.c.close();
+  const zly = path.join(os.tmpdir(), 'unruled-zly.json'); fs.writeFileSync(zly, '{"v":2,"lide":"x"}'); const m = await nova(); const [fc2] = await Promise.all([m.p.waitForEvent('filechooser'), m.p.getByText('Nahrát svět ze souboru').click()]); await fc2.setFiles(zly); await m.p.waitForTimeout(500);
+  ok('špatný soubor: zpráva, nic se nerozbije', !m.ch.length && /není uložený svět/.test(await m.p.textContent('body')) && !(await m.p.evaluate(() => localStorage.getItem('unruled:svet'))));
+  ok('bez chyb v konzoli', !ch.length && !n.ch.length); await b.close(); console.log(zle ? `${zle} chyb` : 'ok   soubor'); process.exit(zle ? 1 : 0); })();

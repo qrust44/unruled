@@ -43,7 +43,7 @@ const KDYZ_F = { parta: (s, p) => !p.pt && s.party.length < 12, pozvi: (s, p, q)
 const nepritel = (s, q, p) => { let b = 0, v = -.15; for (const i in q.vz) if (q.vz[i] < v && +i !== p.id && s.idx.has(+i)) { v = q.vz[i]; b = +i; } return b ? S.cl(s, b) : null; };
 // Co člověk nemá, to nemůže utratit.
 export const chybi = (p, c) => (c.e.dr < 0 && p.drevo < -c.e.dr ? 'drevo' : c.e.j < 0 && p.jidlo < -c.e.j ? 'jidlo' : '');
-export function jdeCin(s, p, k, q = null) { if (!smiCin(p, k, q)) return false; const c = CIN_D[k]; if (k === 'poprat' && p.role !== 'dite') return false; if (c.e.kdyz && !KDYZ[c.e.kdyz](s, p, q) || chybi(p, c)) return false; if (ma(KDYZ_F, c.e.f) && !KDYZ_F[c.e.f](s, p, q)) return false; return true; }
+export function jdeCin(s, p, k, q = null) { if (!smiCin(p, k, q) || p.pryc || q?.pryc) return false; const c = CIN_D[k]; if (k === 'poprat' && p.role !== 'dite') return false; if (c.e.kdyz && !KDYZ[c.e.kdyz](s, p, q) || chybi(p, c)) return false; if (ma(KDYZ_F, c.e.f) && !KDYZ_F[c.e.f](s, p, q)) return false; return true; }
 
 /* ---------- z čeho se člověk skládá ---------- */
 export const at = (p, k) => { const i = AI[k]; return vlI(p, i); };
