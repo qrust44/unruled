@@ -152,3 +152,61 @@ export function motiv(n, typ = 'obraz', ram = 1) {
   else { c = mk(20, 16); const g = c.getContext('2d'); if (typ === 'kniha') { const K = ['#8c3b2a', '#2f6f80', '#6b7a38', '#5a4a70', '#c9973a'][n % 5]; RT(g, K, 3, 1, 13, 14, 2); R(g, '#e6dfc8', 15, 2, 2, 12); R(g, mix(K, SV, .5), 6, 4, 7, 1); R(g, mix(K, SV, .5), 7, 7, 5, 4); } else { R(g, '#e6dfc8', 2, 1, 16, 14); R(g, '#c4bda6', 2, 14, 16, 1); if (typ === 'basen') for (let i = 0; i < 5; i++) R(g, '#59432f', 4, 3 + i * 2, 5 + hs(i, n) * 7, 1); else { for (const b of [4, 6, 8, 10]) R(g, '#a39d8a', 3, b, 14, 1); for (let i = 0; i < 4; i++) { const b = 4 + (hs(i, n) * 5 | 0); R(g, I, 4 + i * 3.4, b + 2, 2, 2); R(g, I, 5 + i * 3.4, b - 2, 1, 5); } } } obrys(c); }
   mL.set(q, c); return c;
 }
+
+/* ---------- podobizna do detailu člověka ---------- */
+// Hlava a ramena 24×30: pleť, vlasy, vousy a klobouk z p.look, výraz podle toho, jak na tom člověk je
+// (spí, je nemocný, má hlad, je to lupič), věk podle role a stáří. Kreslí se jen na stránce, simulace se nedotkne.
+const POD_POZ = { klid: '#2e3d36', spi: '#1f2a3a', nemoc: '#353d29', hlad: '#3d3128', zly: '#3c2426', dite: '#2f3d44' };
+const KLOB = ['#6b4f38', '#36281f', '#8c3b2a', '#4a5a3a', '#2c4a55', '#c9b48a', '#5a4a6a', '#a87a3a'];
+export function podobizna(k, o = {}, BARVY) {
+  const W = 24, H = 30, c = mk(W, H), g = c.getContext('2d'), f = mk(W, H), q = f.getContext('2d');
+  const T = (x) => [mix(x, I, .6), mix(x, I, .32), x, mix(x, '#f3d48a', .3)];
+  let pl = BARVY.plet[k.plet] || BARVY.plet[0]; if (o.nemoc) pl = mix(pl, '#9ab070', .28);
+  const Q = T(pl), V = T(BARVY.vlasy[k.vlasy] || BARVY.vlasy[0]), O = T(BARVY.saty[k.saty] || BARVY.saty[0]), d = o.dite, cx = 12, cy = d ? 14 : 13, rx = d ? 6.6 : 6, ry = d ? 7 : 7.6;
+  const vHlave = (x, y, p = 0) => ((x + .5 - cx) / (rx + p)) ** 2 + ((y + .5 - cy) / (ry + p)) ** 2 <= 1;
+  // pozadí: barva nálady, dole tmavší, jemný rozpad
+  const bg = POD_POZ[o.vyraz] || POD_POZ.klid; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) R(g, mix(bg, I, y / H * .45 + (hs(x, y, 5) < .08 ? .12 : 0)), x, y);
+  // dlouhé vlasy a cop jsou za hlavou
+  const u = (k.uces || 0) % 6;
+  if (u === 1) for (let y = cy - 2; y < (d ? 24 : 23); y++) { RT(q, V[1], cx - rx - 1, y, 3, 1); RT(q, V[1], cx + rx - 2, y, 3, 1); }
+  if (u === 5) for (let y = cy - 4; y < cy + 6; y++) RT(q, V[y % 3 ? 1 : 2], cx + rx, y, 2, 1);
+  // ramena a krk
+  for (let y = 22; y < H; y++) { const w = Math.min(9.5, 5 + (y - 22) * 1.6); for (let x = Math.round(cx - w); x < Math.round(cx + w); x++) { const l = (cx - x) / w - (y - 22) * .04; R(q, O[l > .55 ? 3 : l > -.2 ? 2 : l > -.7 ? 1 : 0], x, y); } }
+  RT(q, Q[1], cx - 2, cy + ry - 2, 4, 23 - (cy + ry - 2)); RT(q, Q[0], cx - 2, 21, 4, 1); R(q, mix(O[2], '#d9d3bd', .4), cx - 3, 22, 6, 1); RT(q, Q[1], cx - 1, 22, 2, 2);
+  // hlava se stínem zprava a uši
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (vHlave(x, y)) { const l = (cx - x) / rx * .8 - (y - cy) / ry * .25; R(q, Q[l > .45 ? 3 : l > -.45 ? 2 : 1], x, y); }
+  RT(q, Q[2], cx - rx - 1, cy, 1, 3); RT(q, Q[1], cx + rx, cy, 1, 3);
+  // obličej
+  const ey = cy + (d ? 1 : 0), ex = [cx - 3, cx + 2], vy = o.vyraz;
+  for (const x of ex) {
+    if (vy === 'spi') RT(q, Q[0], x, ey, 2, 1);
+    else { RT(q, '#e8e2d0', x, ey, 2, d ? 2 : 1); R(q, I, x + (x < cx ? 1 : 0), ey); if (d) R(q, I, x + (x < cx ? 1 : 0), ey + 1); }
+  }
+  const br = V[1], by = ey - 2;
+  if (vy === 'zly') { R(q, br, ex[0], by); R(q, br, ex[0] + 1, by + 1); R(q, br, ex[1] + 1, by); R(q, br, ex[1], by + 1); }
+  else if (vy === 'nemoc' || vy === 'hlad') { R(q, br, ex[0], by + 1); R(q, br, ex[0] + 1, by); R(q, br, ex[1], by); R(q, br, ex[1] + 1, by + 1); }
+  else if (!d) { RT(q, br, ex[0], by, 2, 1); RT(q, br, ex[1], by, 2, 1); }
+  RT(q, Q[1], cx - 1, ey + 2, 1, 2); R(q, Q[0], cx - 1, ey + 3);
+  const my = ey + 4 + (d ? 0 : 1), ust = mix(Q[1], '#8c3b2a', .35);
+  if (vy === 'klid' || vy === 'dite') { R(q, ust, cx - 2, my); RT(q, ust, cx - 1, my + 1, 2, 1); R(q, ust, cx + 1, my); }
+  else if (vy === 'spi') RT(q, ust, cx - 1, my, 2, 1);
+  else if (vy === 'zly') RT(q, ust, cx - 2, my, 4, 1);
+  else { RT(q, ust, cx - 1, my, 2, 1); R(q, ust, cx - 2, my + 1); R(q, ust, cx + 1, my + 1); }
+  if (d) { R(q, mix(Q[2], '#c4643a', .35), ex[0] - 1, ey + 2); R(q, mix(Q[2], '#c4643a', .35), ex[1] + 2, ey + 2); }
+  if (o.stary) { R(q, Q[1], ex[0] - 1, ey + 1); R(q, Q[1], ex[1] + 2, ey + 1); RT(q, Q[1], cx - 2, cy - ry + 3, 4, 1); RT(q, Q[1], cx - 3, my - 1, 1, 2); RT(q, Q[1], cx + 2, my - 1, 1, 2); }
+  if (vy === 'spi') { R(q, '#a9c4bd', cx + rx + 2, cy - ry); R(q, '#a9c4bd', cx + rx + 3, cy - ry - 2); }
+  // vlasy na hlavě: čepice nad čelem, po stranách podle účesu
+  const cap = (y, x) => y < cy - ry * (u === 3 ? .55 : .35) + (Math.abs(x + .5 - cx) > rx - 2.2 ? (u === 3 ? 1 : u === 0 || u === 4 ? 4 : 7) : 0);
+  if (!(o.stary && u === 3)) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (vHlave(x, y, u === 4 ? 1.2 : .7) && cap(y, x) && !(u === 4 && hs(x, y, 9) < .18 && !vHlave(x, y))) { const l = (cx - x) / rx - (y - cy) / ry * .4 + (hs(x, y >> 1, 3) - .5) * .5; R(q, V[l > .6 ? 3 : l > -.1 ? 2 : 1], x, y); }
+  if (u === 2) for (let y = 0; y < 5; y++) for (let x = cx - 3; x < cx + 3; x++) if ((x + .5 - cx) ** 2 + (y - 2.2) ** 2 < 7) R(q, V[(x < cx) + 1], x, y + cy - ry - 3);
+  // vousy jen u dospělých
+  const vo = d ? 0 : k.vousy || 0;
+  if (vo >= 1 && vo <= 3) for (let y = my - 1; y < cy + ry; y++) for (let x = 0; x < W; x++) if (vHlave(x, y) && !vHlave(x, y, -1.6) && hs(x, y, 4) < .5) R(q, V[1], x, y);
+  if (vo >= 4 && vo <= 5) for (let y = my - 2; y < cy + ry + 2; y++) for (let x = 0; x < W; x++) if (vHlave(x, y, 1) && (y > my || Math.abs(x + .5 - cx) > 2.5) && !(y === my && Math.abs(x + .5 - cx) < 2)) R(q, V[(x < cx) + 1], x, y);
+  if (vo >= 6) { RT(q, V[1], cx - 3, my - 1, 6, 1); R(q, V[1], cx - 3, my); R(q, V[1], cx + 2, my); }
+  // klobouk
+  if (k.klobouk) { const kc = T(KLOB[k.klobouk % KLOB.length]), ty = cy - ry - 1; RT(q, kc[1], cx - rx - 2, ty + 2, rx * 2 + 4, 2); RT(q, kc[3], cx - rx - 2, ty + 2, rx * 2 + 4, 1); RT(q, kc[2], cx - rx + 1, ty - 3, rx * 2 - 2, 5); RT(q, kc[3], cx - rx + 1, ty - 3, 3, 5); RT(q, kc[0], cx - rx + 1, ty + 1, rx * 2 - 2, 1); }
+  // lupič má přes obličej šátek
+  if (vy === 'zly' && o.lupic) { for (let y = ey + 2; y < cy + ry; y++) for (let x = 0; x < W; x++) if (vHlave(x, y, .6)) R(q, (x + y) % 3 ? '#5a2f3a' : '#3a1f26', x, y); }
+  obrys(f, 0); g.drawImage(f, 0, 0); return c;
+}

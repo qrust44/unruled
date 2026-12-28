@@ -43,3 +43,4 @@ jobs:
           node test/chovani.cjs
           node test/poskozene.cjs
           node test/soubor.cjs
+          node test/odkaz.cjs

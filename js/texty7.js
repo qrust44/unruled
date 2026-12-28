@@ -18,6 +18,10 @@ export const NOVE7 = {
   zapVen: ['Vystupuješ z toho. Ostatní zůstávají stát a dívají se za tebou.', 'You walk away. The others stand there and watch you go.'], zapKonec: ['Tím to skončilo.', 'And that was the end of it.'], zapPokr: ['A tím to nekončí.', 'And it is not over yet.'], zapUkaz: ['Podívat se na zápletku', 'Look at the storyline'],
   mezi_: [['nenávist', 'nechuť', 'nic zvláštního', 'sympatie', 'blízký vztah'], ['hatred', 'dislike', 'nothing special', 'liking', 'very close']],
   spojkaA: [' a ', ' and '], hodinT: ['{h}:{m}', '{h}:{m}'], denHod: ['{d}. den {c}', 'Day {d}, {c}'],
+  odkaz: ['Poslat odkaz na tenhle svět', 'Send a link to this world'], odkazP: ['Kamarád dostane stejnou krajinu a stejné nastavení a začne od prvního dne se svou postavou. Celý svět i s dějinami přeneseš souborem.', 'A friend gets the same land and the same settings and starts from day one with their own character. To move the whole world with its history, use a file.'],
+  odkazOk: ['Odkaz je zkopírovaný.', 'Link copied.'], odkazT: ['Unruled: svět {x}', 'Unruled: world {x}'], odkazKam: ['Svět od kamaráda', 'A world from a friend'],
+  odkazKamP: ['Někdo ti poslal odkaz na svůj svět. Dostaneš stejnou krajinu a stejné nastavení, postavu si uděláš svoji.', 'Someone sent you a link to their world. You get the same land and the same settings; you make your own character.'],
+  odkazHraj: ['Zahrát si ho', 'Play it'], odkazNe: ['Ne, díky', 'No, thanks'],
 };
 export const PRIDEJ7 = {
   ka_: { zapletky: ['Zápletky', 'Storylines'] }, z_: { zapletkyV: ['Zaplést všechny', 'Tangle everyone up'], rozuzleni: ['Rozuzlit všechno', 'Untangle everything'] }, kz_: { zapletka: ['Zaplést do zápletky', 'Start a storyline'] },
