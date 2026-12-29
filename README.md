@@ -4,7 +4,7 @@ Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lo
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 2.2.0. Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verze 2.0 jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 2.3.0. Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verze 2.0 jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -36,6 +36,12 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/postup.js` | přímá chůze, běh a dech, dovednosti, výbava, truhly, deník, milníky |
 | `js/mluva.js` | rozhovory: co se dá říct a jak na to kdo zareaguje |
 | `js/pribehy.js` | příběhy sousedů, místa ve světě a volby v nich |
+| `js/jinam.js` | jeskyně, čtyři ostrovy a plavba lodí: kde hráč je, když není doma |
+| `js/zvirata.js` | pes, kůň a stádo, které se zatoulá |
+| `js/remesla.js` | dílny, recepty a druhy ryb |
+| `js/zivot.js` | slavnosti, vyprávění u ohně, hvězdy, dopisy, pěšiny, škody po bouři, stárnutí a dědictví |
+| `js/zahady.js` | záhady: stopy, svědci a rozhodnutí |
+| `js/dila.js` | okna s malými hrami k předchozím souborům |
 | `js/kresba.js` | kreslení světa (three.js): vrstvy krajiny, objevování, voda, oheň a kouř, počasí, světlo |
 | `js/figurka.js`, `js/karty.js`, `js/papir.js` | postavy; stromy, rostliny a zvířata; štětec, listí, stíny a zrno |
 | `js/pokoje.js`, `js/veci.js` | vnitřky domů, nábytek a truhly; věci v inventáři a na liště |
@@ -44,13 +50,13 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/mapa.js`, `js/diorama.js` | mapa a náhledy krajin; krajina v úvodu a za postavou |
 | `js/tvary.js`, `js/vzhledy.js` | tvary domů a staveb; oblečení a účesy |
 | `js/app.js` | okna a ovládání |
-| `js/texty.js` | texty `[anglicky, česky]` |
+| `js/texty.js`, `js/texty2.js` | texty `[anglicky, česky]` |
 | `js/ikony.js`, `js/nacitani.js` | znaky surovin a počasí; načítací obrazovka |
 | `js/three.js` | knihovna three.js, zmenšená z `nastroje/three-vstup.mjs` |
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
+`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/pribylo.cjs` (zvířata, dílny, jeskyně, loď, slavnosti, záhady a dědictví, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE`), případně `facts` ve `version.json`, a spustit `npm test`.

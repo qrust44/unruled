@@ -1,16 +1,16 @@
 {
   "name": "Unruled",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "state": "in-development",
   "updated": "2026-12-29",
   "url": "https://unruled.hrot.org/",
   "code": "https://github.com/qrust44/unruled",
   "facts": {
     "homes": 9,
-    "buildings": 24,
-    "places": 16,
+    "buildings": 26,
+    "places": 20,
     "stories": 17,
     "landscapes": 4,
-    "gear": 11
+    "gear": 19
   }
 }

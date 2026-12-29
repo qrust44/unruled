@@ -1,6 +1,6 @@
 // Práce vlastníma rukama: malý proužek nad postavou, do kterého se trefuje jednou klávesou. Bez grafiky světa, jen plátno 2D a čas.
 /** Co se jak dělá: mir = trefit zelené pole, zaber = počkat na rybu, drz = držet a včas pustit, takt = mačkat do rytmu. */
-export const RUCNI = { drevo: 'mir', zelezo: 'mir', stavet: 'mir', ryby: 'zaber', sber: 'drz', pole: 'drz', ovce: 'drz', hrat: 'takt', kameny: 'mir', byliny: 'drz', varit: 'mir', udit: 'drz', zahon: 'drz', ul: 'drz', terc: 'mir' };
+export const RUCNI = { drevo: 'mir', zelezo: 'mir', stavet: 'mir', ryby: 'zaber', sber: 'drz', pole: 'drz', ovce: 'drz', hrat: 'takt', kameny: 'mir', byliny: 'drz', varit: 'mir', udit: 'drz', zahon: 'drz', ul: 'drz', terc: 'mir', hlina: 'mir', houby: 'drz', oprava: 'mir', snih: 'mir', zila: 'mir', svithouby: 'drz', rybyM: 'zaber' };
 const NAH = Math.random;
 /** Jedna malá hra. stisk() a pust() vrací 0 vedle, 1 dobře, 2 přesně, nebo null, když se zatím nic nerozhodlo. */
 export function rucniHra(druh, obt = 1) {

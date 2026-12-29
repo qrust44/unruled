@@ -8,9 +8,11 @@ export const sum = (x, y, k) => { const X = Math.floor(x), Y = Math.floor(y), u 
 export const STROMY = ['briza', 'jerab', 'vrba', 'jalovec', 'borovice', 'osika', 'suchy'];
 const POROST = { louka: [.007, [0, 1, 3, 5]], brizy: [.055, [0, 0, 0, 1, 5, 3]], vres: [.012, [3, 3, 4, 1, 6]], lava: [.012, [6, 3, 4]], mokrad: [.018, [2, 2, 2, 6, 5]], prameny: [.012, [3, 6]], plaz: [.003, [6]], hory: [.014, [4, 4, 3]] };
 const PAMET = new Map();
+/** Další druhy krajů (podzemí, ostrovy), které si sem přidá jinam.js. */
+export const DALSI = {};
 /** Celý kraj: semínko, délka strany v metrech (VEL) a druh (TYPY). Údolí o straně 160 je původní svět verze 2.0 a musí zůstat stejné. */
 export function krajina(seed, N = 160, typ = 'udoli') {
-  const KL = `${seed}/${N}/${typ}`; if (PAMET.has(KL)) return PAMET.get(KL); const mr = N / 160, OS = typ === 'ostrov', VY = typ === 'vysocina', LE = typ === 'les', PR = (OS ? 50 : 14) * mr;
+  const KL = `${seed}/${N}/${typ}`; if (PAMET.has(KL)) return PAMET.get(KL); if (DALSI[typ]) { const w = DALSI[typ](seed, N); PAMET.set(KL, w); if (PAMET.size > 9) PAMET.delete(PAMET.keys().next().value); return w; } const mr = N / 160, OS = typ === 'ostrov', VY = typ === 'vysocina', LE = typ === 'les', PR = (OS ? 50 : 14) * mr;
   const R = nahoda(seed * 7919 + 13), zr = R() < .5, f = [R(), R(), R(), R(), R(), R()].map((v) => v * 6.28), M = N + 1, h = new Float32Array(M * M);
   const rekaX = (z) => { const q = z / mr, v = (99 + 8 * Math.sin(q * .045 + f[0]) + 4 * Math.sin(q * .11 + f[1])) * mr; return zr ? N - v : v; }, brehZ = (x) => (131 + 5 * Math.sin(x / mr * .05 + f[2]) + 2.5 * Math.sin(x / mr * .13 + f[3])) * mr;
   const start = { x: 0, z: 100 * mr }; start.x = Math.round(rekaX(100 * mr) + (zr ? 27 : -27)); const brod = { z: Math.round((84 + R() * 10) * mr), x: 0 }; brod.x = rekaX(brod.z);
@@ -38,7 +40,7 @@ export function krajina(seed, N = 160, typ = 'udoli') {
   for (let i = 0; i < 9000 * mr * mr && W.stromy.length < 620 * mr * mr; i++) { const x = 3 + R() * (N - 6), z = 8 + R() * (N - 22), k = KRAJE[kraj[Math.floor(z) * N + Math.floor(x)]], [hu, co] = POROST[k], yy = y(x, z); const r = R(), a = R(), b = R(), c = R(); if (r > hu * 3.2 * (sum(x * .16, z * .16, seed + 9) > .5 ? 1.6 : .35) || yy < .3 || yy > 11 || Math.hypot(x - start.x, z - start.z) < 11 || Math.abs(x - rekaX(z)) < 5 || W.mista.some((m) => Math.hypot(m.x - x, m.z - z) < 5)) continue; W.stromy.push([+x.toFixed(2), +z.toFixed(2), co[Math.floor(a * co.length)], Math.floor(b * 3), +(.75 + c * .6).toFixed(2)]); }
   // Skrýše: truhly a balíky po někom, dvě třetiny u cest, zbytek nahoře, kam se dá jen vylézt.
   { const r2 = nahoda(seed * 31 + 5), ven = Math.round(9 * mr * mr), nah = Math.round(5 * mr * mr); for (let i = 0; i < 14000 && W.skryse.length < ven + nah; i++) { const x = 4 + r2() * (N - 8), z = 5 + r2() * (N - 10), c = Math.floor(z) * N + Math.floor(x), hor = W.skryse.length >= ven && i < 7000; if (hor ? dal[c] >= 0 || chodi[c] !== 2 && chodi[c] !== 1 || y(x, z) < 6 : dal[c] < 26 || chodi[c] !== 1) continue; if (W.skryse.some((q) => Math.hypot(q[0] - x, q[1] - z) < (i > 11000 ? 9 : 15)) || W.mista.some((q) => Math.hypot(q.x - x, q.z - z) < 7)) continue; W.skryse.push([+x.toFixed(1), +z.toFixed(1), y(x, z) >= 6 && dal[c] < 0 ? 1 : 0]); } }
-  PAMET.set(KL, W); if (PAMET.size > 6) PAMET.delete(PAMET.keys().next().value); return W;
+  PAMET.set(KL, W); if (PAMET.size > 9) PAMET.delete(PAMET.keys().next().value); return W;
 }
 export function vyska(W, x, z) { const N = W.n, M = N + 1; x = Math.max(0, Math.min(N - .001, x)); z = Math.max(0, Math.min(N - .001, z)); const X = Math.floor(x), Z = Math.floor(z), u = x - X, v = z - Z, h = W.h, i = Z * M + X; return u + v < 1 ? h[i] + (h[i + 1] - h[i]) * u + (h[i + M] - h[i]) * v : h[i + M + 1] + (h[i + M] - h[i + M + 1]) * (1 - u) + (h[i + 1] - h[i + M + 1]) * (1 - v); }
 export const krajV = (W, x, z) => KRAJE[W.kraj[Math.max(0, Math.min(W.n - 1, Math.floor(z))) * W.n + Math.max(0, Math.min(W.n - 1, Math.floor(x)))]];
