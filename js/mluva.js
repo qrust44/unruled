@@ -17,21 +17,21 @@ export function volby(s) {
   if (dosp(p)) { d('ostre', 'urazka', uz('urazka')); if (A) { d('ostre', 'hrozba', uz('hrozba')); d('ostre', 'rana', uz('rana')); } } return out; }
 const R = (k, a = []) => ({ k, a: a.map((x) => typeof x === 'string' ? x : x.jm) });
 /** Řekne k. Vrátí { rep, n } – odpověď a o kolik se změnilo, co si o tobě myslí. */
-export function rekni(s, k) {
+export function rekni(s, k, kv = -1) {
   const h = s.hovor, p = h && kdo(s, h.id), j = ja(s); if (!p || !j || !volby(s).some((q) => q.k === k && q.ok)) return null; const v0 = vz(p, j.id).n, o = p.o, n = v0, Z = (d, zn = 3) => zmen(p, j, d, zn), S = (x) => { zmen(j, p, x, 2); }; h.uz.push(k); h.rek++; let r = null;
   if (['jak', 'osobe', 'lide', 'kraj', 'vtip', 'sen', 'jdi', 'jist', 'pomoc', 'hudba', 'hra', 'prosJidlo', 'prosDrevo', 'chvala', 'omluva', 'smir', 'blizko', 'mazlit', 'bydlet', 'dite', 'urazka', 'hrozba'].includes(k)) h.tr--;
   if (k === 'jak') { Z(1.5 + o.dobro, 4); r = R('jak_' + nalada(p), [p]); }
   else if (k === 'osobe') { const zb = [...OSY, 'odkud'].filter((x) => !p.znam.includes(x)), x = zb.length ? vyb(s, zb) : hlavni(p); if (!p.znam.includes(x)) p.znam.push(x); Z(2 + o.zved, 6); r = x === 'odkud' ? R('odkud_' + p.odkud, [p]) : R(`o_${x}_${p.o[x] >= 0 ? 1 : 0}`, [p]); }
   else if (k === 'lide') { const V = s.lide.filter((q) => q !== p && q !== j && (p.vzt[q.id]?.zn || 0) > 1).sort((a, b) => Math.abs(vz(p, b.id).n) - Math.abs(vz(p, a.id).n)).slice(0, 4); if (!V.length) r = R('l_nikdo', [p]); else { const q = vyb(s, V), w = vz(p, q.id).n; r = p.par === q.id ? R('l_par', [p, q]) : R(w > 45 ? 'l_rad' : w > 12 ? 'l_dobry' : w > -12 ? 'l_nic' : w > -45 ? 'l_nerad' : 'l_zly', [p, q]); if (vzpom(p, 'krad', q.id)) r = R('l_krad', [p, q]); } Z(1.5, 4); }
   else if (k === 'kraj') { const m = nabidniMisto(s, p); Z(1.5 + o.zved * 2, 4); r = m ? R('tip_' + m.k, [p, '@smer_' + s.tip.sm]) : R('kraj_vse', [p]); }
-  else if (k === 'vtip') { const dob = rnd(s) * 60 + n * .4 + p.nalada * .3 - (o.klid < 0 ? 6 : 0) > 32; Z(dob ? 5 : -3, 3); nal(p, dob ? 7 : -2); r = R((dob ? 'vtipJo_' : 'vtipNe_') + Math.floor(rnd(s) * 3), [p]); }
+  else if (k === 'vtip') { const dob = rnd(s) * 60 + n * .4 + p.nalada * .3 - (o.klid < 0 ? 6 : 0) + (kv < 0 ? 0 : kv * 16 - 12) > 32; Z(dob ? 5 : -3, 3); nal(p, dob ? 7 : -2); r = R((dob ? 'vtipJo_' : 'vtipNe_') + Math.floor(rnd(s) * 3), [p]); }
   else if (k === 'sen') { Z(3, 8); r = R('sen_' + p.sen, [p]); if (!p.znam.includes('sen')) p.znam.push('sen'); }
   else if (k === 'jdi') { if (n + o.zved * 22 + o.dobro * 8 > 2 && p.sila > 25 && hod(s) < 20) { stop(p); p.jdeS = j.id; p.jdeDo = s.t + 620; Z(3, 5); r = R('jdiJo', [p]); h.tr = 0; } else r = R(p.sila <= 25 || hod(s) >= 20 ? 'jdiPozde' : 'jdiNe', [p]); }
   else if (k === 'domu') { p.jdeS = 0; stop(p); Z(1); r = R('domuJo', [p]); }
   else if (k === 'jist') { j.ma.jidlo--; p.hlad = Math.max(0, p.hlad - 30); j.hlad = Math.max(0, j.hlad - 30); Z(6 + (p.hlad > 40 ? 3 : 0), 6); S(3); nal(p, 5); r = R('jist_' + Math.floor(rnd(s) * 3), [p]); }
   else if (k === 'pomoc') { const b = [...s.domy, ...s.stavby].filter((q) => q.hot < 1).sort((x, y) => dal(x, j) - dal(y, j))[0]; if (n + o.pile * 20 + o.dobro * 14 > 4) { stop(p); zadej(s, p, 'stavet', b.x + 2, b.z + 2.6, { b: b.id }); Z(1, 3); r = R('pomocJo', [p]); h.tr = 0; } else r = R('pomocNe', [p]); }
-  else if (k === 'hudba') { for (const q of s.lide) if (q !== j && !q.uvnitr && dal(q, j) < 9) { nal(q, 6); zmen(q, j, 2, 2); } Z(3, 3); r = R('hudba', [p]); }
-  else if (k === 'hra') { Z(8, 7); nal(p, 10); nal(j, 5); r = R('hra_' + Math.floor(rnd(s) * 3), [p]); }
+  else if (k === 'hudba') { for (const q of s.lide) if (q !== j && !q.uvnitr && dal(q, j) < 9) { nal(q, 6); zmen(q, j, 2, 2); } Z(3 + Math.max(0, kv) * 2, 3); r = R('hudba', [p]); }
+  else if (k === 'hra') { Z(8 + Math.max(0, kv) * 2, 7); nal(p, 10); nal(j, 5); r = R('hra_' + Math.floor(rnd(s) * 3), [p]); }
   else if (k === 'dejJidlo') { dej(j, 'jidlo', -1); dej(p, 'jidlo', 1); const hl = p.hlad > 45 || p.ma.jidlo < 2; Z(hl ? 9 : 4, 3); if (hl) pam(s, p, 'pomoc', j.id); r = R(hl ? 'darHlad' : 'dar', [p]); }
   else if (k === 'dejDrevo') { dej(j, 'drevo', -2); dej(p, 'drevo', 2); Z(6, 3); r = R('dar', [p]); } else if (k === 'dejVlna') { dej(j, 'vlna', -1); dej(p, 'vlna', 1); Z(10, 3); nal(p, 6); r = R('darVlna', [p]); }
   else if (k === 'prosJidlo' || k === 'prosDrevo') { const c = k === 'prosJidlo' ? 'jidlo' : 'drevo', ma = p.ma[c]; if (ma > 0 && n + o.dobro * 25 + (dohoda(s, 'jidlo', p) && c === 'jidlo' ? 40 : 0) > 4) { const q = Math.min(2, ma); dej(p, c, -q); dej(j, c, q); Z(-1.5, 2); S(5); r = R('prosJo', [p]); } else { r = R(ma ? 'prosNe' : 'prosNema', [p]); if (ma) Z(-1); } }
@@ -47,6 +47,8 @@ export function rekni(s, k) {
   else if (k === 'hrozba') { const boji = o.odvaha < 0; Z(boji ? -18 : -22, 3); pam(s, p, 'hrozil', j.id); for (const q of s.lide) if (q !== p && q !== j && !q.uvnitr && dal(q, j) < 8) zmen(q, j, dohoda(s, 'ruce', q) ? -7 : -3, 1); if (boji && p.ma.jidlo) { const q = Math.min(2, p.ma.jidlo); dej(p, 'jidlo', -q); dej(j, 'jidlo', q); r = R('hrozbaDa', [p]); } else r = R('hrozbaNe', [p]); h.tr = 0; }
   else if (k === 'rana') { Z(-30, 4); h.tr = 0; const vy = rnd(s) * 60 + j.zdravi * .4 > rnd(s) * 60 + p.zdravi * .4 + o.odvaha * 14; for (const q of s.lide) if (q !== p && q !== j && !q.uvnitr && dal(q, j) < 14) { zmen(q, j, dohoda(s, 'ruce', q) ? -18 : -10, 2); pam(s, q, 'videlRanu', j.id); } saga(s, 'rvacka', [j, p, vy ? j : p], 'zle'); zraneni(s, vy ? p : j, mezi(s, 12, 26), vy ? j : p); r = R(vy ? 'ranaJo' : 'ranaNe', [p]); if (s.konec || !s.lide.includes(p)) { s.hovor = null; return { rep: r, n: -30 }; } }
   const nn = vz(p, j.id).n; if (!r) return null; if (h.tr <= 0 && !['jdiJo', 'pomocJo'].includes(r.k) && k !== 'rana') h.unava = 1; h.rep = r; h.dn = Math.round(nn - v0); nal(j, h.dn > 0 ? 2 : -1); return { rep: r, n: h.dn }; }
+/** Zamávání: kdo to vidí, zamává taky. Jednou za den to o kousek zlepší, co si o hráči myslí. Vrátí čísla těch, kdo odpověděli. */
+export function mavni(s) { const j = ja(s), V = []; if (!j) return V; for (const p of s.lide) { if (p === j || p.uvnitr || p.pryc || p.poza === 'lez' || dal(p, j) > 8) continue; const n = vz(p, j.id).n; if (n < -30) continue; if (p.mavT !== den(s)) { p.mavT = den(s); zmen(p, j, n < 0 ? 1 : 2, 1); } if (!p.cesta.length && p.poza !== 'prace') p.kam = [j.x, j.z]; V.push(p.id); } return V; }
 /* ---------- hráč a výjev mezi dvěma lidmi ---------- */
 export function zasah(s, id, k) { const q = s.sceny.find((x) => x.id === id); if (!q || q.hr || !['klid', 'a', 'b', 'nic'].includes(k)) return false; q.hr = k; if (k !== 'nic') q.zb = Math.min(q.zb, 25); s.kroky.vyjev = 1; return true; }
 /* ---------- dohody: platí jen pro toho, kdo řekne ano ---------- */
