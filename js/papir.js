@@ -1,0 +1,12 @@
+// Papír: společný štětec pro všechno, co se kreslí na plátno. Každá vrstva vrhá krátký ostrý stín jen na to, co je pod ní, a má světlou hranu střihu.
+export const hexa = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, mix = (a, b, t) => { const A = hexa(a), B = hexa(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }, tma = (c, t) => mix(c, '#1b2033', t), sv = (c, t) => mix(c, '#fff6df', t);
+/** Vrstva papíru: f(ctx) nakreslí cestu, c je barva. st = posun stínu, hr = síla světlé hrany, pr = přechod do tmava odshora dolů. */
+export function vrstva(c, f, barva, { st = .018, hr = .009, sila = .3, pr = .1, okraj = .32 } = {}) {
+  if (st) { c.save(); c.globalCompositeOperation = 'source-atop'; c.translate(st * .75, st); c.beginPath(); f(c); c.fillStyle = `rgba(24,26,44,${sila})`; c.fill('evenodd'); c.restore(); }
+  c.beginPath(); f(c); c.fillStyle = barva; c.fill('evenodd'); if (!hr && !pr) return;
+  c.save(); c.clip('evenodd'); if (pr) { c.beginPath(); f(c); c.lineWidth = .09; c.strokeStyle = tma(barva, .5); c.globalAlpha = pr; c.save(); c.translate(-.02, -.03); c.stroke(); c.restore(); c.globalAlpha = 1; } if (hr) { c.beginPath(); f(c); c.lineWidth = hr * 2; c.strokeStyle = sv(barva, okraj + .12); c.stroke(); } c.restore(); }
+/** Hladká uzavřená křivka body. */
+export const hlad = (c, P) => { const n = P.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let q = m(P[n - 1], P[0]); c.moveTo(...q); for (let i = 0; i < n; i++) { const r = m(P[i], P[(i + 1) % n]); c.quadraticCurveTo(P[i][0], P[i][1], r[0], r[1]); } c.closePath(); };
+export const rovne = (c, P) => { P.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); };
+/** Krémový okraj kolem hotové kresby, jako u vystřiženého archu. */
+let T2 = null; export function okraj(c, w, h, r, barva = '#f7efdc') { if (!T2) T2 = document.createElement('canvas'); if (T2.width < w) T2.width = w; if (T2.height < h) T2.height = h; const t = T2.getContext('2d'); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h); t.drawImage(c.canvas, 0, 0); t.globalCompositeOperation = 'source-in'; t.fillStyle = barva; t.fillRect(0, 0, w, h); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-over'; for (let i = 0; i < 10; i++) c.drawImage(T2, 0, 0, w, h, Math.cos(i * .6283) * r, Math.sin(i * .6283) * r, w, h); c.restore(); }

@@ -1,11 +1,24 @@
 # Unruled
 
-Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lodi se sekerou a trochou jídla a je jeden z obyvatel, ne král: seznamuje se, staví si dům, prozkoumává bílá místa na mapě a rozhoduje v příbězích sousedů. Krajina je kreslená inkoustem a inspirovaná středověkým Islandem. Čím víc hráč zažije, tím víc se toho otevírá, i věci, které tam nepatří.
+Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lodi se sekerou a trochou jídla a je jeden z obyvatel, ne král: seznamuje se, staví si dům, prozkoumává prázdný papír a rozhoduje v příbězích sousedů. Svět je z vystřižených vrstev papíru, inspirovaný středověkým Islandem, a vybarvuje se tam, kam hráč dojde. Čím víc hráč zažije, tím víc se toho otevírá, i věci, které tam nepatří.
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 2.0.0, úplně nová hra. Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 1.x převést nejdou, dají se jen uložit do souboru.
+**Stav:** verze 2.1.0. Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verze 2.0 jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
+
+## Ovládání
+| Klávesa | Co dělá |
+|---|---|
+| W A S D, šipky | chůze |
+| Shift, mezerník | běh, skok (berou dech) |
+| E | to, co je napsané nad věcí před postavou |
+| I, C, B, M, J, L | já a věci, výroba, stavění, mapa, sága a milníky, lidé |
+| Q, R, V, kolečko | otočit pohled, shora, přiblížit |
+| P, 1, 2 | zastavit čas, rychlost |
+| Esc | zavřít, nabídka |
+
+Myš jde používat taky: klik na věc nebo místo tam postavu pošle.
 
 ## Spuštění
 Žádná instalace ani sestavení, jen statické soubory:
@@ -18,11 +31,14 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | Soubor | Co dělá |
 |---|---|
 | `js/sim.js` | simulace: lidé, dny, stavby, dohody, počasí, postup a odemykání, uložení. Bez grafiky, řízená semínkem |
-| `js/svet.js` | krajina ze semínka, místa, hledání cesty |
+| `js/svet.js` | krajina ze semínka: čtyři druhy, tři velikosti, místa, skrýše, hledání cesty |
+| `js/postup.js` | přímá chůze, běh a dech, dovednosti, výbava, truhly, deník, milníky |
 | `js/mluva.js` | rozhovory: co se dá říct a jak na to kdo zareaguje |
 | `js/pribehy.js` | příběhy sousedů, místa ve světě a volby v nich |
-| `js/kresba.js` | kreslení světa (three.js): inkoust, šrafy, počasí, světlo, podobizny |
-| `js/tvary.js`, `js/vzhledy.js` | tvary domů, stromů, lidí a zvířat; oblečení a účesy |
+| `js/kresba.js` | kreslení světa (three.js): vrstvy papíru, vybarvování, voda, počasí, světlo |
+| `js/figurka.js`, `js/karty.js`, `js/papir.js` | papírové postavy; stromy, květiny a zvířata; vystřižená vrstva se stínem |
+| `js/mapa.js`, `js/diorama.js` | mapa a náhledy krajin; papírová krajina v úvodu a za postavou |
+| `js/tvary.js`, `js/vzhledy.js` | tvary domů a staveb; oblečení a účesy |
 | `js/app.js` | okna a ovládání |
 | `js/texty.js` | texty `[anglicky, česky]` |
 | `js/ikony.js`, `js/nacitani.js` | znaky surovin a počasí; načítací obrazovka |
@@ -30,7 +46,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
+`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE`), případně `facts` ve `version.json`, a spustit `npm test`.

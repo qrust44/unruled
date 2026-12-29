@@ -1,6 +1,6 @@
 # Pravidla projektu Unruled
 
-- **Název je vždy Unruled.** Od verze 2.0 je to úplně nová hra: inkoustová trojrozměrná krajina místo pixelů, málo věcí na začátku, hlavní jsou rozhovory a objevování. Stará hra (do 1.8) je jen v historii gitu.
+- **Název je vždy Unruled.** Od verze 2.0 je to úplně nová hra: trojrozměrná krajina místo pixelů, od 2.1 celá z papíru, málo věcí na začátku, hlavní jsou rozhovory a objevování. Stará hra (do 1.8) je jen v historii gitu.
 - **Žádná propaganda.** Hra je neutrální: nic neobhajuje, nemoralizuje, nehodnotí. Texty popisují, co se stalo, ne co je správně. Hráč je obyvatel, ne vládce.
 - **Zasazení:** inspirace středověkým Islandem (drnové domy, ohniště, ovce, lodě, láva, horké prameny). Žádná skutečná vlajka, znak ani jméno země.
 - **Málo věcí, postupně víc.** Na začátku jen pár lidí, pár domů a pár možností. Další se odemykají tím, že hráč něco najde nebo zažije. Podivné věci (lidé odnikud, krystaly, vagon, houby, kopule, vznášející se věc) přicházejí až s postupem (`DIVNE` a `postup` v `js/sim.js`), objeví se samy od sebe a hra napíše „Odemčeno: …“.
@@ -10,7 +10,9 @@
 - Simulace nesmí sahat na DOM ani na `Math.random`; náhoda jen přes `rnd(s)`. Stav je čistý JSON a po načtení musí běžet úplně stejně. Poškozený svět se při načtení opraví nebo odmítne (`srovnej` v `js/sim.js`).
 - Vztahy a námluvy jen mezi dospělými. Děti nikdy nejsou součástí ničeho milostného ani terčem násilí dospělých. Násilí bez krvavých detailů, alkohol jen dospělí.
 - Peníze jako mechanika ve hře nejsou, duševní vlastnictví také ne.
-- **Vzhled světa:** barevná krajina s inkoustovým obrysem a šrafováním, stromy a domy každý jiný, věci se od sebe musí dát odlišit. Kam hráč nedošel, je prázdný papír. Kamera jde z boku i shora.
+- **Vzhled světa: papír.** Hlavní identita hry, ve směru Paper Mario: krajina z vystřižených vrstev se světlou hranou a stínem, ploché postavy, stromy a zvířata s okrajem papíru, v prostoru, který se dá otáčet. Kam hráč nedošel, je prázdný papír s tužkou, a když tam dojde, opravdu se vybarví (tahy se šíří od něj, nikdy naráz). Tvary musí sedět a být dotažené, ne neohrabaná vystřihovánka. Nic nesmí blikat (žádné plochy přes sebe ve stejné rovině) ani být rozmazané (rozlišení neklesá pod 60 %).
+- **Ovládání je hlavně klávesnice**, myš je navíc: WASD, Shift běh, mezerník skok, E na věc před sebou (popisek nad ní říká, co se stane), I C B M J L okna, Esc. Každé okno, nabídka i rozhovor jde projít klávesami. Když se stojí nebo mluví, postava nešlape na místě. Hlídá `test/ovladani.cjs`.
+- **Postup:** dech, dovednosti, výbava (mačky otevřou hory), truhly s listy deníku a milníky (`js/postup.js`). Milníky nic nenařizují. Svět má čtyři druhy krajiny a tři velikosti, velikost je vždy ve stavu (`s.n`), nikdy pevné číslo.
 - **Vzhled ovládání:** tištěná kniha. Papír (`#ebe1ca`), inkoust (`#17181c`), jediná hlavní barva borová zelená (`#2b5a43`), vínová (`#97304a`) jen pro zlé zprávy, hlad a srdce podpory. Obrys oken je tažený od ruky (`.arch` a filtr `#hrub`). **Nikdy:** zaoblené šedé panely, stíny a záře, průhledné tmavé karty, oranžová, tyrkysová ani zlatá tlačítka, řady ikon místo slov. Tlačítko je slovo, zářezy místo proužků, obloha místo hodin.
 - **Logo** (`nastroje/logo.py`) je obrázek: písmena stojí v ranní krajině a zarůstá je tráva. Ne komiks (barevný stín a tlustý obrys), ne holé písmo, ne elfské ani královské. **Ikona** (`nastroje/brana.mjs`, `nastroje/ikony.cjs`): kamenná brána v louce, venku ráno, uvnitř noc, celá a s volným okrajem, bez víru a drobných ozdob. Obojí kreslí skript, ručně se neupravuje.
 - **Jen pro počítač.** Telefon a tablet bez myši dostane lístek s odkazem, hlídá `test/telefon.cjs`. Nejužší zkoušené okno má 500 px.
