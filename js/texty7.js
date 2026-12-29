@@ -19,6 +19,7 @@ export const NOVE7 = {
   mezi_: [['nenávist', 'nechuť', 'nic zvláštního', 'sympatie', 'blízký vztah'], ['hatred', 'dislike', 'nothing special', 'liking', 'very close']],
   spojkaA: [' a ', ' and '], hodinT: ['{h}:{m}', '{h}:{m}'], denHod: ['{d}. den {c}', 'Day {d}, {c}'],
   odkaz: ['Poslat odkaz na tenhle svět', 'Send a link to this world'], odkazP: ['Kamarád dostane stejnou krajinu a stejné nastavení a začne od prvního dne se svou postavou. Celý svět i s dějinami přeneseš souborem.', 'A friend gets the same land and the same settings and starts from day one with their own character. To move the whole world with its history, use a file.'],
+  jenPc: ['Unruled se hraje na počítači.', 'Unruled is played on a computer.'], jenPcP: ['Pošli si odkaz a otevři ho tam. Celá osada se na malou obrazovku nevejde.', 'Send yourself the link and open it there. A whole settlement won’t fit on a small screen.'], posliO: ['Poslat odkaz', 'Send the link'],
   odkazOk: ['Odkaz je zkopírovaný.', 'Link copied.'], odkazT: ['Unruled: svět {x}', 'Unruled: world {x}'], odkazKam: ['Svět od kamaráda', 'A world from a friend'],
   odkazKamP: ['Někdo ti poslal odkaz na svůj svět. Dostaneš stejnou krajinu a stejné nastavení, postavu si uděláš svoji.', 'Someone sent you a link to their world. You get the same land and the same settings; you make your own character.'],
   odkazHraj: ['Zahrát si ho', 'Play it'], odkazNe: ['Ne, díky', 'No, thanks'],

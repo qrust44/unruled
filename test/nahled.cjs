@@ -2,8 +2,8 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); let spatne = 0, ok = 0; const over = (p, c) => { if (p) ok++; else { spatne++; console.log('CHYBA', c); } };
-  const cast = process.argv[2]; for (const [w, v] of [[320, 568], [390, 664], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1920, 1080]].filter((q, i) => cast === undefined || i % 3 === +cast)) for (const jazyk of ['cs-CZ', 'en-GB']) {
-    const c = await b.newContext({ viewport: { width: w, height: v }, locale: jazyk, hasTouch: w < 900 }), p = await c.newPage(), kde = `${w}×${v} ${jazyk}`; p.on('pageerror', (e) => over(false, kde + ' ' + e.message));
+  const cast = process.argv[2]; for (const [w, v] of [[500, 620], [560, 900], [900, 440], [768, 1024], [1024, 768], [1280, 720], [1920, 1080]].filter((q, i) => cast === undefined || i % 3 === +cast)) for (const jazyk of ['cs-CZ', 'en-GB']) {
+    const c = await b.newContext({ viewport: { width: w, height: v }, locale: jazyk, }), p = await c.newPage(), kde = `${w}×${v} ${jazyk}`; p.on('pageerror', (e) => over(false, kde + ' ' + e.message));
     await p.goto('http://localhost:8123/'); await p.click('.hl');
     const vidi = () => p.evaluate(() => { const o = document.querySelector('#okno'), n = o.querySelector('canvas'), r = n.getBoundingClientRect(); return [[.1, .1], [.9, .1], [.5, .5], [.1, .9], [.9, .9]].every(([a, q]) => document.elementFromPoint(r.x + r.width * a, r.y + r.height * q) === n); });
     const otisk = () => p.evaluate(() => document.querySelector('#okno canvas').toDataURL());

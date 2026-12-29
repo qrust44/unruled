@@ -1,7 +1,7 @@
-// Zmáčkne každé tlačítko v každém okně, každou odpověď na každé kartě a zkontroluje text všech zpráv.  node test/klikac.cjs pc|tel cs|en [lide|oddily|ciny|ciny_sebe|ciny_člověk|ciny_partner|ciny_nepřítel|ciny_dítě|povahy|karty|prihody|zapletky|mezi|vysledky|mista|ostatni|zpravy|okoli|pryc] [skupiny činů čárkou, u příhod, povah, zápletek a ostatních díl 0-2]
-const { chromium, devices } = require('playwright'); const [, , typ = 'pc', jaz = 'cs', cast = ''] = process.argv, ma = (q) => !cast || q === cast;
+// Zmáčkne každé tlačítko v každém okně, každou odpověď na každé kartě a zkontroluje text všech zpráv.  node test/klikac.cjs pc|uzke cs|en [lide|oddily|ciny|ciny_sebe|ciny_člověk|ciny_partner|ciny_nepřítel|ciny_dítě|povahy|karty|prihody|zapletky|mezi|vysledky|mista|ostatni|zpravy|okoli|pryc] [skupiny činů čárkou, u příhod, povah, zápletek a ostatních díl 0-2]
+const { chromium } = require('playwright'); const [, , typ = 'pc', jaz = 'cs', cast = ''] = process.argv, ma = (q) => !cast || q === cast;
 (async () => {
-  const b = await chromium.launch(), lo = jaz === 'cs' ? 'cs-CZ' : 'en-GB', c = await b.newContext(typ === 'tel' ? { ...devices['iPhone 13'], locale: lo } : { viewport: { width: 1280, height: 800 }, locale: lo }), p = await c.newPage(), ch = new Map(); let n = 0, kde = ''; const zle = (k) => ch.set(k, (ch.get(k) || 0) + 1);
+  const b = await chromium.launch(), lo = jaz === 'cs' ? 'cs-CZ' : 'en-GB', c = await b.newContext(typ === 'uzke' ? { viewport: { width: 560, height: 760 }, locale: lo } : { viewport: { width: 1280, height: 800 }, locale: lo }), p = await c.newPage(), ch = new Map(); let n = 0, kde = ''; const zle = (k) => ch.set(k, (ch.get(k) || 0) + 1);
   p.on('pageerror', (e) => zle(`PÁD ${kde}: ${e.message} ${(e.stack || '').split('\n').slice(1, 3).map((l) => l.trim().replace(/http.*?\/js/, 'js')).join(' < ')}`)); p.on('console', (m) => m.type() === 'error' && zle('konzole ' + m.text()));
   await p.goto('http://localhost:8123/'); await p.waitForSelector('.hl'); for (const q of ['#okno .hl', '.spodek .hl', '.spodek .hl', '#okno .hl']) await p.click(q);
   await p.evaluate(async () => {

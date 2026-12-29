@@ -44,3 +44,4 @@ jobs:
           node test/poskozene.cjs
           node test/soubor.cjs
           node test/odkaz.cjs
+          node test/telefon.cjs
