@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Unruled</title>
-<meta name="claude:search" content="Unruled je pixelartový sandbox v prohlížeči o osadě bez vlády, česky a anglicky. Hráč si vytvoří postavu a postaví dům, ostatní lidé přicházejí sami, staví, obchodují, kradou, domlouvají se a hádají. Velká krajina s řekou, lesem a vyšlapanými cestami, střídání dne a ročních období. Simulace vesnice a společných zdrojů, strategická hra bez skóre.">
+<meta name="claude:search" content="Unruled je hra v prohlížeči o osadě bez vlády, česky a anglicky. Trojrozměrná krajina kreslená inkoustem, inspirovaná středověkým Islandem. Hráč je jeden z osadníků: mluví s lidmi, staví dům, prozkoumává bílá místa na mapě a rozhoduje v příbězích sousedů. Offline, bez účtu, jen na počítač.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Build a house. Others will come on their own. A free pixel art sandbox about a settlement where nobody rules. English and Czech, no account, works offline.">
-<meta name="theme-color" content="#121815">
+<meta name="description" content="You step off a boat with an axe and a little food. A free game about a small settlement where nobody rules: get to know people, build, explore. English and Czech, no account, works offline.">
+<meta name="theme-color" content="#ebe1ca">
 <!-- web -->
 <link rel="canonical" href="https://unruled.hrot.org/">
 <meta property="og:title" content="Unruled">
-<meta property="og:description" content="Build a house. Others will come on their own. A free pixel art sandbox about a settlement where nobody rules.">
+<meta property="og:description" content="You step off a boat with an axe and a little food. A free game about a small settlement where nobody rules.">
 <meta property="og:image" content="https://unruled.hrot.org/icons/og.png">
 <meta property="og:url" content="https://unruled.hrot.org/">
 <meta property="og:site_name" content="Hrot">
@@ -19,36 +19,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script>(() => { let l = ""; try { l = JSON.parse(localStorage.getItem("unruled:nastaveni") || "{}").jazyk || ""; } catch (_) {} if (l ? l === "cs" : /^(cs|sk)\b/i.test(navigator.language || "")) document.querySelector('link[rel="manifest"]').href = "manifest.cs.webmanifest"; })();</script>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <!-- /web -->
-<link rel="preload" href="icons/logo.svg" as="image">
-<link rel="preload" href="icons/nacitani.png" as="image">
-<link rel="preload" href="icons/brana.png" as="image">
-<link rel="preload" href="icons/poutnici.png" as="image">
-<link rel="preload" href="pisma/unruled.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="icons/brana.webp" as="image">
 <link rel="stylesheet" href="unruled.css">
+<link rel="modulepreload" href="js/three.js">
 </head>
 <body class="uvod">
 <noscript>Unruled needs JavaScript. / Unruled potřebuje JavaScript.</noscript>
-<div id="start"><img src="icons/logo.svg" alt="Unruled" width="576" height="152"><div class="krajina" aria-hidden="true"><i class="brana"><u></u></i><i class="ohen"><u></u></i></div><div class="kolik" aria-hidden="true"><i></i></div><p></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hrub" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="hrub2" x="-4%" y="-4%" width="112%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="4" seed="9"/><feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="start"><img class="br" src="icons/brana.webp" alt="" width="480" height="480"><div class="cara"></div><p></p></div>
 <script src="js/nacitani.js"></script>
 <canvas id="svet" role="img" aria-label="Unruled"></canvas>
-<header id="lista">
-  <button type="button" id="poc" data-o="pocasi" data-l="pocasi"></button><div id="cas"><b id="kdy"></b><i><u id="rokp"></u></i></div>
-  <button type="button" id="mam" data-o="co"></button>
-  <div id="rych" role="group"><button type="button" data-l="stop"><svg class="pi" viewBox="0 0 5 7" width="10" height="14" aria-hidden="true"><path d="M0 0h2v7h-2zM3 0h2v7h-2z"/></svg></button><button type="button" data-l="rychlost" data-n=" 1" aria-pressed="true"><svg class="pi" viewBox="0 0 4 7" width="8" height="14" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z"/></svg></button><button type="button" data-l="rychlost" data-n=" 2"><svg class="pi" viewBox="0 0 8 7" width="16" height="14" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM4 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z"/></svg></button><button type="button" data-l="rychlost" data-n=" 3"><svg class="pi" viewBox="0 0 12 7" width="24" height="14" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM4 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM8 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z"/></svg></button><button type="button" data-l="bezNej"><svg class="pi" viewBox="0 0 16 7" width="32" height="14" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM4 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM8 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM12 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z"/></svg></button></div>
-</header>
-<div id="rec" aria-hidden="true"></div>
-<button type="button" id="zpr" data-o="zpravy" data-l="zpravy"></button>
-<ul id="deni" aria-live="polite"></ul>
-<div id="popis" hidden aria-hidden="true"></div>
-<button type="button" id="kdeJa" hidden></button>
-<div id="ted" hidden></div>
-<div id="rada" hidden></div>
-<div id="roh"><canvas id="mapka" width="112" height="84"></canvas><div><button type="button" id="plus" data-l="priblizit"><svg class="pi" viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M3 0h1v3h3v1h-3v3h-1v-3h-3v-1h3z"/></svg></button><button type="button" id="minus" data-l="oddalit"><svg class="pi" viewBox="0 0 7 7" width="14" height="14" aria-hidden="true"><path d="M0 3h7v1h-7z"/></svg></button><button type="button" id="me" data-l="najdiMe"><svg class="pi" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h5v1h1v1h1v1h1v5h-1v1h-1v1h-1v1h-5v-1h-1v-1h-1v-1h-1v-5h1v-1h1v-1h1zM3 1v1h-1v1h-1v5h1v1h1v1h5v-1h1v-1h1v-5h-1v-1h-1v-1zM4 4h3v3h-3z"/></svg></button><button type="button" id="co" data-o="co" data-l="coTed">?</button></div></div>
-<aside id="okno" hidden></aside>
-<nav id="dole"><button type="button" data-o="ja" data-t="ja" data-i="oko"></button><button type="button" data-o="lide" data-t="lideT" data-i="lide"></button><button type="button" data-o="stavet" data-t="stavet" data-i="kladivo"></button><button type="button" data-o="kronika" data-t="kronika" data-i="kniha"></button><button type="button" data-o="menu" data-t="menuN" data-i="kolo"></button></nav>
+<div id="znacky"></div>
+<div id="hud"><div id="vlevo" class="arch"><div id="cas"></div><div id="rych" role="group"></div><div id="rada" aria-live="polite"></div></div><div id="zpravy" aria-live="polite"></div><div id="dolni" class="arch"><div id="ja"></div><nav id="dole"></nav></div><div id="kam" class="arch" role="group"></div><div id="stavim" class="arch" hidden></div></div>
+<main id="uvod"></main>
+<aside id="okno" class="arch" role="dialog" hidden></aside>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

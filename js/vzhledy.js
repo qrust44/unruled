@@ -1,0 +1,3 @@
+// Z čeho se skládá vzhled člověka. Bez grafiky, aby to mohla číst i simulace.
+export const PLET = ['#f0cda8', '#dba97c', '#b87f55', '#8a5a3b', '#5f3d2b'], VLASY = ['#2a2320', '#5b3a26', '#a8622e', '#d9b25a', '#b9b2a6', '#8c3b24', '#e9e2d2'], ODEV = ['#b8432f', '#d9963a', '#2f6f8f', '#3f7d6b', '#8d3b52', '#5b4a7a', '#7a9a3c', '#46606b', '#c97f8a', '#e0d3b4'];
+export const UCESY = ['kratke', 'dlouhe', 'cop', 'drdol', 'copy', 'hole', 'rozcuch'], KRYTY = ['zadna', 'cepice', 'kapuce', 'klobouk', 'satek', 'kozesina'], STRIHY = ['tunika', 'saty', 'plast', 'kozich', 'zastera'], HLAVY = ['clovek', 'televize', 'robot', 'dyne', 'liska', 'oko'];

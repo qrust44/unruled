@@ -34,14 +34,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
-      - name: The game in a browser (offline start, edge cases, behaviour, damaged saves, world to a file and back)
+      - name: The game in a browser (a new life from start to finish, offline start, damaged saves, computers only)
         run: |
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 1
+          node test/hra.cjs
           node test/offline.cjs
-          node test/krajnosti.cjs
-          node test/chovani.cjs
-          node test/poskozene.cjs
-          node test/soubor.cjs
-          node test/odkaz.cjs
+          node test/poskozene.cjs 1 30
           node test/telefon.cjs

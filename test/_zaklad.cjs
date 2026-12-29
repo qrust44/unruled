@@ -1,0 +1,2 @@
+// Společný začátek zkoušek v prohlížeči.
+const { chromium } = require('playwright'); module.exports = { U: 'http://localhost:8123/', spust: () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), nacteno: (p) => p.waitForSelector('#start', { state: 'detached', timeout: 60000 }), pady: (p, L) => { p.on('pageerror', (e) => L.push(e.message + ' ' + (e.stack || '').split('\n')[1])); p.on('console', (m) => m.type() === 'error' && !/404|Failed to load/.test(m.text()) && L.push(m.text().slice(0, 200))); return p; } };

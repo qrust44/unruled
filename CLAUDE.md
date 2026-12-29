@@ -1,32 +1,22 @@
 # Pravidla projektu Unruled
 
-- **Název je vždy Unruled.**
-- **Žádná propaganda.** Hra je neutrální pískoviště: nic neobhajuje, nemoralizuje, nehodnotí. Každý způsob soužití může uspět i selhat a texty popisují, co se stalo, ne co je správně.
-- Hráč je obyvatel, ne vládce. Jediná výjimka je okno Zásahy, které to o sobě říká.
-- **Angličtina je v nabídkách vždy první**, čeština druhá. Každý text je v obou jazycích, jména se neskloňují.
-- Simulace nesmí sahat na DOM ani na `Math.random`; náhoda jen přes `rnd(s)`. Stav je čistý JSON a po načtení musí běžet úplně stejně.
-- Při změně souborů zvednout verzi (viz README) a spustit `npm test`.
-- **Vzhled:** temné, ručně kreslené pixely, tmavé obrysy, v noci svítí jen okna, ohně a pár podivností. Krajina je pestrá: louka, vřesoviště, lávová pole, horké prameny, mokřad, rudé skály, duny, světélkující les. Míchají se různé doby i divné věci (srub vedle vagonu, skleník, větrná turbína, kostra obra, stroj v zemi), středověk je jen jedna z přísad. Nic přeslazeného. Žádná skutečná vlajka ani státní symboly.
-- Nové kresby patří do `js/kresby3.js`, malé ikony do `js/ikony.js`, živé kreslení do `js/zive.js`, seznamy všeho, z čeho se dá vybírat, do `js/veci.js`, nové děje do `js/osudy.js`, nové texty do `js/texty7.js`, okolní osady a výpravy do `js/okoli.js`, vlastnosti, rysy, činy, stavy, reakce, příhody a zápletky do `nastroje/zdroj/*.txt` (pak spustit `python3 nastroje/zdroj/gen.py`; `js/povahy2.js`, `js/texty5.js` a `js/zapletky2.js` se ručně neupravují).
-- **Zápletky** (`nastroje/zdroj/zapletky.txt`): příběh o 2–3 lidech, každý krok vybírá povaha a vztahy, každá větev musí někde skončit. Romantické jen mezi dospělými. Hráč do nich smí jednou denně. U zpráv je vidět herní den a hodina.
+- **Název je vždy Unruled.** Od verze 2.0 je to úplně nová hra: inkoustová trojrozměrná krajina místo pixelů, málo věcí na začátku, hlavní jsou rozhovory a objevování. Stará hra (do 1.8) je jen v historii gitu.
+- **Žádná propaganda.** Hra je neutrální: nic neobhajuje, nemoralizuje, nehodnotí. Texty popisují, co se stalo, ne co je správně. Hráč je obyvatel, ne vládce.
+- **Zasazení:** inspirace středověkým Islandem (drnové domy, ohniště, ovce, lodě, láva, horké prameny). Žádná skutečná vlajka, znak ani jméno země.
+- **Málo věcí, postupně víc.** Na začátku jen pár lidí, pár domů a pár možností. Další se odemykají tím, že hráč něco najde nebo zažije. Podivné věci (lidé odnikud, krystaly, vagon, houby, kopule, vznášející se věc) přicházejí až s postupem (`DIVNE` a `postup` v `js/sim.js`), objeví se samy od sebe a hra napíše „Odemčeno: …“.
+- **Brána je jen znak hry** (ikona, načítání). Ve světě nestojí, nic z ní nevychází a v textech se o ní nepíše.
+- **Klid:** žádná okna, která vyskakují sama každou chvíli. Příběh soused jen nabídne (značka nad hlavou), hráč si pro něj přijde.
+- **Angličtina je v nabídkách vždy první**, čeština druhá. Každý text je `[anglicky, česky]`. Jména jsou mezinárodní a neskloňují se, čeština se vyhýbá rodu (žádné „(a)“ ani minulé časy s rodem u jmen).
+- Simulace nesmí sahat na DOM ani na `Math.random`; náhoda jen přes `rnd(s)`. Stav je čistý JSON a po načtení musí běžet úplně stejně. Poškozený svět se při načtení opraví nebo odmítne (`srovnej` v `js/sim.js`).
+- Vztahy a námluvy jen mezi dospělými. Děti nikdy nejsou součástí ničeho milostného ani terčem násilí dospělých. Násilí bez krvavých detailů, alkohol jen dospělí.
+- Peníze jako mechanika ve hře nejsou, duševní vlastnictví také ne.
+- **Vzhled světa:** barevná krajina s inkoustovým obrysem a šrafováním, stromy a domy každý jiný, věci se od sebe musí dát odlišit. Kam hráč nedošel, je prázdný papír. Kamera jde z boku i shora.
+- **Vzhled ovládání:** tištěná kniha. Papír (`#ebe1ca`), inkoust (`#17181c`), jediná hlavní barva borová zelená (`#2b5a43`), vínová (`#97304a`) jen pro zlé zprávy, hlad a srdce podpory. Obrys oken je tažený od ruky (`.arch` a filtr `#hrub`). **Nikdy:** zaoblené šedé panely, stíny a záře, průhledné tmavé karty, oranžová, tyrkysová ani zlatá tlačítka, řady ikon místo slov. Tlačítko je slovo, zářezy místo proužků, obloha místo hodin.
+- **Logo** (`nastroje/logo.py`) je obrázek: písmena stojí v ranní krajině a zarůstá je tráva. Ne komiks (barevný stín a tlustý obrys), ne holé písmo, ne elfské ani královské. **Ikona** (`nastroje/brana.mjs`, `nastroje/ikony.cjs`): kamenná brána v louce, venku ráno, uvnitř noc, celá a s volným okrajem, bez víru a drobných ozdob. Obojí kreslí skript, ručně se neupravuje.
+- **Jen pro počítač.** Telefon a tablet bez myši dostane lístek s odkazem, hlídá `test/telefon.cjs`. Nejužší zkoušené okno má 500 px.
+- Srozumitelnost pro člověka, který hry nehraje: běžná slova, na každé obrazovce jedno zřejmé tlačítko, vlevo nahoře vždy rada, co dál (`rada` v `js/app.js`).
 - Když přibude soubor v `js/`, patří do `CORE` v `sw.js` a do počtu `SOUBORU` v `js/nacitani.js` (hlídá `nastroje/kontrola.mjs`).
-- **Rozvržení:** po každé změně oken nebo stylů pustit `node test/rozvrzeni.cjs chromium` a `xvfb-run -a node test/rozvrzeni.cjs webkit` (jádro Safari; `apt install webkit2gtk-driver xvfb`, díly 0–3 jdou souběžně). Hledá překryvy, vytékající, uříznuté a neviditelné texty ve všech oknech ve dvanácti velikostech okna. Žádné znaky typu ▶ jako ikony. Tlačítko nesmí být samo `display:grid`, když se v něm láme text (Safari spočítá špatnou výšku). Styly načítací obrazovky vždy pod `#start`.
-- Pravidla hry popisují jen vlastní text, žádné zdroje ani odkazy na výzkum.
-- Každá nová věc musí projít `test/extremy.mjs` (krajní světy, všechno naráz, nesmyslné vstupy, uložení uprostřed děje).
-- Co hráč upravuje nebo s kým jedná, zůstává při posouvání vidět: náhled vedle voleb, jméno a zprávy v pevném záhlaví okna.
-- Logo (`nastroje/logo.py`) a ikona (`nastroje/ikony.py`) se kreslí skriptem, ručně se neupravují. Nápis je z broušeného šedozeleného kamene rovnou na tmavém panelu, nikdy na světlém pruhu: ne zlatý, ne královský, ne oprýskaný. Ikona je konečná: trojúhelníková kamenná brána s tyrkysovým vírem, stojí v trávě bez kamene dole, má volný okraj, dole jen o trochu větší než nahoře, a žádné částice.
-- **Svět nemá jiná pravidla než ta nastavená.** Rok má 100 dní. Lidem se nic nezakazuje: nevěra, násilí i práce dětí se stát můžou a nemusí. Majetek existuje, ale nikdo ho nemusí respektovat. Duševní vlastnictví není. Instituce vznikají samy a jejich lidé jsou lidé jako ostatní.
-- Peníze jako mechanika ve hře nejsou.
-- Vztahy, námluvy a nevěra jen mezi dospělými (`role === 'osadnik'`). Děti nejsou nikdy součástí ničeho milostného ani cílem vraždy. Násilí bez krvavých detailů.
-- Každý čin patří do skupiny (`SKUPINY`) a ta určuje barvu na tlačítku, ve zprávě i nad hlavou. Nový čin potřebuje text, ikonu, postoj a musí projít `test/ciny.mjs`.
-- **Přehlednost:** co kdo dělá, je vidět i uvnitř domu. Barva a ikona tlačítka mají význam, každé kliknutí je vidět, návrh na první pohled říká kdo, proti komu a co se stane.
-- **Srozumitelnost pro člověka, který hry nehraje:** běžná slova, na každé obrazovce jedno zřejmé tlačítko, podrobná nastavení sbalená. První kroky (`KROKY` v `js/app.js`) se splní samy tím, že je hráč udělá. Otazník vždycky poradí, co dál. Když čas zastaví karta, po jejím zavření se zase rozběhne (`test/cas.cjs`).
-- **Úvod je plakát:** živá osada v podvečerním světle přes celou obrazovku, text rovnou na ní bez krabice, kamera pomalu pluje. Logo musí být vidět hned, ještě než se načte svět (`#start` v `index.html`). Načítací obrazovka (`js/nacitani.js`) je živá noční krajina s bránou: poutníci a zvířata chodí dovnitř i ven, klepnutí něco udělá, proužek ukazuje skutečně načtené soubory. Zmizí nejdřív 1,5 s po otevření, aby jen neproblikla, jinak se nikdy neprodlužuje. Když přibude soubor v `js/`, uprav `SOUBORU`.
-- **Barvy ovládání:** tyrkys z brány v ikoně (`#4cc2b0`), kámen a kostěná bílá, ploché tvary. Žádná zlatá tlačítka, pergamen ani ozdobné kovové rámy, působí to královsky a středověce. Zlatá jen tam, kde něco znamená (jídlo, sen, radost).
-- Kdo je na výpravě (`p.pryc`), není na mapě a nic se s ním doma nesmí dít.
-- **Plynulost:** déšť, mlha, záře i barva světla přecházejí přes `jdiP` v `K.kresli`, nic se nepřepíná skokem (`test/pocasi.cjs`). Kamera se posouvá i po zlomcích pixelu přes `transform` plátna; krajinu a domy pro úvod předkreslí `K.priprav` po kouscích.
-- **Hráčova postava** musí být vidět na první pohled: světlý obrys, kruh pod nohama, šipka a cedulka se jménem (`V.jaKruh`, `V.jaSipka`, `jaJmeno`).
-- Dění mezi lidmi patří do `js/mezi.js`, texty do `js/texty8.js`. Romantika jen mezi dospělými, děti nejsou terčem násilí. Nové věci musí projít `test/mezi.mjs` a `test/prosby.mjs`.
+- Při změně zvednout verzi (viz README) a spustit `npm test`. Po změně oken a stylů `test/rozvrzeni.cjs` ve dvanácti velikostech (`z0` až `z11`, jdou souběžně) v Chromiu i ve WebKitu a `test/divoch.cjs` aspoň na čtyřech semínkách.
 
 <!-- společná pravidla: začátek (zdroj je qrust44/hrot tools/rules/shared.md; měnit tam a zkopírovat do všech projektů) -->
 ## Společná pravidla všech Hrotových projektů
@@ -55,7 +45,3 @@ Platí pro hrot.org, Sousto, Panev, Hraz, Kujon, Unruled i každý nový projekt
   Stránka hrot.org/projects.html čte `version.json` živě a GitHub Action v qrust44/hrot (`.github/workflows/versions.yml`) každé tři hodiny přepíše čísla i do HTML, takže tam není potřeba nic dělat ručně. Popisy novinek na hrot.org/web-development.html se ale píšou ručně. Nový projekt přidat na projects.html i web-development.html.
 - **Změna patří vždy na oba weby:** při každé viditelné změně projektu (vzhled, barvy, ovládání, nová funkce) se ve stejném kroku, bez připomínání, upraví i **web projektu** (úvodní stránka, obrázky, ikony, `store/` snímky, případné další stránky) a **hrot.org** (snímky a logo v `assets/projects/<projekt>/`, popis na web-development.html, číslo na projects.html, zápis v changelog.html + `python3 tools/feed/make.py`, `V` v sw.js). Obojí commitnout a pushnout.
 <!-- společná pravidla: konec -->
-- **Jednoduché na první pohled:** okno nejdřív ukáže pár věcí, které se teď hodí, a pod nimi dlaždice s oddíly (`js/prehled.js`: `rozcestnik`, `zalozky`, `dlazdice`). Dlouhý seznam tlačítek do prvního pohledu nepatří. Spodní lišta má pět tlačítek: Já, Lidé, Stavět, Kronika, Nabídka. Nová věc jde do existujícího oddílu, ne vedle něj.
-- **Společné plány** jsou v `js/plany.js`, nové kresby od 1.6 v `js/kresby4.js`, nové texty v `js/texty9.js`. Klíč v `NOVE…` nesmí přepsat starší klíč, hlídá to `test/texty.mjs`.
-- Po každé změně oken pustit i `test/divoch.cjs` aspoň na čtyřech semínkách.
-- **Jen pro počítač**, stejně jako Tertius. Telefon a tablet bez myši dostane místo hry lístek s odkazem (`oTelefon()` v `js/app.js`), kdo tam měl svět, může si ho uložit do souboru. Úzké okno na počítači hrát jde, nejužší zkoušené má 500 px. Ovládání je jen myš a klávesy, texty říkají „klikni“, ne „klepni“. Hlídá to `test/telefon.cjs`.
