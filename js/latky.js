@@ -30,11 +30,17 @@ float a=1.-exp(-z*uHust*(.35+.65*h));float pri=sm(P.xz*.045+vec2(uCas*.03,uCas*.
 c=mix(c,f,a);float v=videt(P);if(v<1.){float t=fb(P.xz*.05+vec2(uCas*.02,-uCas*.013));vec3 j=mix(uJed,f,.35+.4*smoothstep(20.,140.,L))*(.86+.28*t);c=mix(c,j,(1.-v)*mix(.90,.965,smoothstep(.3,.7,t)));}if(uPok2.z>0.)c=mix(c,c*.10+vec3(.006,.008,.009),smoothstep(.13,.19,mimo(P))*uPok2.z);return c;}`;
 const ZAKL = `attribute float l;varying float vL;varying vec3 vP,vNw,vO;uniform float uCas,uVitr,uSnih;uniform vec4 uStred;
 #ifdef KOSTI
-attribute vec2 b;uniform highp sampler2D uKosti;mat4 kost(){int i=int(b.x+.5)*3,r=int(b.y+.5);vec4 a=texelFetch(uKosti,ivec2(i,r),0),c=texelFetch(uKosti,ivec2(i+1,r),0),d=texelFetch(uKosti,ivec2(i+2,r),0);return mat4(vec4(a.x,c.x,d.x,0.),vec4(a.y,c.y,d.y,0.),vec4(a.z,c.z,d.z,0.),vec4(a.w,c.w,d.w,1.));}
+attribute vec4 b;uniform highp sampler2D uKosti;mat4 kst(float k){int i=int(k+.5)*3,r=int(b.y+.5);vec4 a=texelFetch(uKosti,ivec2(i,r),0),c=texelFetch(uKosti,ivec2(i+1,r),0),d=texelFetch(uKosti,ivec2(i+2,r),0);return mat4(vec4(a.x,c.x,d.x,0.),vec4(a.y,c.y,d.y,0.),vec4(a.z,c.z,d.z,0.),vec4(a.w,c.w,d.w,1.));}mat4 kost(){mat4 a=kst(b.x);return b.w<.004?a:a*(1.-b.w)+kst(b.z)*b.w;}
 #endif
 #ifdef ZVER
-attribute vec2 b;attribute vec4 iA;vec3 otX(vec3 p,float a){float s=sin(a),c=cos(a);return vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);}vec3 otZ(vec3 p,float a){float s=sin(a),c=cos(a);return vec3(p.x*c-p.y*s,p.x*s+p.y*c,p.z);}
-vec3 zver(vec3 p,float n){if(b.x>40.){float e=b.x-50.;vec3 q=vec3(e*.03,.04,0.)*n;p=otZ(p-q,sin(iA.x)*iA.y*e)+q;}else if(b.x>.001){float f=step(5.,b.y);vec3 q=vec3(0.,b.x,b.y-f*10.)*n;p=otX(p-q,sin(iA.x+f*3.14159)*iA.y)+q;}else if(b.x<-.001){vec3 q=vec3(0.,-b.x,b.y)*n;p=otX(p-q,iA.z)+q;}return iA.w==0.?p:otZ(p,iA.w);}
+attribute vec4 b,e;attribute vec4 iA;vec3 otX(vec3 p,float a){float s=sin(a),c=cos(a);return vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);}vec3 otY(vec3 p,float a){float s=sin(a),c=cos(a);return vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);}vec3 otZ(vec3 p,float a){float s=sin(a),c=cos(a);return vec3(p.x*c-p.y*s,p.x*s+p.y*c,p.z);}
+/* b: druh dílu (1 přední noha, 2 zadní, 3 krk a hlava, 4 ocas, 5 křídlo), jak moc patří ke kloubu 1 a 2, fáze; e: výška a místo obou kloubů. n = 0 pro normály. */
+vec3 zver(vec3 p,float n){float f=iA.x+b.w;vec3 q1=vec3(0.,e.x,e.y)*n,q2=vec3(0.,e.z,e.w)*n;
+if(b.x>4.5){float s=b.w;q1=vec3(s*.03,.04,0.)*n;p=otZ(p-q1,sin(iA.x)*iA.y*s*b.y)+q1;}
+else if(b.x>3.5){p=otX(p-q1,-iA.y*.5*b.y);p=otY(p,sin(uCas*(1.6+iA.y*5.)+iA.x*.0)*(.16+iA.y*.3)*b.y)+q1;}
+else if(b.x>2.5){p=otX(p-q2,-iA.z*.35*b.z)+q2;p=otX(p-q1,(iA.z+sin(iA.x*2.)*iA.y*.10)*b.y)+q1;}
+else if(b.x>.5){float zad=step(1.5,b.x),zv=max(0.,-cos(f));p=otX(p-q2,(zad>.5?-.9:1.75)*zv*iA.y*b.z)+q2;p=otX(p-q1,(sin(f)*(zad>.5?.95:.85)+(zad>.5?.30:-.35)*zv)*iA.y*b.y)+q1;}
+if(n>.5&&iA.w==0.)p.y+=abs(sin(iA.x))*iA.y*.035;return iA.w==0.?p:otZ(p,iA.w);}
 #endif`;
 const NORM = `#include <beginnormal_vertex>
 #ifdef KOSTI
@@ -46,7 +52,7 @@ objectNormal=zver(objectNormal,0.);
 const POS = `#include <begin_vertex>
 vL=l;vO=position;
 #ifdef KOSTI
-transformed=(kost()*vec4(transformed,1.)).xyz;if(l>4.5&&l<5.5)transformed+=vec3(sin(uCas*3.1+position.y*4.+position.x*3.),0.,cos(uCas*2.6+position.y*5.))*uVitr*.012*max(0.,-position.y*2.);
+transformed=(kost()*vec4(transformed,1.)).xyz;if(l>4.5&&l<5.5)transformed+=vec3(sin(uCas*3.1+position.y*4.+position.x*3.),0.,cos(uCas*2.6+position.y*5.))*uVitr*.012*max(0.,(1.3-position.y)*2.);
 #endif
 #ifdef ZVER
 transformed=zver(transformed,1.);
@@ -139,8 +145,8 @@ float u=y/max(H,1.),r2=hrb(s+vec2(.045,-.03));vec3 sk=mix(uSkala*.42,uSkala*.62,
 void main(){vec3 d=normalize(vD);float e=max(d.y,0.),s=max(dot(d,uSun),0.);if(uPodz>.5){vec3 k=uMlha*.6;if(d.y<-.05){vec2 q=cameraPosition.xz-d.xz/d.y*12.;k=mix(k,vec3(.150,.153,.156)*(.35+1.1*fm(q*.45))*(.8+.4*sm(q*3.)),smoothstep(-.05,-.35,d.y));}gl_FragColor=vec4(k,1.);return;}vec3 n=mix(uObz,uNebe,smoothstep(.0,.34,d.y));float den=1.-uNoc;vec3 mh=mix(uMlha,uObz,.3)+uSl*pow(s,5.)*.16;
 n+=uSl*(pow(s,14.)*.30+pow(s,90.)*.22)*uSila*(1.-uMrak*.75);n=mix(n,vec3(1.25,1.12,.90),smoothstep(.9958,.9968,s)*smoothstep(.02,.4,den)*(1.-uMrak*.9));
 vec2 q=d.xz/(1.+max(d.y,-.2));if(uNoc>.02){float v=uNoc*uNoc*smoothstep(.02,.3,e)*(1.-uMrak*.8);float pas=dot(d,normalize(vec3(.62,.32,-.72)));float ml=exp(-pas*pas*16.)*fm(q*5.+3.);n+=vec3(.20,.24,.30)*ml*ml*v;n+=(hve(q,70.,.6,.0006)*.8+hve(q+.31,34.,.5,.0009)*1.1+hve(q+.77,13.,.34,.0014)*1.4)*v;float mk=max(dot(d,uMes),0.),md=acos(min(mk,1.));n+=vec3(.44,.52,.60)*(exp(-md*9.)*.18+exp(-md*30.)*.2)*uNoc;float k=smoothstep(.0265,.0245,md);n=mix(n,vec3(.88,.90,.90)*(.84+.22*fm(q*60.)),k*smoothstep(.1,.8,uNoc)*(1.-uMrak*.8));}
-if(uZare>.01){float a=atan(d.x,-d.z);vec3 z=vec3(0.);for(int i=0;i<3;i++){float f=float(i);float dr=.30+f*.13+(sm(vec2(a*2.1+f*9.,uCas*.035+f))-.5)*.34;float y=e-dr;float zv=sm(vec2(a*7.+f*5.+uCas*.05,uCas*.08));float sl=.6+.4*sm(vec2(a*60.+uCas*.25,f+uCas*.1));float k=smoothstep(-.025,.02,y)*exp(-max(y,0.)*(5.5+f))*zv*sl;z+=mix(vec3(.16,.80,.52),vec3(.46,.28,.66),smoothstep(.02,.34,y))*k;}n+=z*uZare*.85;}
-if(e>.004){vec2 p=d.xz/(d.y+.2)*.8+vec2(uCas*.005,uCas*.002);float f=fm(p*1.3+(vec2(sm(p*1.7+4.),sm(p*1.7+19.))-.5)*.75),g=mix(.52,.22,uMrak),h=smoothstep(g,g+.30,f)*smoothstep(.004,.14,e);vec3 sv=mix(mh*1.05,uObz,.4)*mix(1.,.8,uMrak);n=mix(n,sv,h*mix(.55,.72,uMrak)*mix(1.,.6,uNoc));float pr=fm(vec2(atan(d.x,d.z)*2.2,d.y*15.+uCas*.004));n=mix(n,mh*1.04,smoothstep(.45,.72,pr)*.38*smoothstep(.5,.05,e));}
+if(uZare>.01){float a=atan(d.x,-d.z);vec3 z=vec3(0.);for(int i=0;i<3;i++){float f=float(i);float dr=.30+f*.13+(sm(vec2(a*2.1+f*9.,uCas*.035+f))-.5)*.34;float y=e-dr;float zv=sm(vec2(a*7.+f*5.+uCas*.05,uCas*.08));float sl=.6+.4*sm(vec2(a*60.+uCas*.25,f+uCas*.1));float k=smoothstep(-.025,.02,y)*exp(-max(y,0.)*(5.5+f))*zv*sl;z+=mix(vec3(.16,.80,.52),vec3(.46,.28,.66),smoothstep(.02,.34,y))*k;}n+=z*uZare*.85*smoothstep(3.14,2.5,abs(a));}
+if(e>.004){vec2 p=d.xz/(d.y+.2)*.8+vec2(uCas*.005,uCas*.002);float f=fm(p*1.3+(vec2(sm(p*1.7+4.),sm(p*1.7+19.))-.5)*.75),g=mix(.52,.22,uMrak),h=smoothstep(g,g+.30,f)*smoothstep(.004,.14,e);vec3 sv=mix(mh*1.05,uObz,.4)*mix(1.,.8,uMrak);n=mix(n,sv,h*mix(.55,.72,uMrak)*mix(1.,.6,uNoc));vec2 kr=normalize(d.xz+1e-5);float pr=fm(vec2(kr.x*2.4+kr.y*1.5,d.y*15.+kr.y*1.2+uCas*.004));n=mix(n,mh*1.04,smoothstep(.45,.72,pr)*.38*smoothstep(.5,.05,e));}
 n=mix(n,mh,smoothstep(.05,-.03,d.y));n=hory(n,d,mh);n+=uBlesk;n*=1.-uPok2.z*.96;gl_FragColor=vec4(n,1.);}` });
 /** Závěr: měkká záře kolem světel, sjednocení tónů a jemné ztmavení rohů. */
 export const zaverMat = () => new T.ShaderMaterial({ uniforms: { tC: u(null), uR: u(new T.Vector2()), uCas: u(0), uBlesk: u(0), uNoc: u(0), uZare: u(0) }, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 vU;uniform sampler2D tC;uniform vec2 uR;uniform float uCas,uBlesk,uNoc,uZare;

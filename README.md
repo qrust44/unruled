@@ -4,7 +4,7 @@ Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lo
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.3.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.4.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -44,7 +44,10 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/dila.js` | okna s malými hrami k předchozím souborům |
 | `js/kresba.js` | kreslení světa (three.js): krajina, mlha, světlo podle hodiny, kamera, počasí |
 | `js/latky.js` | shadery: země, voda, obloha, hory, oheň, mlha a závěrečný obraz |
-| `js/telo.js`, `js/priroda.js` | postavy a zvířata z kostí; stromy, tráva a kameny |
+| `js/hlina.js` | modelování z hladkých objemů: slévání tvarů, povrch, stínění v záhybech, vazba na kosti |
+| `js/pevne.js` | co je pevné: otisky tvarů pro kroky hráče, políčka pro cesty obyvatel, rozmístění balvanů |
+| `js/telo.js`, `js/zver.js` | postavy (tělo, oblečení, hlava, pohyby); zvířata |
+| `js/priroda.js` | stromy, tráva a kameny |
 | `js/podoba.js` | podobizny, obrázky věcí a mlžné pozadí tvorby postavy |
 | `js/sceny.js`, `js/nastroje.js` | činnosti předvedené ve světě (šplhání, rituály); nástroje v ruce a skener |
 | `js/pokoje.js`, `js/veci.js` | vnitřky domů, nábytek a truhly; věci v inventáři a na liště |
@@ -59,7 +62,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/pribylo.cjs` (zvířata, dílny, jeskyně, loď, slavnosti, záhady a dědictví, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
+`npm test` zkontroluje stránku, texty, příběhy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/prekazky.cjs` (do každé věci se dojde ze všech stran, nesmí se jí projít ani v ní uvíznout, díly 0 až 2), `test/pribylo.cjs` (zvířata, dílny, jeskyně, loď, slavnosti, záhady a dědictví, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE`), případně `facts` ve `version.json`, a spustit `npm test`.

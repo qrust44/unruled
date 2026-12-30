@@ -42,3 +42,4 @@ jobs:
           node test/offline.cjs
           node test/poskozene.cjs 1 30
           node test/telefon.cjs
+          for i in 0 1 2; do node test/prekazky.cjs $i; done

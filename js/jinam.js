@@ -36,7 +36,7 @@ DALSI.ostruvek = vyber(ostruvek, (Q) => Q.fr.length > 1400 && Q.mista.length && 
 export const Wj = (s) => s.jinde ? krajina(s.jinde.seed, s.jinde.n, s.jinde.typ) : W(s);
 /** Zápisník kraje, kde hráč je: co je odkryté, pokácené a otevřené. */
 export const kde = (s) => s.jinde ? s.svety[s.jinde.k] : s;
-const NIC = () => false; NIC.cesta = NIC.nohy = NIC.dlazba = NIC; NIC.most = [];
+const NIC = () => false; NIC.cesta = NIC.pevne = NIC.nohy = NIC.dlazba = NIC; NIC.most = [];
 export const blokJ = (s) => s.jinde ? NIC : blok(s);
 const zapis = (s, k, n) => (s.svety[k] ||= { n, objev: '0'.repeat((n / 4) ** 2), kacene: {}, skryse: {}, sebr: {} });
 function presun(s, J, x, z) { const j = ja(s); stop(j); j.vDome = 0; j.uvnitr = false; j.spi = 0; j.kam = null; j.jede = 0; j.plav = 0; for (const p of s.lide) if (p.jdeS === j.id) { p.jdeS = 0; stop(p); } s.znacka = null; s.hovor = null; s.jinde = J; j.x = j.px = +x.toFixed(2); j.z = j.pz = +z.toFixed(2); if (J) odkryj(kde(s), j.x, j.z, J.typ === 'podzemi' ? 15 : 36); }
