@@ -4,7 +4,7 @@ Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lo
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.5.1, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.6.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -14,7 +14,8 @@ Hra nic neobhajuje a nemá skóre.
 | Shift, mezerník | běh, skok (berou dech) |
 | E | to, co je napsané nad věcí před postavou; podržením všechny možnosti |
 | 1 až 9 | věc z lišty: jíst, svítit, házet kameny, pracovat s nástrojem |
-| I, C, B, M, J, L | inventář, výroba, stavění, mapa, kronika, lidé |
+| dvakrát rychle směr chůze, klávesa vlevo od 1 | úskok (chvíli žádná rána netrefí) |
+| I, C, B, M, K, L, J | inventář, výroba, stavění, mapa, talenty, lidé, kronika |
 | Q, R, V, kolečko | otočit pohled, shora, přiblížit |
 | P, čárka, tečka | zastavit čas, rychlost |
 | Esc | zavřít, nabídka |

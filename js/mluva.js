@@ -2,16 +2,18 @@
 import { kdo, ja, dosp, vz, zmen, pam, vzpom, vyb, sance, mezi, dej, saga, oznam, den, DEN, hod, dal, dohoda, DOHODY, omez, zraneni, spolu, rozchod, narozeni, OSY, stop, jdi, zadej, rnd, STROP } from './sim.js';
 import { nabidniMisto, od } from './pribehy.js';
 import { dopisOd, dopisPro, vezmiDopis, dejDopis } from './zivot.js';
+import { maProsbu, nabidni, prijmi, odmitni, ukolOd, vzkazPro, hotovU, odevzdej, popisU, umiT } from './rpg.js';
 import { viZahadu, promluvZ } from './zahady.js';
 const nal = (p, n) => { p.nalada = omez(p.nalada + n, 0, 100); }, hlavni = (p) => OSY.reduce((a, k) => Math.abs(p.o[k]) > Math.abs(p.o[a]) ? k : a, 'dobro'), pribuz = (a, b) => a.rodice.includes(b.id) || b.rodice.includes(a.id) || a.rodice.some((q) => b.rodice.includes(q));
 export const vztah = (s, p) => { const j = ja(s), v = vz(p, j?.id); if (p.par && p.par === s.hrac) return 'par'; if (j && pribuz(p, j)) return 'rodina'; if (v.zn < 6 && Math.abs(v.n) < 12) return 'nezna'; return v.n > 60 ? 'blizky' : v.n > 28 ? 'pritel' : v.n > 8 ? 'dobry' : v.n > -10 ? 'znamy' : v.n > -35 ? 'chladny' : v.n > -65 ? 'zly' : 'nepritel'; }, nalada = (p) => p.zdravi < 45 ? 'nemoc' : p.hlad > 72 ? 'hlad' : p.sila < 22 ? 'unava' : p.nalada > 72 ? 'radost' : p.nalada > 42 ? 'klid' : p.nalada > 22 ? 'smutek' : 'zle';
 /** Otevře rozhovor. Vrátí false, když to teď nejde. */
 export function zacni(s, id) { const p = kdo(s, id), j = ja(s); if (!p || !j || p === j || p.pryc) return false; const v = vz(p, j.id), n = v.n; let k = 'zdar_'; const q = s.pribehy.find((x) => x.ceka && od(x) === id); if (vzpom(p, 'krad', j.id)?.t > s.t - 4 * DEN) k += 'krad'; else if (vzpom(p, 'uderil', j.id)?.t > s.t - 6 * DEN) k += 'rana'; else if (vzpom(p, 'pomoc', j.id)?.t > s.t - 3 * DEN) k += 'pomoc'; else k += { nezna: 'nezna', par: 'par', rodina: 'dobry', blizky: 'blizky', pritel: 'dobry', dobry: 'dobry', znamy: 'znamy', chladny: 'chladny', zly: 'zly', nepritel: 'zly' }[vztah(s, p)]; if (!dosp(p) && n > -10) k = 'zdar_dite'; s.hovor = { id, tr: Math.round(omez(3 + n / 30 + v.zn / 40 + p.o.dobro, 1, 6)), rep: { k, a: [p.jm] }, pr: q ? s.pribehy.indexOf(q) : -1, od: s.t, rek: 0, uz: [] }; if (p.poza !== 'sed') p.kam = [j.x, j.z]; j.kam = [p.x, p.z]; zmen(p, j, 0, .5); s.kroky.hovor = 1; return true; }
 export const pribehTady = (s) => { const h = s.hovor; return h ? s.pribehy.find((x) => x.ceka && od(x) === h.id) || null : null; };
-export function konec(s) { s.hovor = null; }
+export function konec(s) { s.hovor = null; if (s.rpg) s.rpg.nab = null; }
 /** Skupiny voleb: povídat, dělat spolu, dát a vzít, vážně. m = proč to teď nejde. */
 export function volby(s) {
   const h = s.hovor; if (!h) return []; const p = kdo(s, h.id), j = ja(s); if (!p || !j) return []; const v = vz(p, j.id), n = v.n, A = dosp(p) && dosp(j), out = [], d = (sk, k, ok = true, m = '') => out.push({ sk, k, ok, m }), uz = (k) => !h.uz.includes(k);
+  const U = ukolOd(s, p.id), nab = s.rpg.nab?.od === p.id; if (nab) { d('rec', 'ukolJo'); d('rec', 'ukolNe'); return out; } if (U && hotovU(s, U)) d('rec', 'ukolHot'); if (vzkazPro(s, p.id)) d('rec', 'vzkaz'); if (maProsbu(s, p)) d('rec', 'prace'); if (A && n > -30) d('dar', 'smena');
   if (viZahadu(s, p.id)) d('rec', 'zahada', uz('zahada')); if (dopisOd(s, p.id)) d('spolu', 'vezmiD'); if (dopisPro(s, p.id)) d('dar', 'dejD'); if (h.tr > 0) { d('rec', 'jak', uz('jak')); d('rec', 'osobe', uz('osobe')); d('rec', 'lide', uz('lide') && s.lide.length > 2); d('rec', 'kraj', uz('kraj')); d('rec', 'vtip', uz('vtip')); if (v.zn > 12) d('rec', 'sen', uz('sen')); }
   if (h.tr > 0) { d('spolu', 'jdi', !p.jdeS && uz('jdi') && p.vek >= 10); if (p.jdeS === j.id) d('spolu', 'domu'); d('spolu', 'jist', j.ma.jidlo > 0 && uz('jist'), 'jidlo'); d('spolu', 'pomoc', [...s.domy, ...s.stavby].some((b) => b.hot < 1) && uz('pomoc'), 'stavba'); if (j.nes === 'pistala') d('spolu', 'hudba', uz('hudba')); if (!dosp(p)) d('spolu', 'hra', uz('hra')); }
   d('dar', 'dejJidlo', j.ma.jidlo > 0, 'jidlo'); d('dar', 'dejDrevo', j.ma.drevo > 1, 'drevo'); if (j.ma.vlna >= 1) d('dar', 'dejVlna'); if (j.ma.darek >= 1) d('dar', 'dejDarek', uz('dejDarek')); if (j.ma.pokrm >= 1) d('dar', 'dejPokrm', uz('dejPokrm')); if (h.tr > 0) { d('dar', 'prosJidlo', uz('prosJidlo')); d('dar', 'prosDrevo', uz('prosDrevo')); }
@@ -20,9 +22,14 @@ export function volby(s) {
 const R = (k, a = []) => ({ k, a: a.map((x) => typeof x === 'string' ? x : x.jm) });
 /** Řekne k. Vrátí { rep, n } – odpověď a o kolik se změnilo, co si o tobě myslí. */
 export function rekni(s, k, kv = -1) {
-  const h = s.hovor, p = h && kdo(s, h.id), j = ja(s); if (!p || !j || !volby(s).some((q) => q.k === k && q.ok)) return null; const v0 = vz(p, j.id).n, o = p.o, n = v0, Z = (d, zn = 3) => zmen(p, j, d, zn), S = (x) => { zmen(j, p, x, 2); }; h.uz.push(k); h.rek++; let r = null;
+  const h = s.hovor, p = h && kdo(s, h.id), j = ja(s); if (!p || !j || !volby(s).some((q) => q.k === k && q.ok)) return null; const v0 = vz(p, j.id).n, o = p.o, n = v0, Z = (d, zn = 3) => zmen(p, j, d > 0 && umiT(j, 'vlidny') ? d * 1.34 : d, zn), S = (x) => { zmen(j, p, x, 2); }; h.uz.push(k); h.rek++; let r = null;
   if (['jak', 'osobe', 'lide', 'kraj', 'vtip', 'sen', 'jdi', 'jist', 'pomoc', 'hudba', 'hra', 'prosJidlo', 'prosDrevo', 'chvala', 'omluva', 'smir', 'blizko', 'mazlit', 'bydlet', 'dite', 'urazka', 'hrozba'].includes(k)) h.tr--;
-  if (k === 'jak') { Z(1.5 + o.dobro, 4); r = R('jak_' + nalada(p), [p]); }
+  if (k === 'prace') { const u = nabidni(s, p); r = u ? R(...popisU(s, u)) : R('praceNe', [p]); }
+  else if (k === 'ukolJo') { prijmi(s); Z(2, 2); r = R('ukolJoR', [p]); }
+  else if (k === 'ukolNe') { odmitni(s); r = R('ukolNeR', [p]); }
+  else if (k === 'ukolHot') { odevzdej(s, ukolOd(s, p.id)); r = R('ukolHotR', [p]); }
+  else if (k === 'vzkaz') { vzkazPro(s, p.id).mam = 1; Z(3, 4); r = R('vzkazR', [p]); }
+  else if (k === 'jak') { Z(1.5 + o.dobro, 4); r = R('jak_' + nalada(p), [p]); }
   else if (k === 'osobe') { const zb = [...OSY, 'odkud'].filter((x) => !p.znam.includes(x)), x = zb.length ? vyb(s, zb) : hlavni(p); if (!p.znam.includes(x)) p.znam.push(x); Z(2 + o.zved, 6); r = x === 'odkud' ? R('odkud_' + p.odkud, [p]) : R(`o_${x}_${p.o[x] >= 0 ? 1 : 0}`, [p]); }
   else if (k === 'lide') { const V = s.lide.filter((q) => q !== p && q !== j && (p.vzt[q.id]?.zn || 0) > 1).sort((a, b) => Math.abs(vz(p, b.id).n) - Math.abs(vz(p, a.id).n)).slice(0, 4); if (!V.length) r = R('l_nikdo', [p]); else { const q = vyb(s, V), w = vz(p, q.id).n; r = p.par === q.id ? R('l_par', [p, q]) : R(w > 45 ? 'l_rad' : w > 12 ? 'l_dobry' : w > -12 ? 'l_nic' : w > -45 ? 'l_nerad' : 'l_zly', [p, q]); if (vzpom(p, 'krad', q.id)) r = R('l_krad', [p, q]); } Z(1.5, 4); }
   else if (k === 'kraj') { const m = nabidniMisto(s, p); Z(1.5 + o.zved * 2, 4); r = m ? R('tip_' + m.k, [p, '@smer_' + s.tip.sm]) : R('kraj_vse', [p]); }

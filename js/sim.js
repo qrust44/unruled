@@ -10,7 +10,8 @@ import { zvirataMinuta, zvirataDen, opravZvirata } from './zvirata.js';
 import { uvar, snezJidlo, ulov, ucinek } from './remesla.js';
 import { zivotMinuta, zivotDen, opravZivot, zavodnik, slavnostTed, pamatuj, zdedi, opraveno, odhazeno } from './zivot.js';
 import { zahadyDen, opravZahady } from './zahady.js';
-import { pripravN, rezim, zverMinuta, teploMinuta, utokMinuta, vchodyKrok } from './nastroje.js';
+import { rpgMinuta, nosi, umiT } from './rpg.js';
+import { pripravN, ZVER, rezim, zverMinuta, teploMinuta, utokMinuta, vchodyKrok } from './nastroje.js';
 export const DEN = 1440, ROK = 12, VERZE = 2, STROP = 16;
 export const rnd = (s) => { s.rng = s.rng + 0x6D2B79F5 | 0; let t = Math.imul(s.rng ^ s.rng >>> 15, 1 | s.rng); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const mezi = (s, a, b) => a + rnd(s) * (b - a), vyb = (s, A) => A[Math.floor(rnd(s) * A.length)], sance = (s, p) => rnd(s) < p, omez = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -124,7 +125,7 @@ function pracuj(s, p, u) {
 }
 function hotovo(s, p, b) { if (b.typ) { const M = kdo(s, b.pro); if (M && b.typ) { const st = najdiB(s, M.dum); if (st && M.id === s.hrac && st.pro === M.id) zbourej(s, st.id); if (st) st.obyv = Math.max(0, st.obyv - 1); M.dum = b.id; b.obyv = 1; if (M.par) { const q = kdo(s, M.par); if (q && q.dum !== b.id && (q.id !== s.hrac)) { const od = najdiB(s, q.dum); if (od) od.obyv = Math.max(0, od.obyv - 1); q.dum = b.id; b.obyv++; } } oznam(s, 'dumHotov', [M], M.id === s.hrac ? 'hrac' : 'stavba'); if (M.id === s.hrac) s.kroky.dum = 1; } } else { oznam(s, 'hot_' + b.k, [], 'stavba'); if (b.k === 'ohrada' && !s.ovce.length) for (let i = 0; i < 4; i++) s.ovce.push({ x: b.x, z: b.z, r: 1.8, m: 1 }); if (b.k === 'most') s.zm++; } for (const q of s.lide) if (dal(q, b) < 12) pocit(q, 5); }
 /** Byliny: trochu zdraví, když je co léčit. */
-export function vezmiByliny(s, p) { if (!(p.ma.byliny >= 1) || p.zdravi > 96) return false; p.ma.byliny--; p.zdravi = Math.min(100, p.zdravi + 9); return true; }
+export function vezmiByliny(s, p) { if (!(p.ma.byliny >= 1) || p.zdravi > 96) return false; p.ma.byliny--; p.zdravi = Math.min(100, p.zdravi + (umiT(p, 'lecitel') ? 18 : 9)); return true; }
 export function najez(s, p, k = '') { if (p.ma.ryba >= 1 && (k === 'ryba' || !k && !(p.ma.jidlo > 0) && !(p.ma.pokrm > 0)) || k === 'houby' && p.ma.houby >= 1 || k === 'med' && p.ma.med >= 1 || k === 'maso' && p.ma.maso >= 1) { const q = k || 'ryba'; p.ma[q]--; if (q === 'maso') p.zdravi = Math.max(5, p.zdravi - 2); p.hlad = Math.max(0, p.hlad - (q === 'ryba' ? 26 : 18)); pocit(p, q === 'med' ? 6 : -1); return true; } if (p.ma.pokrm > 0 && (k === 'pokrm' || !k && !(p.ma.jidlo > 0))) { p.ma.pokrm--; if (p.id === s.hrac) snezJidlo(s, p, p.chut || ''); p.hlad = Math.max(0, p.hlad - 66); p.sila = Math.min(100, p.sila + 12); p.zdravi = Math.min(100, p.zdravi + 4); pocit(p, 5); return true; } const o = p.ma.jidlo > 0 ? p.ma : s.sklad.jidlo > 0 && dal(p, s.ohen) < 12 ? s.sklad : null; if (!o) return false; o.jidlo--; p.hlad = Math.max(0, p.hlad - 48); pocit(p, 2); return true; }
 function kradez(s, p, id) { const c = kdo(s, id); if (!c) return; const zr = p.id === s.hrac, n = Math.min(3, c.ma.jidlo), k = n ? 'jidlo' : 'drevo', m = n || Math.min(3, c.ma.drevo); c.ma[k] -= m; dej(p, k, m); if (zr) hlas(s, m ? 'ukradeno' : 'nicTu', [c], 'zle'); if (!m) return; const vidi = s.lide.filter((q) => q !== p && !q.pryc && dal(q, p) < 11 && (!q.uvnitr || q.dum === c.dum)); if (vidi.length || sance(s, .25)) { zmen(c, p, -28, 4); pam(s, c, 'krad', p.id); for (const q of vidi) if (q !== c) { zmen(q, p, dohoda(s, 'moje', q) ? -14 : -7, 2); pam(s, q, 'videlKrad', p.id); } saga(s, 'kradez', [p, c], 'zle'); if (zr) hlas(s, 'videliTe', [c], 'zle'); } else { pam(s, c, 'chybi', 0); saga(s, 'zmizelo', [c], 'zle'); } }
 export { kradez };
@@ -205,12 +206,12 @@ export function krok(s) {
     if (!zr) rozhodni(s, p); }
   // výjevy vznikají z toho, že jsou lidé spolu
   if (s.t % 15 === 0 && s.sceny.length < (s.lide.length > 9 ? 2 : 1) && h > 6.5 && h < 22.5) { const V = s.lide.filter((p) => !p.uvnitr && !p.pryc && !p.jdeS && p.id !== s.hrac && !p.cesta.length && (!p.ukol || ['sedet', 'navsteva', 'prochazka'].includes(p.ukol.k)) && s.hovor?.id !== p.id); if (V.length > 1 && !s.zavod && sance(s, .4)) { const a = vyb(s, V), b = V.filter((q) => q !== a && dal(a, q) < 5).sort((x, z) => dal(a, x) - dal(a, z))[0]; if (b) scena(s, a, b); } }
-  if (ja(s)) { zvirataMinuta(s); zivotMinuta(s); } if (ja(s)) { zverMinuta(s); teploMinuta(s); }
+  if (ja(s)) { zvirataMinuta(s); zivotMinuta(s); } if (ja(s)) { zverMinuta(s); teploMinuta(s); rpgMinuta(s, ZVER); }
 }
 /** Stojí hráč v hořícím ohni? */
 export const vOhni = (s, p) => !s.jinde && !p.vDome && !p.uvnitr && !p.mostek && (s.ohen.hori && Math.hypot(p.x - s.ohen.x, p.z - s.ohen.z) < .85 || s.stavby.some((b) => b.k === 'ohniste' && b.hot >= 1 && Math.hypot(p.x - b.x, p.z - b.z) < .75));
 /** Po každém kroku hráče: odkrývání krajiny a nálezy. */
-export function poKroku(s, p, hned) { if (hned || s.t % 4 === 0) { const o = kde(s), w = Wj(s), pod = s.jinde?.typ === 'podzemi'; if (odkryj(o, p.x, p.z, pod ? 11 : 34 + Math.max(0, vyska(w, p.x, p.z) - 3) * 2) && !s.jinde && !s.kroky.svet && Math.hypot(p.x - s.ohen.x, p.z - s.ohen.z) > 26) s.kroky.svet = 1; for (const m of w.mista) if (!s.nalez[m.k] && Math.hypot(m.x - p.x, m.z - p.z) < 14) { s.nalez[m.k] = { t: s.t, h: 0 }; oznam(s, 'nal_' + m.k, [], 'objev'); s.kroky.misto = 1; } vchodyKrok(s, p); } }
+export function poKroku(s, p, hned) { if (hned || s.t % 4 === 0) { const o = kde(s), w = Wj(s), pod = s.jinde?.typ === 'podzemi'; if (odkryj(o, p.x, p.z, pod ? 11 : 34 + (nosi(s, p, 'cocka') ? 16 : 0) + Math.max(0, vyska(w, p.x, p.z) - 3) * 2) && !s.jinde && !s.kroky.svet && Math.hypot(p.x - s.ohen.x, p.z - s.ohen.z) > 26) s.kroky.svet = 1; for (const m of w.mista) if (!s.nalez[m.k] && Math.hypot(m.x - p.x, m.z - p.z) < 14) { s.nalez[m.k] = { t: s.t, h: 0 }; oznam(s, 'nal_' + m.k, [], 'objev'); s.kroky.misto = 1; } vchodyKrok(s, p); } }
 /** Směr od hráče: osm světových stran. */
 export const smer = (a, b) => ['v', 'jv', 'j', 'jz', 'z', 'sz', 's', 'sv'][(Math.round(Math.atan2(b.z - a.z, b.x - a.x) / (Math.PI / 4)) + 8) % 8];
 /* ---------- uložení ---------- */

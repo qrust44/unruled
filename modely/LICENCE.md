@@ -10,8 +10,10 @@ Domy, místa, věci, rostliny, kameny a lidé jsou složené z volných modelů 
 |---|---|---|
 | Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Space Kit (dome), Modular Character Outfits - Fantasy, Universal Base Characters | Quaternius | https://quaternius.com |
 | Bone, Mushroom, Large Bone, Rock, Rocks, Rock Large, Bags, Bag, Big Crystal, Crystal, Modular Ruins Pack | Quaternius | https://poly.pizza/u/Quaternius |
-| Ribcage, Skull, Medieval Hexagon Pack (target) | Kay Lousberg (KayKit) | https://kaylousberg.com |
-| Hats / Clothing / Props (cap, beret, straw hat) | Teh_Bucket | https://opengameart.org/content/hats-clothing-props |
+| Ribcage, Skull, Medieval Hexagon Pack (target), RPG Tools Bits, Fantasy Weapons Bits, Halloween Bits, Resource Bits, Character Pack Adventures | Kay Lousberg (KayKit) | https://kaylousberg.com |
+| Robot, Sci-Fi Essentials (eye drone), Modular Sci-Fi (platform, light) | Quaternius | https://quaternius.com |
+| Furniture Kit (TV), Space Kit (glass), Nature Kit (statue head) | Kenney | https://kenney.nl |
+| Hats / Clothing / Props (cap, beret, straw hat, antlers) | Teh_Bucket | https://opengameart.org/content/hats-clothing-props |
 | Knitted and woven fabric on the hats | João Paulo | https://3dtextures.me |
 | Thatched roof and moss surfaces | ambientCG | https://ambientcg.com |
 | Wooden Axe | Ulan Cabanilla | https://polyhaven.com/a/wooden_axe |

@@ -23,6 +23,9 @@ def P(k,x=0,z=0,y=0,ry=0,cil=400,**q):
     if kl not in _L: g=nasad(n(k)); _L[kl]=svar(zjednodus(g,min(1,cil/len(g.I)))).barva('#b9b8b0' if k[:4]=='Rock' else '#ffffff')
     return nasad(_L[kl].kopie(),x,y,z,ry=ry,**q)
 def Tn(k,x=0,z=0,y=0,ry=0,cil=500,**q): return nasad(T(k,cil),x,y,z,ry=ry,**q)
+SH=VZ+'/shl/assets/'; GQ=VZ+'/gql/assets/kaykit/'
+def gt(k): return nacti(GQ+'rpg-tools-bits-1.0/Assets/gltf/'+k+'.gltf')
+def gem(k,c): g=nasad(nacti(GQ+'resource-bits-1.0/Assets/gltf/'+k+'.gltf').t(rx=62)); a,b=g.rozmer(); g=normaly2(g).na('plaster',.5,c=c); h=(g.P[:,1:2]-a[1])/(b[1]-a[1]); g.C*=(.55+.7*h).astype(np.float32); return g.priz(4)
 SKALA=['Rock_Medium_1','Rock_Medium_2','Rock_Medium_3','Rock_Medium_4','Rock_Big_1','Rock_Big_2']
 def kruhk(R,vel,h,s=1,c='#c9c6bd',od=0,do=2*math.pi,m=None): m=m or max(6,int(R*(do-od)/vel/.8)); return kamzed([(R*math.cos(a),R*math.sin(a)) for a in np.linspace(od,do,m)],h,s,vel,c)
 def lan(b,t=.05,c='#c9b48c',pr=.0,m=6):
@@ -181,7 +184,9 @@ def sloupy(s):
     for i,(x,z,h) in enumerate(X): g=T('props/rock_pillar_faceted',150); L.append(nasad(g,x,-.2,z,ry=i*60,m=[.26,(h+.2)/9.5,.26]).barva(np.array(hexc('#8d9293'))*(.75+r.rand()*.4)))
     return spoj(L+[kruhk(3.4,.5,.3,s,'#8f9494')])
 @r_
-def obr(s): return spoj([P('Rock_Big_1',0,0,-.2,ry=40,m=[.50,.62,.42],cil=900),P('Rock_Medium_1',-.9,.1,-.2,ry=20,m=[.55,1.0,.55]),P('Rock_Medium_4',.95,0,-.2,ry=80,m=[.5,1.0,.55]),P('Rock_Medium_2',-1.05,.1,1.35,ry=70,m=[.42,.62,.44]),P('Rock_Medium_3',1.1,.05,1.25,ry=10,m=[.42,.60,.46]),P('Rock_Medium_1',0,.12,2.55,ry=150,vys=1.5,cil=340),P('Rock_Medium_4',0,.42,2.75,ry=90,m=[.14,.2,.28]),Tn('props/moss_bank_a',-.9,0,1.95,m=.8),Tn('props/moss_bank_b',0,-.1,3.95,m=.7),trsy(lambda a,b:(math.cos(a*6)*1.2,0,math.sin(a*6)*1.1),7,s)]).barva('#b7b8b0')
+def obr(s):
+    h=skalni(nasad(nacti(SH+'nature/k-nature-statue-head.glb'),0,-.55,0,ry=180,vys=4.6),'#a9aaa3')
+    return spoj([h,P('Rock_Medium_1',-2.1,-.1,-.45,ry=20,m=[.8,.72,.7]),P('Rock_Medium_4',2.15,-.1,-.4,ry=80,m=[.7,.8,.75]),P('Rock_Medium_2',-1.35,1.7,-.2,ry=70,m=[.4,.3,.4]),P('Rock_Medium_3',1.5,1.6,-.25,ry=10,m=[.42,.34,.4]),Tn('props/moss_bank_a',-1.5,.2,0,m=1.0),trsy(lambda a,b:(math.cos(a*6)*1.9,0,math.sin(a*6)*1.5),12,s)])
 @r_
 def opusteny(s):
     L=[]; r=nah(s)
@@ -342,7 +347,7 @@ def kladivo_(): return spoj([kmen([0,0,0],[0,.8,0],.07,'#c9b49c'),nasad(v('Prop_
 def luk_(): return spoj([lan([[0,0,0],[0,1.3,0]],.012,'#d8d0bc',m=1)]+[kmen([.24*math.sin(a/8*math.pi),1.3*a/8,0],[.24*math.sin((a+1)/8*math.pi),1.3*(a+1)/8,0],.045-.002*abs(a-3.5),'#b98f6c') for a in range(8)])
 def sipy_(p=5): r=nah(3); return spoj([x for i in range(p) for x in (kmen([(i-p/2)*.09,0,(i%2)*.05],[(i-p/2)*.09+.02,.95,(i%2)*.05],.018,'#d8c4a4'),plocha(([(i-p/2)*.09-.03,.95,(i%2)*.05],[(i-p/2)*.09+.06,.95,(i%2)*.05],[(i-p/2)*.09+.06,.80,(i%2)*.05],[(i-p/2)*.09-.03,.80,(i%2)*.05]),'#b86a55','plaster',1,1))])
 def ostep_(): return spoj([kmen([0,0,0],[0,1.5,0],.05,'#c9b49c'),krys('#c3c8ca',1,.32,1,.1).t(0,1.46,0,m=[.6,1,.35]).na('plaster',.5,c='#b9bec0')])
-def prut_(): return spoj([kmen([0,0,0],[.35,1.9,0],.035,'#c9b49c'),lan([[.35,1.9,0],[.75,.55,0]],.01,'#d8d0bc',m=2),ryba(.42,'#8fa9b0').t(rz=90).t(.76,.36,0)])
+def prut_(): g=zjednodus(gt('fishing_rod'),.32); return nasad(g).barva('#cfc6ba')
 def jabl(g):
     g=g.kopie(); q=g.L==8; r=np.sin(np.floor(g.P[:,0]*9)*7.1+np.floor(g.P[:,2]*9)*3.3)>.35; g.C[q]=np.where(r[q][:,None],hexc('#a9a04c'),hexc('#b0432e')); return g
 def skener_(): return spoj([Tn('props/lantern',0,0,vys=.7,cil=300),krys('#5fb8c4',2,.24,1,.05).priz(4).t(0,.75,0)])
@@ -365,13 +370,13 @@ IK={
 'v_hul':lambda s:Zk(kmen([-.35,0,0],[.25,1.9,0],.09,'#b99f86'),D('Rope_1',.05,0,1.05,m=.12,cil=120)),
 'v_boty':lambda s:vz(boty_(),1.15,ry=35).barva('#c0a088'),'v_batoh':lambda s:Zk(Tn('props/satchel',0,0,vys=1.3,cil=800)),
 'v_sit':lambda s:Zk(*[lan([[-.9,1.55-i*.24,0],[.9,1.55-i*.24,0]],.025,pr=.12) for i in range(6)],*[lan([[-.9+i*.3,1.55,0],[-.9+i*.3,.25,0]],.025,m=2) for i in range(7)],tram([-1,1.6,0],[1,1.6,0],.08)),
-'v_lucerna':lambda s:Tn('props/lantern',0,0,vys=1.8,cil=700),'v_macky':lambda s:Zk(D('Chain_Coil',0,0,sir=1.4,cil=700)),'v_lano':lambda s:Zk(D('Rope_1',0,0,sir=1.7,cil=600)),
+'v_lucerna':lambda s:Tn('props/lantern',0,0,vys=1.8,cil=700),'v_macky':lambda s:Zk(D('Chain_Coil',0,0,sir=1.4,cil=700)),'v_lano':lambda s:nasad(zjednodus(gt('rope_bundle_A'),.7),sir=1.9).t(rx=-55).t(0,.55,0),
 'v_plast':lambda s:Zk(D('Peg_Rack',0,-.1,1.55,m=.8,cil=250),plocha(([-.42,1.6,0],[.42,1.6,0],[.85,.1,.1],[-.85,.1,.1],lambda u,w1:np.array([0,0,.16*math.sin(u*14)*w1+.1*math.sin(u*3.14)])),'#7f6a5c','plaster',14,6)),
 'v_lopata':lambda s:vz(lopata_(),1.9).t(rx=0).t(rz=-16),'v_mech':lambda s:Zk(D('Workbench',m=.0001) if False else kopec(.6,.5,'plaster','#8f6a50',1,4,12,2.4),tram([-.4,.45,-.3],[.6,1.3,0],.07),kmen([.5,.2,0],[1.0,.12,0],.09)),
 'v_ryba':lambda s:ryba(1.7,'#93a9ae').t(0,.6,0,rz=-10),'v_houby':lambda s:Zk(P('Mushroom_Common',0,0,vys=1.2,cil=500),P('Mushroom_RedCap',.6,.3,vys=.7,cil=400)),
 'v_med':lambda s:Zk(D('Pot_1',0,0,vys=1.0,cil=400),kotouc(.36,'#d89a34',.9,n_=12,f=0),D('Table_Spoon',.1,0,.7,m=3,cil=120).t(0,0,0)),
 'v_hlina':lambda s:Zk(kopec(.75,.8,'rocks','#b98468',2,4,12,2.2),P('Rock_Medium_3',.55,.35,sir=.6).natri('#b47e62')),
-'v_louc':lambda s:Zk(kmen([-.1,0,0],[.2,1.7,0],.10),kopec(.13,.45,'plaster','#f0a040',1,3,8,1.2).priz(4).t(.22,1.7,0)),
+'v_louc':lambda s:Zk(vz(gt('torch'),1.75).barva('#c8bcae'),kopec(.13,.45,'plaster','#f0a040',1,3,8,1.2).priz(4).t(0,1.68,0)).t(rz=-12),
 'v_darek':lambda s:Zk(D('Crate_Wooden',0,0,vys=.85,cil=400),tram([-.5,.88,0],[.5,.88,0],.10,'#c26a55').na('plaster',.5,c='#b0604e'),tram([0,.88,-.5],[0,.88,.5],.10,'#c26a55').na('plaster',.5,c='#b0604e'),kopec(.2,.2,'plaster','#b0604e',1,3,8).t(0,.9,0)),
 'v_podkovy':lambda s:Zk(*[kmen([x+.42*math.cos(a),.62+.5*math.sin(a),z],[x+.42*math.cos(a+.45),.62+.5*math.sin(a+.45),z],.11).na('plaster',.5,c='#848b90') for x,z in ((-.15,0),(.25,.12)) for a in np.linspace(-.9,3.6,11)]),
 'v_hacky':lambda s:Zk(*[kmen([x+.2*math.cos(a),.45+.2*math.sin(a),0],[x+.2*math.cos(a+.5),.45+.2*math.sin(a+.5),0],.05).na('plaster',.5,c='#8f969a') for x in (-.1,.55) for a in np.linspace(-3.1,-.4,6)],*[kmen([x+.2,.45,0],[x+.2,1.4,0],.05).na('plaster',.5,c='#8f969a') for x in (-.1,.55)]),
@@ -437,9 +442,34 @@ def vchod(s): return spoj([skalbr(4.6,4.2,s),jicen(2.3,3.1,-.05),Tn('props/mine_
 def prastrom(s): g=nasad(zjednodus(n('TwistedTree_%d'%(1+s%5)),.45),0,-.4,0,m=[1.05,.62,1.05]); return spoj([g.natri('#6a7c46',['m_pine','m_birch','m_round','m_oval','m_small']).priz(1,['m_pine','m_birch','m_round','m_oval','m_small'])]+[P('Mushroom_Common',2*math.cos(a),1.8*math.sin(a),vys=.5,cil=160) for a in (1,2.4,4)])
 @r_
 def gejzir(s): return spoj([kopec(2.5,.5,'pathrocks','#b9ae9c',s,6,20,1.3),kruhk(.8,.42,.3,s,'#c9c2b4').t(0,.28,0),kotouc(.72,'#7fb4b8',.50),kotouc(1.35,'#8fb8b4',.36,n_=18).t(0,-.02,0)])
+IK.update({
+'v_stit':lambda s:stit_(),'v_zbroj':lambda s:zbroj_(),'v_mec':lambda s:vz(mec_(),1.9).t(rz=28),
+'v_n_kompas':lambda s:nasad(zjednodus(gt('compass_base'),.6),sir=1.3).t(rx=28),'v_n_cocka':lambda s:vz(gt('magnifying_glass'),1.8).t(rz=-24),'v_n_klic':lambda s:nasad(nastoj(gt('key_A')),vys=1.7).barva('#b0a090').t(rz=-24),
+'v_n_uzel':lambda s:nasad(zjednodus(gt('rope_bundle_B'),.6),sir=1.7).t(rx=-55).t(0,.55,0),'v_n_splavek':lambda s:vz(gt('fishing_floater'),1.6).t(rz=-14),'v_n_denik':lambda s:vz(gt('journal_closed'),1.6,ry=30),
+'v_n_ohen':lambda s:vz(gem('Gem_Large','#d8583a'),1.3),'v_n_priliv':lambda s:vz(gem('Gem_Large','#3f8fb4'),1.3,ry=25),'v_n_mech':lambda s:vz(gem('Gem_Medium','#5f9a58'),1.3),
+'v_n_paroh':lambda s:paroh_(),'v_n_tesak':lambda s:Zk(vz(Tn('props/skull_a',0,0,ry=35,cil=500).na('plaster',.4,c='#cfc6b0'),1.3)),'v_n_drap':lambda s:nasad(Tn('props/bone_pile',0,0,cil=700).na('plaster',.4,c='#cabfa6'),sir=1.7),
+'hl_televize':lambda s:hl_tv(),'hl_robot':lambda s:hl_robot(),'hl_dyne':lambda s:hl_dyne(),'hl_oko':lambda s:hl_oko(),
+'talir':lambda s:talir_(),'b_stalag0':lambda s:Tn('props/stalagmite_tall',0,0,-.1,vys=2.2,cil=300).barva('#a0a2a4'),'b_stalag1':lambda s:Tn('props/stalagmites_dark',0,0,-.05,sir=2.6,cil=600).barva('#b8babc'),'b_stalag2':lambda s:Zk(P('Rock_Medium_1',0,0,-.1,sir=1.5),P('Rock_Medium_3',.8,.3,-.05,sir=.7)).barva('#85888c'),
+})
+def stit_(): g=nacti(VZ+'/kkc/addons/kaykit_character_pack_adventures/Assets/gltf/shield_round_barbarian.gltf'); return nasad(g,vys=1.6).barva('#b8aa9c')
+def zbroj_(): g=nacti(VZ+'/city/assets/characters/modular_outfits/parts/Male_Ranger_Body.gltf'); return nasad(zjednodus(g,.3),vys=1.6).barva('#b49a84')
+def mec_(): return nastoj(nacti(GQ+'fantasy-weapons-bits-1.0/Assets/gltf/sword_B.gltf')).t(rx=180).t(0,1.7,0).barva('#c2c2c2')
+def paroh_(): g=nacti(VZ+'/konv/antler.glb'); a,b=g.rozmer(); return nasad(zjednodus(g,.4),vys=1.5).na('plaster',.4,c='#d8cfba')
+def hl_(g,vys,y,z=0): return nasad(g,0,y,z,vys=vys)
+def hl_tv():
+    g=nasad(nacti(SH+'props/k-furniture-televisionvintage.glb'),0,1.55,0,vys=.27); return g
+def hl_robot():
+    g=nasad(nacti(SH+'characters/q-robot-robot.glb')); a,b=g.rozmer(); y=a[1]+(b[1]-a[1])*.52; g=g.bez(lambda c:c[:,1]<y); return nasad(zjednodus(g,.5),0,1.53,0,vys=.31).barva('#c8c4bc')
+def hl_dyne(): return nasad(nacti(GQ+'halloween-bits-1.0/Assets/gltf/pumpkin_orange_jackolantern.gltf'),0,1.52,0,sir=.36).barva('#c8a890')
+def hl_oko(): return nasad(zjednodus(nacti(SH+'sci-fi/q-scifi-ess-enemy-eyedrone.glb'),.3),0,1.53,0,vys=.30)
+def talir_():
+    d=nasad(nacti(SH+'sci-fi/q-scifi-mod-platform-round1.glb'),sir=4.6); r=np.hypot(d.P[:,0],d.P[:,2])/2.3; n=d.kopie(); n.P[:,1]+=.75*(1-r**1.4); s_=d.kopie(); s_.P[:,1]=-s_.P[:,1]-.62*(1-r**1.6); s_.I=s_.I[:,::-1].copy()
+    k=nasad(nacti(SH+'sci-fi/k-space-hangar-roundglass.glb'),0,.62,0,sir=1.7).na('plaster',.5,c='#7fd0c4').priz(4)
+    L=[normaly2(n),normaly2(s_),k]+[nasad(nacti(SH+'sci-fi/q-scifi-mod-prop-light-floor.glb'),2.0*math.cos(a),.02,2.0*math.sin(a),ry=90-math.degrees(a),sir=.42).na('plaster',.5,c='#e0a860').priz(4) for a in np.linspace(0,2*math.pi,9)[:-1]]
+    return spoj(L).t(0,.95,0).t(rz=8)
 for k in IK: R[k]=IK[k]
 R['b_kosti']=IK['kosti'];R['b_zvonky']=IK['zvonky'];R['b_tabor2']=IK['tabor2'];R['b_pramen2']=IK['pramen2']
-NAS={'n_sekera':SEK,'n_krumpac':KRU,'n_lopata':lopata_,'n_kladivo':kladivo_,'n_luk':luk_,'n_ostep':ostep_}
+NAS={'n_sekera':SEK,'n_krumpac':KRU,'n_lopata':lopata_,'n_kladivo':kladivo_,'n_luk':luk_,'n_ostep':ostep_,'n_prut':lambda:nasad(zjednodus(nacti(GQ+'rpg-tools-bits-1.0/Assets/gltf/fishing_rod.gltf',('fishing_rod','fishing_rod_reelhandle')),.3)).barva('#cfc6ba'),'n_louc':lambda:nasad(gt('torch')).barva('#c8bcae'),'n_stit':stit_,'n_mec':mec_}
 VAR={'hrob':3,'kamen':2,'krystalB':3,'cesta':3,'lod':3}
 if __name__=='__main__':
     from vystup import uloz; import time,traceback; a=[q for q in sys.argv[1:] if q[0]!='-']; i0,m_=(int(q) for q in a[0].split('/')); ks=list(R)[i0::m_]; import pickle

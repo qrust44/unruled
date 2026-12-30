@@ -1,6 +1,6 @@
 {
   "name": "Unruled",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "state": "pre-alpha",
   "updated": "2026-12-30",
   "url": "https://unruled.hrot.org/",
@@ -11,6 +11,6 @@
     "places": 29,
     "stories": 17,
     "landscapes": 4,
-    "gear": 25
+    "gear": 28
   }
 }
