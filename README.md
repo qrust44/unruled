@@ -4,7 +4,7 @@ Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lo
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.4.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.5.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -20,6 +20,9 @@ Hra nic neobhajuje a nemá skóre.
 | Esc | zavřít, nabídka |
 
 Všechny klávesy jdou změnit v Nastavení. Myš jde používat taky: klik na věc nebo místo tam postavu pošle.
+
+## Modely
+Domy, místa, věci, příroda a lidé jsou poskládané z volných modelů (CC0 a MIT), upravené pro tuhle hru. Autoři a licence jsou v [modely/LICENCE.md](modely/LICENCE.md), skripty na skládání v `nastroje/modely/`.
 
 ## Spuštění
 Žádná instalace ani sestavení, jen statické soubory:
@@ -58,6 +61,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/app.js` | okna a ovládání |
 | `js/texty.js`, `js/texty2.js`, `js/texty3.js` | texty `[anglicky, česky]` |
 | `js/ikony.js`, `js/nacitani.js` | znaky surovin a počasí; načítací obrazovka |
+| `js/modely.js`, `modely/` | hotové modely domů, věcí, přírody a lidí a jejich načtení |
 | `js/three.js` | knihovna three.js, zmenšená z `nastroje/three-vstup.mjs` |
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
 
@@ -71,4 +75,5 @@ Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE
 Vlastní kód, texty a obrázky: [MIT](LICENSE), © Hrot. Cizí části mají dál svou licenci:
 - písma Barlow Condensed a Barlow Semi Condensed v `pisma/`: SIL OFL
 - písmena loga z písma Spectral (`nastroje/pismo/`): SIL OFL
+- modely (`modely/`): CC0 a MIT, autoři v [modely/LICENCE.md](modely/LICENCE.md)
 - three.js (`js/three.js`): MIT, © three.js authors

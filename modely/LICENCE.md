@@ -1,0 +1,41 @@
+# Models: sources and licences / Modely: zdroje a licence
+
+The buildings, places, things, plants, rocks and people are put together from free models made by other people. They were cut, combined, simplified and recoloured for Unruled. Thank you to everyone below. Animals are Unruled's own.
+
+Domy, místa, věci, rostliny, kameny a lidé jsou složené z volných modelů jiných autorů. Pro Unruled jsou upravené, spojené, zjednodušené a přebarvené. Díky všem níže. Zvířata jsou vlastní.
+
+## CC0 1.0 (public domain)
+
+| What | Author | Link |
+|---|---|---|
+| Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Space Kit (dome), Modular Character Outfits - Fantasy, Universal Base Characters | Quaternius | https://quaternius.com |
+| Bone, Mushroom, Large Bone, Rock, Rocks, Rock Large, Bags, Bag, Big Crystal, Crystal, Modular Ruins Pack | Quaternius | https://poly.pizza/u/Quaternius |
+| Ribcage, Skull, Medieval Hexagon Pack (target) | Kay Lousberg (KayKit) | https://kaylousberg.com |
+| Hats / Clothing / Props (cap, beret, straw hat) | Teh_Bucket | https://opengameart.org/content/hats-clothing-props |
+| Knitted and woven fabric on the hats | João Paulo | https://3dtextures.me |
+| Thatched roof and moss surfaces | ambientCG | https://ambientcg.com |
+| Wooden Axe | Ulan Cabanilla | https://polyhaven.com/a/wooden_axe |
+| Wicker Basket 02 | Kuutti Siitonen | https://polyhaven.com/a/wicker_basket_02 |
+| Wooden Bowl 01 | Oliver Harries | https://polyhaven.com/a/wooden_bowl_01 |
+| Dry Branches Medium 01 | Rico Cilliers | https://polyhaven.com/a/dry_branches_medium_01 |
+| Rock Moss Set 01 | Kless Gyzen | https://polyhaven.com/a/rock_moss_set_01 |
+| Dead Tree Trunk | Rob Tuytel | https://polyhaven.com/a/dead_tree_trunk |
+| Stone Fire Pit | Sebastian Platen | https://polyhaven.com/a/stone_fire_pit |
+| Wooden Ladder 02 | JN_3DPRINTINGNERD | https://polyhaven.com/a/wooden_ladder_02 |
+| Wooden Lantern 01 | James Ray Cock | https://polyhaven.com/a/wooden_lantern_01 |
+| Namaqualand Boulder 03 | Dario Barresi, Jenelle van Heerden | https://polyhaven.com/a/namaqualand_boulder_03 |
+| Namaqualand Boulder 06 | Greg Zaal, Jenelle van Heerden | https://polyhaven.com/a/namaqualand_boulder_06 |
+| Fitted hair, hoods and outfits based on Quaternius, a skirt, a dripstone cluster | The Lost Storm contributors | https://github.com/marginsystems/the-lost-storm |
+
+## MIT
+
+- **The Lost Storm** (barrel wreck, mine support, moss banks, plank pile, torches, brazier, cairn, gravestone, loose blocks, reeds, stairs, skiff, tally stone): Copyright (c) 2026 The Lost Storm contributors, https://github.com/marginsystems/the-lost-storm
+- **Sceneweave** (tent): Copyright (c) 2026 Sceneweave contributors, https://github.com/WoJiSama/sceneweave
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

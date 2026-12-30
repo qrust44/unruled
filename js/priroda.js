@@ -1,4 +1,5 @@
 // Příroda ve skutečném prostoru: stromy, tráva, kameny, naleziště a zvířata. K tomu místa a věci, které v tvary.js nejsou.
+import { maTvar, tvarM } from './modely.js';
 import { Tvar, TVARY, LIST, JEHLA, TRAVA, BEZ, SVIT, LATKA } from './tvary.js';
 import { Vector3 } from './three.js';
 import { Hlina, sum3, sm, om } from './hlina.js';
@@ -34,6 +35,7 @@ function listnac(B, { v, r, col, kmen, s, n = 9, dal, svis = 0, tl = 1, briza = 
 function jalovec(B, { s, dal, col }) { const O = []; for (let q = 0; q < 4; q++) { const a = q * 1.7 + s, d = q ? .30 : 0, h = (q ? .85 : 1.45) + hs(q, s) * .5, x = Math.sin(a) * d, z = Math.cos(a) * d; O.push([x, h * .22, z, .34], [x * 1.1, h * .50, z * 1.1, .28], [x * 1.15, h * .74, z * 1.15, .20], [x * 1.18, h * .94, z * 1.18, .11]); } koruna(B, O, { col, s, dal, e: dal ? .24 : .16, vel: .085, listu: 1500, zplost: 1.25, l: JEHLA }); }
 /** Strom druhu d (pořadí jako STROMY) a varianty k. Vrátí síť; drevo je počet vrcholů, které zůstanou i bez listí. */
 export function strom(d, k, dal = false) {
+  if (maTvar('strom' + d)) return tvarM((dal ? 'dal' : 'strom') + d, dal ? 0 : k);
   const s = k * 7 + d * 3 + 1, B = T0((B) => {
     if (d === 0) listnac(B, { v: 6.4 + k * .5, r: 1.55, col: '#66754a', kmen: '#c3beb0', s, n: 10, dal, briza: 1, zac: .36, vel: .11 });
     else if (d === 1) { listnac(B, { v: 4.9 + k * .3, r: 1.5, col: '#54663f', kmen: '#6b6258', s, n: 9, dal, zac: .38, vel: .12 }); if (!dal) for (let i = 0; i < 12; i++) { const a = i * 2.4, y = 2.9 + hs(i) * 1.3, x = Math.sin(a) * 1.35, z = Math.cos(a) * 1.35; for (let q = 0; q < 4; q++) B.hrouda(x + hs(q, i) * .13, y + hs(i, q) * .1, z + hs(q, i, 2) * .13, .045, .045, .045, '#a03a2c', LIST, 0, 0, false, i); } }
@@ -48,7 +50,7 @@ function balvan(B, K, { col = '#ffffff', s = 1, e = .09, lis = 0, rezu = 4, zila
   const [X, , Z, a, b, c] = K[0]; for (let i = 0; i < rezu; i++) { const f = i * 2.1 + s * 1.7, u = .15 + hs(i, s, 4) * .55, n = V(Math.cos(f) * Math.sqrt(1 - u * u), u, Math.sin(f) * Math.sqrt(1 - u * u)), d = Math.hypot(n.x * a, n.y * b, n.z * c) * (.78 + hs(i, s, 6) * .12); H.rez((x, y, z) => n.x * (x - X) + n.y * (y - K[0][1]) + n.z * (z - Z) - d, .13 * a); }
   H.povrch((x, y, z) => (sum3(x * 2.6 + s, y * 3.4, z * 2.6) - .5) * .13 * a + (sum3(x * 7 + s, y * 11 + x * 2, z * 7) - .5) * .055 * a); const g = H.sit(e, m.map((v, i) => v + (i < 3 ? -.12 : .14)));
   B.zHliny(g, (x, y, z, st, nx, ny) => { let q = TMA(k0, (.62 + .38 * st) * (.80 + .36 * sum3(x * 4 + s, y * 7, z * 4)) * (.86 + .14 * sm(0, .5, y))); if (lis) { const t = sm(.45, .85, ny) * sm(.46, .66, sum3(x * 3 + s, y * 3, z * 3)) * lis; q = q.map((v, i) => mix(v, li[i], t)); } if (zila) { const t = sm(.56, .66, sum3(x * 4.5 + 9, y * 4.5, z * 4.5 + s)); q = q.map((v, i) => mix(v, zila[i] * (.8 + .5 * hs(Math.round(x * 20), Math.round(y * 20))), t)); } return q; }); return B; }
-export const parez = () => T0((B) => { B.trubka([[0, -.15, 0], [0, .1, 0], [.01, .38, 0]], [.28, .22, .2], 9, '#4f4237', 0, true); B.trubka([[.01, .381, 0], [.015, .39, 0]], [.185, .18], 9, '#b39a72'); }).geo();
+export const parez = () => maTvar('parez') ? tvarM('parez') : T0((B) => { B.trubka([[0, -.15, 0], [0, .1, 0], [.01, .38, 0]], [.28, .22, .2], 9, '#4f4237', 0, true); B.trubka([[.01, .381, 0], [.015, .39, 0]], [.185, .18], 9, '#b39a72'); }).geo();
 /* ---------- drobnosti na zemi ---------- */
 const steblo = (B, x, z, a, v, w, o, k, l = TRAVA) => { const c = Math.cos(a), s = Math.sin(a), n = V(s * .3, .9, -c * .3).normalize(), k2 = RGB(k), kt = RGB(od(k, .28)), P = V(x + s * o, v, z - c * o), M = V(x + s * o * .35, v * .55, z - c * o * .35); B.tri(V(x - c * w, 0, z - s * w), V(x + c * w, 0, z + s * w), M.clone().add(V(c * w * .7, 0, s * w * .7)), k2, l, n, n, n); B.tri(V(x - c * w, 0, z - s * w), M.clone().add(V(c * w * .7, 0, s * w * .7)), M.clone().add(V(-c * w * .7, 0, -s * w * .7)), k2, l, n, n, n); B.tri(M.clone().add(V(-c * w * .7, 0, -s * w * .7)), M.clone().add(V(c * w * .7, 0, s * w * .7)), P, k2, l, n, n, n, k2, kt); };
 export const DROB = {
@@ -106,3 +108,5 @@ const NOVA = {
   plotek: (B) => { for (const x of [-.55, .55]) B.v(x, -.2, 0, () => B.kvadr(.1, 1.15, .1, '#5f4833', 0, .02)); for (const y of [.3, .65]) B.v(0, y, .04, 0, 0, (y - .4) * .06, () => B.kvadr(1.36, .12, .05, od('#6d533b', y - .5), 0, .02, y * 9)); }, sip: (B) => { tr(B, [0, 0, -.4], [0, 0, .36], .012, .012, '#8c6d4a', 5); B.trubka([[0, 0, .34], [0, 0, .5]], [[.03, .01], .002], 4, '#a0abae'); for (const e of [0, 1]) B.v(0, 0, -.32, 0, 0, e * PI / 2, () => { B.tri(V(0, 0, -.08), V(.06, 0, -.1), V(0, 0, .1), '#d6ccb2', 0); B.tri(V(0, 0, .1), V(.06, 0, -.1), V(0, 0, -.08), '#d6ccb2', 0); }); },
 };
 for (const [k, f] of Object.entries(NOVA)) TVARY[k] ||= () => T0((B) => f(B)); for (const k of ['krystalB', 'sloupek', 'zvonky', 'tabor2', 'pramen2', 'kosti']) TVARY['b_' + k] ||= TVARY[k];
+
+for (const [O, p] of [[DROB, ''], [NALEZ, 'nz_']]) for (const k in O) { const f = O[k]; O[k] = () => maTvar(p + k) ? tvarM(p + k) : f(); }

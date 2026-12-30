@@ -1,4 +1,5 @@
 // Tvary: domy, stavby, stromy, lidé, zvířata a drobnosti poskládané z jednoduchých těles. Každý tvar je jedna geometrie s barvou v bodech.
+import { maTvar, tvarM, natahni } from './modely.js';
 import { BufferGeometry, Float32BufferAttribute, BoxGeometry, ConeGeometry, CylinderGeometry, IcosahedronGeometry, Matrix4, Euler, Quaternion, Vector3 } from './three.js';
 import { nahoda } from './svet.js';
 import { Hlina, sum3, om } from './hlina.js';
@@ -57,6 +58,7 @@ function drobnosti(T, r, w, d) { // co má kdo u domu
   const A = M0.map((f, i) => [r(), i]).sort((a, b) => a[0] - b[0]).slice(0, 2 + Math.floor(r() * 2)); for (const [, i] of A) M0[i](); }
 export const DOMY = ['drn', 'dlouhy', 'srub', 'kamen', 'lodni', 'stan', 'drnove', 'vagon', 'kopule'];
 export function dum(typ, seme) {
+  if (maTvar('dum_' + typ)) return tvarM('dum_' + typ, seme);
   const T = new Tvar(), r = nahoda(seme * 131 + 7), k = z(r, KAM), dr = z(r, DRN), dr2 = z(r, DRN), st = z(r, STITY), rm = r() < .6 ? '#d1c8b1' : z(r, STITY); let w = 3.1 + r() * .7, d = 3.9 + r() * 1.2, h = 1.35 + r() * .25;
   const podezdi = (W, DD) => { for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1, a = r(); const x = i < 13 ? s * W / 2 : (a - .5) * W, zz = i < 13 ? (a - .5) * DD : s * DD / 2; if (zz > DD / 2 - .1 && Math.abs(x) < .6) continue; kam(T, z(r, KAM), x, .12, zz, .34, .24, .3, r); } };
   const travnik = (W, DD, y) => { for (let i = 0; i < 16; i++) { const x = (r() - .5) * W * .9, zz = (r() - .5) * DD * .9; T.d(KU4, i % 5 ? dr2 : z(r, ['#e8c63f', '#e6dcc4', '#c65a72']), x, y(x) + .12, zz, { s: [.05, .3 + r() * .15, .05], ry: r() * 3 }); } };
@@ -138,11 +140,11 @@ Object.assign(TVARY, {
 const VA = (n) => new CylinderGeometry(1, 1, 1, n);
 /** Holý pokoj: podlaha a čtyři stěny zvlášť, aby se ta, co je blíž ke kameře, dala schovat. st: 0 podlaha, 1–4 vysoké stěny (vzadu, vpředu, vlevo, vpravo). */
 export function pokojT(typ, seme, w, h, st) { const T = new Tvar(), r = nahoda(seme * 31 + st), dr = z(r, D), V = typ === 'stan' ? 1.7 : 2.25, kamen = typ === 'kamen' || typ === 'drn' || typ === 'drnove' || typ === 'dlouhy', ST = typ === 'stan' ? ['#cbb88e', '#bda87c'] : typ === 'vagon' ? ['#8f4334', '#a5452f'] : typ === 'kopule' ? ['#b9c4c6', '#aab6b8'] : typ === 'srub' ? D : ['#7d583a', '#8c6a48', '#74543a'];
-  if (!st) { const n = Math.ceil(w * 2 / .34); for (let i = 0; i < n; i++) box(T, z(r, typ === 'stan' ? ['#7f8a55', '#8b9360'] : ['#8c6a48', '#7d5c3e', '#94714d', '#805f42']), -w + (i + .5) * w * 2 / n, -.04, 0, w * 2 / n - .025, .08, h * 2); box(T, '#3a3029', 0, -.9, 0, w * 2 + .3, 1.7, h * 2 + .3); box(T, D[1], 0, -.03, h + .28, 1.1, .1, .6); return T.geo(); }
+  if (!st) { const n = Math.ceil(w * 2 / .34); for (let i = 0; i < n; i++) box(T, z(r, typ === 'stan' ? ['#7f8a55', '#8b9360'] : ['#8c6a48', '#7d5c3e', '#94714d', '#805f42']), -w + (i + .5) * w * 2 / n, -.04, 0, w * 2 / n - .025, .08, h * 2); box(T, '#3a3029', 0, -.9, 0, w * 2 + .3, 1.7, h * 2 + .3); box(T, D[1], 0, -.03, h + .28, 1.1, .1, .6); return natahni(T.geo(), typ === 'stan' ? 'moss' : 'wood', .5); }
   const deska = (x, y, zz, a, b, c, cc) => box(T, cc, x, y, zz, a, b, c), svisle = typ !== 'srub'; const L = st < 3 ? w : h, fix = st === 1 ? [0, -h - .1] : st === 2 ? [0, h + .1] : st === 3 ? [-w - .1, 0] : [w + .1, 0], M1 = (u, y, d, v, tl, c) => st < 3 ? deska(u, y, fix[1], d, v, tl, c) : deska(fix[0], y, u, tl, v, d, c);
   const dv = (u) => st === 2 && Math.abs(u) < .55; if (svisle) { const n = Math.round(L * 2 / .36); for (let i = 0; i < n; i++) { const u = -L + (i + .5) * L * 2 / n; if (dv(u)) { M1(u, V - .17, L * 2 / n, .34, .14, z(r, ST)); continue; } M1(u, V / 2, L * 2 / n - .02, V, .14 + r() * .03, z(r, ST)); } } else for (let i = 0; i < 9; i++) { if (st === 2 && i < 7) for (const s of [-1, 1]) M1(s * (L + .55) / 2, .125 + i * .25, L - .55, .235, .18, z(r, ST)); else M1(0, .125 + i * .25, L * 2 + .3, .235, .18, z(r, ST)); }
   if (kamen) { const n = Math.round(L * 2 / .42); for (let i = 0; i < n; i++) { const u = -L + (i + .5) * L * 2 / n; if (dv(u)) continue; const q = st === 1 || st === 3 ? .1 : -.1; for (const y of [.14, .4]) st < 3 ? kam(T, z(r, KAM), u, y, fix[1] + q, .24, .16, .12, r) : kam(T, z(r, KAM), fix[0] + q, y, u, .12, .16, .24, r); } }
-  M1(0, V + .05, L * 2 + .34, .12, .24, D[2]); if (typ !== 'stan' && st > 2) for (const u of L > 2 ? [-.9] : [0]) { const o = st === 3 ? 1.571 : -1.571; okno(T, fix[0] + (st === 3 ? .1 : -.1), 1.35, u, .5, .5, '#d1c8b1', { ry: o }); } if (st === 1 && typ !== 'stan' && w > 2) for (const [x, c] of [[-w * .45, '#7f9a4b'], [-w * .45 + .22, '#9a6a86'], [w * .5, '#c9a45a']]) T.d(KU5, c, x, 1.75, -h + .06, { s: [.09, .42, .07], rx: 3.14 }); void dr; return T.geo(); }
+  M1(0, V + .05, L * 2 + .34, .12, .24, D[2]); if (typ !== 'stan' && st > 2) for (const u of L > 2 ? [-.9] : [0]) { const o = st === 3 ? 1.571 : -1.571; okno(T, fix[0] + (st === 3 ? .1 : -.1), 1.35, u, .5, .5, '#d1c8b1', { ry: o }); } if (st === 1 && typ !== 'stan' && w > 2) for (const [x, c] of [[-w * .45, '#7f9a4b'], [-w * .45 + .22, '#9a6a86'], [w * .5, '#c9a45a']]) T.d(KU5, c, x, 1.75, -h + .06, { s: [.09, .42, .07], rx: 3.14 }); void dr; return natahni(T.geo(), typ === 'stan' || typ === 'kopule' ? 'plaster' : kamen ? 'stone' : 'wood', .5, typ === 'stan' || typ === 'kopule' ? 1.2 : 1.9); }
 /* ---------- věci do ruky a do batohu: stejný svět v malém ---------- */
 Object.assign(TVARY, {
   v_jidlo(r) { const T = new Tvar(); T.d(VA10, D[1], 0, .28, 0, { s: [.8, .5, .8] }); T.d(VA10, D[3], 0, .55, 0, { s: [.88, .1, .88] }); for (let i = 0; i < 16; i++) T.d(KO1, z(r, ['#97304a', '#7a2340', '#b5445c', '#5a3560']), (r() - .5) * 1, .68 + r() * .22, (r() - .5) * 1, { s: .17 }); T.d(KU5, '#7f9a4b', .3, .95, .2, { s: [.16, .3, .08], rz: .8 }); return T; },
@@ -205,4 +207,4 @@ Object.assign(TVARY, {
 const LIST1 = LIST;
 /** Otisky v zemi: S je seznam [x, z, směr], y vrací výšku země. */
 export function stopyT(S2, y) { const T = new Tvar(); S2.forEach(([x, q, a], i) => { const s = i % 2 ? .16 : -.16, X = x + Math.cos(a) * s, Z = q - Math.sin(a) * s; T.d(VA7, '#4b4038', X, y(X, Z) + .035, Z, { s: [.1, .02, .19], ry: a, l: BEZ }); }); return T.geo(); }
-export const tvar = (k, seme) => TVARY[k](nahoda(seme * 97 + 5)).geo();
+export const tvar = (k, seme) => maTvar(k) ? tvarM(k, seme) : TVARY[k](nahoda(seme * 97 + 5)).geo();

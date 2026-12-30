@@ -24,7 +24,7 @@
 - **Logo** (`nastroje/logo.py`) je krémový nápis UNRULED vzdušnou antikvou (Spectral) položený na živý svět v podvečerním světle, stín mu dává stránka. Úvod není obrázek, je to skutečná osada ve hře. **Ikona** (`nastroje/brana.mjs`, `nastroje/ikony.cjs`): kamenná brána v louce, venku ráno, uvnitř noc, celá a s volným okrajem, bez víru a drobných ozdob. Obojí kreslí skript, ručně se neupravuje.
 - **Jen pro počítač.** Telefon a tablet bez myši dostane lístek s odkazem, hlídá `test/telefon.cjs`. Nejužší zkoušené okno má 500 px.
 - Srozumitelnost pro člověka, který hry nehraje: běžná slova, na každé obrazovce jedno zřejmé tlačítko, pod mapkou vždy rada, co dál (`rada` v `js/app.js`).
-- Když přibude soubor v `js/`, patří do `CORE` v `sw.js` a do počtu `SOUBORU` v `js/nacitani.js` (hlídá `nastroje/kontrola.mjs`).
+- Když přibude soubor v `js/` nebo v `modely/`, patří do `CORE` v `sw.js` a do počtu `SOUBORU` v `js/nacitani.js` (hlídá `nastroje/kontrola.mjs`).
 - Při změně zvednout verzi (viz README) a spustit `npm test`. Po změně oken a stylů `test/rozvrzeni.cjs` ve dvanácti velikostech (`z0` až `z11`, jdou souběžně) v Chromiu i ve WebKitu a `test/divoch.cjs` aspoň na čtyřech semínkách. `test/ovladani.cjs` má díly 0 až 3, `test/hra.cjs` 0 a 1, `test/pribylo.cjs` 0 až 2.
 
 <!-- společná pravidla: začátek (zdroj je qrust44/hrot tools/rules/shared.md; měnit tam a zkopírovat do všech projektů) -->
@@ -56,4 +56,5 @@ Platí pro hrot.org, Sousto, Panev, Hraz, Kujon, Unruled i každý nový projekt
 <!-- společná pravidla: konec -->
 - **Skrz nic se neprochází.** Co hráč vidí, to ho zastaví: `PREK.f` v `js/kresba.js` bere otisk přímo z nakresleného tvaru, takže nová stavba nebo místo je pevné samo (výjimky v `MEKKE`). Co se kreslí hromadně (`roj`), tam musí přibýt ručně, a do `pevne()` v `js/pevne.js` kvůli cestám obyvatel. Pak `test/prekazky.cjs`, díly 0 až 2.
 - **Nic hranatého v přírodě.** Balvany z hlíny (`balvan`), koruny z chomáčů a lístků (`koruna`), stromy mají `dal` verzi pro dálku; pozor na počet trojúhelníků (strom do 3,5 tisíce, zdálky do 900).
-- **Postavy a zvířata se modelují v `js/hlina.js`** (hladce slité objemy), ne skládáním koulí a válců. Drž anatomii: dospělá výška asi 7,5 hlavy, u zvířat pata a koleno na svém místě. Ostatní lidé mají hrubší síť (`det` 0, kolem 14 tisíc trojúhelníků), jen vlastní postava a portréty jemnou. Nové postavy se staví po jedné na snímek.
+- **Modely se neskládají od nuly, stahují se a jen upravují.** Domy, místa, věci, stromy, kameny a lidé jsou z volných sad (CC0 nebo MIT), spojené do `modely/*.bin` a načtené v `js/modely.js`; skripty jsou v `nastroje/modely/`. Nemusí být od jednoho autora, ale musí k sobě ladit. Každý nový zdroj patří do `modely/LICENCE.md`. Starší tvary v kódu (`js/tvary.js`, `js/priroda.js`) zůstávají jen tam, kde model není, a pro testy bez prohlížeče.
+- **Lidé** (`js/telo.js`) se skládají z dílů podle vzhledu: tělo a oblečení podle střihu a stavby těla (`L.t`), hlava s výrazem, vlasy, vousy, pokrývka; barvy se jen natřou na díly. Ostatní lidé mají zblízka jemné díly, zdálky hrubé. **Zvířata** se modelují v `js/hlina.js` a jsou schválená, neměnit.

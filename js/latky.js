@@ -1,5 +1,6 @@
 // Světlo a látky světa: málo tónů, velké tvary, mlha do dálky a nízké teplé slunce. Mlha, neobjevený kraj i ohně se počítají přímo v každé látce.
 import * as T from './three.js';
+import { TEX, TEXL } from './modely.js';
 T.ColorManagement.enabled = false;
 export const B = (c) => new T.Color(c);
 /** Druhy krajiny v pořadí, v jakém leží ve dvou obrázcích s podíly (plaz, mokrad, prameny, louka | brizy, vres, lava, hory). */
@@ -10,7 +11,7 @@ let sumO = null; function sumT() { if (sumO) return sumO; const N = 512, P = 32,
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let k = 0; k < 4; k++) { const n = P << k, X = x / N * n, Y = y / N * n, a = Math.floor(X), b = Math.floor(Y); let f = X - a, g = Y - b; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); const m = mr[k], a1 = (a + 1) % n, b1 = (b + 1) % n; s += va[k] * ((m[b * n + a] * (1 - f) + m[b * n + a1] * f) * (1 - g) + (m[b1 * n + a] * (1 - f) + m[b1 * n + a1] * f) * g); } const i = (y * N + x) * 4; d[i] = d[i + 1] = d[i + 2] = Math.round(s * 255); d[i + 3] = 255; }
   sumO = new T.DataTexture(d, N, N, T.RGBAFormat, T.UnsignedByteType); sumO.wrapS = sumO.wrapT = 1000; sumO.magFilter = T.LinearFilter; sumO.minFilter = T.LinearMipmapLinearFilter; sumO.generateMipmaps = true; sumO.needsUpdate = true; return sumO; }
 /** Nová sada hodnot pro shadery; svět má svou a podobizny také. */
-export const uniformy = () => ({ uCas: u(0), uVitr: u(.5), uSnih: u(0), uPodzim: u(0), uHolo: u(0), uStin: u(B('#66726f')), uSl: u(B('#ffd6a8')), uSila: u(1), uSun: u(new T.Vector3(.4, .5, .6).normalize()), uNebe: u(B('#8b9a94')), uObz: u(B('#f0c8a0')), uMlha: u(B('#d0b090')), uHust: u(.009), uOdst: u(12), uJed: u(B('#9a9384')), uSkala: u(B('#5b5e59')), uObj: u(null), uOhne: u(Array.from({ length: 10 }, () => new T.Vector4(0, 0, 0, 0))), uOkna: u(0), uMokro: u(0), uVse: u(0), uN: u(160), uK1: u(null), uK2: u(null), uSlap: u(null), uCol: u(VRSTVY.map((v) => B(v[1]))), uStart: u(new T.Vector2()), uPok: u(new T.Vector4(0, 0, 1, 0)), uPok2: u(new T.Vector4(0, 0, 0, 0)), uHrac: u(new T.Vector4(0, -99, 0, 0)), uSken: u(new T.Vector4(0, 0, -1, 0)), uSnMez: u(24), uRez: u(0), uKlip: u(-999), uKosti: u(null), uStred: u(new T.Vector4(0, 0, 0, 60)), uPodz: u(0), uTon: u(1), uZr: u(null), uZm: u(new T.Matrix4()), uZrJ: u(0), uNoc: u(0), uSum: u(sumT()) });
+export const uniformy = () => ({ uCas: u(0), uVitr: u(.5), uSnih: u(0), uPodzim: u(0), uHolo: u(0), uStin: u(B('#66726f')), uSl: u(B('#ffd6a8')), uSila: u(1), uSun: u(new T.Vector3(.4, .5, .6).normalize()), uNebe: u(B('#8b9a94')), uObz: u(B('#f0c8a0')), uMlha: u(B('#d0b090')), uHust: u(.009), uOdst: u(12), uJed: u(B('#9a9384')), uSkala: u(B('#5b5e59')), uObj: u(null), uOhne: u(Array.from({ length: 10 }, () => new T.Vector4(0, 0, 0, 0))), uOkna: u(0), uMokro: u(0), uVse: u(0), uN: u(160), uK1: u(null), uK2: u(null), uSlap: u(null), uCol: u(VRSTVY.map((v) => B(v[1]))), uStart: u(new T.Vector2()), uPok: u(new T.Vector4(0, 0, 1, 0)), uPok2: u(new T.Vector4(0, 0, 0, 0)), uHrac: u(new T.Vector4(0, -99, 0, 0)), uSken: u(new T.Vector4(0, 0, -1, 0)), uSnMez: u(24), uRez: u(0), uKlip: u(-999), uKosti: u(null), uStred: u(new T.Vector4(0, 0, 0, 60)), uPodz: u(0), uTon: u(1), uZr: u(null), uZm: u(new T.Matrix4()), uZrJ: u(0), uNoc: u(0), uSum: u(sumT()), uTex: TEX, uTexL: TEXL });
 const SUMY = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float sm(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 uniform sampler2D uSum;
@@ -28,7 +29,7 @@ for(int i=0;i<10;i++){vec4 o=uOhne[i];if(o.w<=0.)break;vec3 q=o.xyz-P;float d=le
 vec3 mlz(vec3 c,vec3 P){vec3 r=P-cameraPosition;float L=length(r);vec3 d=r/L;float z=max(0.,L-uOdst),h=exp(-max(0.,P.y)*.03);vec3 f=mix(uMlha,uObz,.3)+uSl*pow(max(0.,dot(d,uSun)),5.)*.16*(1.-uPodz);
 float a=1.-exp(-z*uHust*(.35+.65*h));float pri=sm(P.xz*.045+vec2(uCas*.03,uCas*.011))*exp(-max(0.,P.y)*.30);a=1.-(1.-a)*(1.-pri*.16*smoothstep(12.,50.,L)*(1.-uPodz)*(1.-uPok2.z));
 c=mix(c,f,a);float v=videt(P);if(v<1.){float t=fb(P.xz*.05+vec2(uCas*.02,-uCas*.013));vec3 j=mix(uJed,f,.35+.4*smoothstep(20.,140.,L))*(.86+.28*t);c=mix(c,j,(1.-v)*mix(.90,.965,smoothstep(.3,.7,t)));}if(uPok2.z>0.)c=mix(c,c*.10+vec3(.006,.008,.009),smoothstep(.13,.19,mimo(P))*uPok2.z);return c;}`;
-const ZAKL = `attribute float l;varying float vL;varying vec3 vP,vNw,vO;uniform float uCas,uVitr,uSnih;uniform vec4 uStred;
+const ZAKL = `attribute float l;attribute vec3 t;varying float vL;varying vec3 vP,vNw,vO,vT;uniform float uCas,uVitr,uSnih;uniform vec4 uStred;
 #ifdef KOSTI
 attribute vec4 b;uniform highp sampler2D uKosti;mat4 kst(float k){int i=int(k+.5)*3,r=int(b.y+.5);vec4 a=texelFetch(uKosti,ivec2(i,r),0),c=texelFetch(uKosti,ivec2(i+1,r),0),d=texelFetch(uKosti,ivec2(i+2,r),0);return mat4(vec4(a.x,c.x,d.x,0.),vec4(a.y,c.y,d.y,0.),vec4(a.z,c.z,d.z,0.),vec4(a.w,c.w,d.w,1.));}mat4 kost(){mat4 a=kst(b.x);return b.w<.004?a:a*(1.-b.w)+kst(b.z)*b.w;}
 #endif
@@ -50,7 +51,7 @@ mat4 kM=kost();objectNormal=mat3(kM)*objectNormal;
 objectNormal=zver(objectNormal,0.);
 #endif`;
 const POS = `#include <begin_vertex>
-vL=l;vO=position;
+vL=l;vO=position;vT=t;
 #ifdef KOSTI
 transformed=(kost()*vec4(transformed,1.)).xyz;if(l>4.5&&l<5.5)transformed+=vec3(sin(uCas*3.1+position.y*4.+position.x*3.),0.,cos(uCas*2.6+position.y*5.))*uVitr*.012*max(0.,(1.3-position.y)*2.);
 #endif
@@ -78,13 +79,13 @@ const VON = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <tone
 /** Látka věcí, lidí, zvířat a rostlin. kosti: lidé, zver: zvířata, pruhled: před hráčem zprůhlední, vnitrek: zařízení pokoje, cista: bez světla (kroužek pod hráčem). */
 export function latka(U, { dvoji = 0, kosti = 0, zver = 0, pruhled = 0, vnitrek = 0, cista = 0, foto = 0 } = {}) {
   const m = new T.MeshLambertMaterial({ vertexColors: true, side: dvoji ? T.DoubleSide : T.FrontSide }); m.defines = {}; if (kosti) m.defines.KOSTI = 1; if (zver) m.defines.ZVER = 1;
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); vert(s); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vL;varying vec3 vP,vNw,vO;' + SPOL).replace('#include <opaque_fragment>', `
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); vert(s); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vL;varying vec3 vP,vNw,vO,vT;uniform highp sampler2DArray ' + (kosti ? 'uTexL' : 'uTex') + ';' + SPOL).replace('#include <opaque_fragment>', `
 if(vP.y<uKlip)discard;${pruhled ? `if(uHrac.w>.5){vec3 s=uHrac.xyz-cameraPosition;float LL=length(s);s/=LL;vec3 b=vP-cameraPosition;float k=dot(b,s);if(k<LL-.9${pruhled > 1 ? '||length(b)<LL*.8' : ''}){float z=smoothstep(.7,2.1,length(b-s*k)*(LL/max(k,1.))*.8);${pruhled > 1 ? 'z=min(z,smoothstep(.58,.72,length(b)/LL));' : ''}if(z<.99&&z*.92+.08<fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584)))))discard;}}` : ''}
-vec3 n=normalize(vNw);if(!gl_FrontFacing&&(vL<.5||(vL>1.5&&vL<5.5)))n=-n;vec3 A=diffuseColor.rgb;float li=reflectedLight.directDiffuse.g/max(A.g,.004);bool list=vL>.5&&vL<1.5,jeh=vL>5.5&&vL<6.5,tr=vL>6.5;
+vec3 n=normalize(vNw);if(!gl_FrontFacing&&(vL<.5||(vL>1.5&&vL<5.5)))n=-n;vec3 A=diffuseColor.rgb;float li=reflectedLight.directDiffuse.g/max(A.g,.004);bool tx=vT.z>.5;${kosti ? 'if(tx){vec4 q=texture(uTexL,vec3(vT.xy,floor(vT.z-.5)));A*=q.rgb;}' : 'if(tx){vec4 q=texture(uTex,vec3(vT.xy,floor(vT.z-.5)));if(q.a<.42)discard;A*=q.rgb*1.35;}'}bool list=vL>.5&&vL<1.5,jeh=vL>5.5&&vL<6.5,tr=vL>6.5;
 if(list){A=mix(A,mix(vec3(.62,.36,.13),vec3(.55,.24,.12),h21(floor(vO.xz*2.3)))*(.55+dot(A,vec3(1.))*.62),uPodzim*.85);}
 if(tr)A=mix(A,vec3(.50,.40,.24)*(.5+dot(A,vec3(.5))),clamp(uPodzim*.75+uHolo*.7,0.,.85)*step(A.b,A.g));
 ${foto ? 'A=mix(vec3(dot(A,vec3(.3,.59,.11))),A,.86);' : `float lu=dot(A,vec3(.3,.59,.11));A=mix(vec3(lu),A,.80)*uTon;`}
-{float vl=sm(vec2((vO.x+vO.z)*13.,vO.y*2.1))*.6+sm(vec2((vO.x-vO.z)*31.,vO.y*5.))*.4;float sk=smoothstep(.25,.6,abs(n.y));A*=(list||tr||jeh||${kosti || zver ? 'true' : 'false'})?1.:mix(.84+.30*vl,.86+.28*fb(vO.xz*3.),sk);}
+{float vl=sm(vec2((vO.x+vO.z)*13.,vO.y*2.1))*.6+sm(vec2((vO.x-vO.z)*31.,vO.y*5.))*.4;float sk=smoothstep(.25,.6,abs(n.y));A*=(tx||list||tr||jeh||${kosti || zver ? 'true' : 'false'})?1.:mix(.84+.30*vl,.86+.28*fb(vO.xz*3.),sk);}
 ${vnitrek || kosti || zver ? '' : `if((vL<1.5||vL>4.5)&&uSnih>.02){float q=smoothstep(.98-uSnih*.98,1.06-uSnih*.98,clamp(smoothstep(.15,.62,n.y+(sm(vP.xz*1.7)-.5)*.3),0.,1.)*.999);A=mix(A,vec3(.76,.79,.80),q*(jeh||list?.75:1.));}`}
 if(list||tr||jeh)li=min(1.2,li+max(0.,dot(normalize(vP-cameraPosition),uSun))*.4*step(.03,li));
 vec3 c=svetlo(A,n,li,vP);c*=1.-uMokro*.10;
@@ -94,7 +95,7 @@ ${cista ? 'c=diffuseColor.rgb;' : ''}
 gl_FragColor=vec4(${foto ? 'c' : 'mlz(c,vP)'},1.);`); VON(s); };
   m.customProgramCacheKey = () => `l${dvoji}${kosti}${zver}${pruhled}${vnitrek}${cista}${foto}`; return m; }
 /** Stejný tvar pro mapu stínů: kosti a nohy zvířat se musí hýbat i ve stínu. */
-export function stinova(U, { kosti = 0, zver = 0 } = {}) { const m = new T.MeshDepthMaterial(); m.side = T.DoubleSide; m.defines = {}; if (kosti) m.defines.KOSTI = 1; if (zver) m.defines.ZVER = 1; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ZAKL).replace('#include <begin_vertex>', POS); }; m.customProgramCacheKey = () => `s${kosti}${zver}`; return m; }
+export function stinova(U, { kosti = 0, zver = 0 } = {}) { const m = new T.MeshDepthMaterial(); m.side = T.DoubleSide; m.defines = {}; if (kosti) m.defines.KOSTI = 1; if (zver) m.defines.ZVER = 1; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ZAKL).replace('#include <begin_vertex>', POS); if (!kosti && !zver) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vT;uniform highp sampler2DArray uTex;').replace('#include <map_fragment>', 'if(vT.z>.5&&texture(uTex,vec3(vT.xy,floor(vT.z-.5))).a<.42)discard;'); }; m.customProgramCacheKey = () => `s${kosti}${zver}`; return m; }
 /** Krajina: měkké přechody druhů země, skála ve svazích, písek u vody, sníh nahoře a vyšlapané cesty. */
 export function zemMat(U) { const m = new T.MeshLambertMaterial({ color: '#ffffff' }); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP,vNw;').replace('#include <project_vertex>', '#include <project_vertex>\nvP=(modelMatrix*vec4(transformed,1.)).xyz;vNw=normalize(mat3(modelMatrix)*objectNormal);');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP,vNw;uniform sampler2D uK1,uK2,uSlap;uniform float uSnMez,uRez;uniform vec3 uCol[8],uSkala;uniform vec2 uStart;' + SPOL).replace('#include <opaque_fragment>', `
