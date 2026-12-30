@@ -360,28 +360,24 @@ def sopka(s):
     for i in range(9): a=i/9*6.28+.3; q=.37+.02*r.rand(); L.append(P(SKALA[i%4],math.cos(a)*R*q,math.sin(a)*R*q,H(q,a)-.12,ry=r.rand()*360,m=.13+.10*r.rand(),cil=160).barva('#6f6868'))
     for i in range(6): a=r.rand()*6.28; q=.85+.25*r.rand(); L.append(P(SKALA[i%4],math.cos(a)*R*q,math.sin(a)*R*q,-.2,ry=r.rand()*360,m=.3+.2*r.rand(),cil=160).barva('#6f6868'))
     return spoj(L)
-def tulen(l,c,s,hl=1):
-    """Ležící tuleň: hladké vřetenovité tělo, zvednutá hlava, ploutve. Žádný volný model s vhodnou licencí se nenašel."""
-    # z podél těla: (z, y středu, šířka, výška)
-    T_=[(-1.02,.09,.03,.03),(-.96,.10,.10,.07),(-.80,.14,.17,.13),(-.55,.21,.26,.21),(-.25,.27,.335,.27),(.05,.29,.35,.29),(.32,.29+.02*hl,.31,.28),(.52,.31+.07*hl,.245,.24),(.67,.35+.14*hl,.19,.20),(.79,.38+.21*hl,.165,.175),(.90,.40+.24*hl,.155,.155),(1.00,.39+.245*hl,.125,.12),(1.08,.375+.24*hl,.088,.08),(1.13,.37+.235*hl,.035,.035)]
-    na=14; X=[];U=[];C=[];I=[]; b=np.array(hexc(c))
-    for z,y,w,h in T_:
-        for i in range(na): a=i/na*2*math.pi; X.append([math.cos(a)*w,max(.0,y+math.sin(a)*h),z]); U.append([i/na*1.5,z]); f=math.sin(a); C.append(b*(1.18 if f<-.2 else .92+.10*math.sin(a*6+z*13+s)*math.cos(z*17+a*3)))
-    for j in range(len(T_)-1):
-        for i in range(na): q=j*na+i; w=j*na+(i+1)%na; I+=[[q,w,q+na],[w,w+na,q+na]]
-    X=np.array(X,np.float32); n_=len(X); g=normaly(G(X,np.zeros_like(X),np.array(U,np.float32),np.full(n_,LAY.index('plaster'),np.int16),np.array(C,np.float32),np.zeros(n_,np.uint8),np.array(I,np.int32)))
-    if (g.N*(X-np.array([0,.28,0])))[:,:2].sum()<0: g.I=g.I[:,::-1].copy(); g=normaly(g)
-    def plout(p,sm,d,sir,c_):
-        p=np.array(p,float); sm=np.array(sm,float); sm/=np.linalg.norm(sm); bo=np.cross([0,1,0],sm); return plocha((p-bo*sir*.5,p+bo*sir*.5,p+sm*d+bo*sir*.30,p+sm*d-bo*sir*.42,lambda u,w:np.array([0,-.03*w+.035*math.sin(u*math.pi),0])),c_,'plaster',4,4)
-    tm='#%02x%02x%02x'%tuple(int(int(c[i:i+2],16)*.8) for i in (1,3,5)); e=1; y=T_[10][1]
-    L=[g]+[plout([x*.28,.13,.34],[x*1.0,-.12,-.55],.36,.20,tm) for x in (-1,1)]+[plout([x*.05,.10,-.94],[x*.42,-.02,-1],.30,.17,tm) for x in (-1,1)]
-    kul=lambda x,y,z,r,cc:P('Pebble_Round_1',x,z,y-r,sir=r*2,cil=60).natri(cc)
-    L+=[kul(x*.115,y+.075,.985,.024,'#0c0d0f') for x in (-1,1)]+[kul(0,y+.03,1.125,.028,'#141416')]
-    return spoj(L).t(m=l)
+_TU={}
+def tulen(k,cil):
+    """Tuleň stažený z mint.gg (CC0): barvy z textury do bodů, pak zjednodušený."""
+    if k in _TU: return _TU[k].kopie()
+    import io
+    from PIL import Image
+    p=VZ+'/mint/'+k+'.glb'; b=open(p,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); v=j['bufferViews'][next(i for i in j['images'] if i.get('name')=='diffuse')['bufferView']]
+    o=28+n+v.get('byteOffset',0); A=np.asarray(Image.open(io.BytesIO(b[o:o+v['byteLength']])).convert('RGB').resize((256,256)),np.float32)/255
+    ac=lambda i,t_,c:np.frombuffer(b,t_,j['accessors'][i]['count']*c,28+n+j['bufferViews'][j['accessors'][i]['bufferView']].get('byteOffset',0)+j['accessors'][i].get('byteOffset',0)).reshape(-1,c)
+    q=j['meshes'][0]['primitives'][0]; P_=ac(q['attributes']['POSITION'],np.float32,3).copy(); U=ac(q['attributes']['TEXCOORD_0'],np.float32,2)
+    I=ac(q['indices'],{5123:np.uint16,5125:np.uint32}[j['accessors'][q['indices']]['componentType']],1).reshape(-1,3).astype(np.int32)
+    C=A[np.clip((U[:,1]*256).astype(int),0,255),np.clip((U[:,0]*256).astype(int),0,255)]
+    c=len(P_); g=G(P_,np.zeros_like(P_),np.zeros((c,2),np.float32),np.full(c,LAY.index('plaster'),np.int16),C.copy(),np.zeros(c,np.uint8),I)
+    g=normaly(zjednodus(svar(g),cil/len(I))); g.U=(g.P[:,[0,2]]*1.5).astype(np.float32); _,iv=np.unique(np.round(g.P,3),axis=0,return_inverse=True); iv=iv.reshape(-1); N_=np.zeros((iv.max()+1,3)); np.add.at(N_,iv,g.N); g.N=(N_/(np.linalg.norm(N_,axis=1,keepdims=True)+1e-9))[iv].astype(np.float32); a,_=g.rozmer(); g.P[:,1]-=a[1]; _TU[k]=g; return g.kopie()
 @r_
 def tuleni(s):
-    r=nah(s); L=[tulen(*q[:4]).t(ry=q[4]).t(q[1+4],q[7],q[6]) for q in [(1.15,'#7d858a',1,1,-20,-1.7,.9,0),(1.35,'#5f666c',2,1.25,38,.5,1.3,0),(1.0,'#8f8a80',3,.15,100,2.0,-.4,0),(1.1,'#6e757a',4,.1,205,-.4,-1.3,0),(.62,'#c9c5ba',5,.9,10,2.4,1.5,0)]]
-    for i,(x,z,m) in enumerate([(-3.1,-.6,.62),(-2.5,-1.7,.45),(1.0,-2.3,.55),(3.3,.6,.4),(-1.0,2.6,.3),(3.0,-1.7,.5)]): L.append(P(SKALA[i%4],x,z,-.2,ry=i*70,m=m).barva('#a3a39c'))
+    L=[tulen(k,c).t(m=m).t(ry=ry).t(x,-.03,z).barva(b) for (k,c,m,ry,x,z),b in zip([('harbor-seal',900,1.0,-20,-1.7,.9),('harbor-seal',900,1.2,38,.5,1.3),('harbor-seal',900,.95,100,2.0,-.5),('harbor-seal',900,1.05,205,-.4,-1.4),('harp-seal-pup',700,.5,10,2.4,1.5)],('#c4c4c4','#9a9fa4','#c8b8a4','#868a90','#f4f0e8'))]
+    for i,(x,z,m) in enumerate([(-3.1,-.6,.62),(-2.5,-1.7,.45),(1.0,-2.6,.55),(3.4,.6,.4),(-1.0,2.7,.3),(3.2,-1.7,.5)]): L.append(P(SKALA[i%4],x,z,-.2,ry=i*70,m=m).barva('#a3a39c'))
     return spoj(L)
 @r_
 def zahrada(s):

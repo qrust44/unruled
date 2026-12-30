@@ -28,6 +28,7 @@ Domy, místa, věci, rostliny, kameny a lidé jsou složené z volných modelů 
 | Namaqualand Boulder 03 | Dario Barresi, Jenelle van Heerden | https://polyhaven.com/a/namaqualand_boulder_03 |
 | Namaqualand Boulder 06 | Greg Zaal, Jenelle van Heerden | https://polyhaven.com/a/namaqualand_boulder_06 |
 | Fitted hair, hoods and outfits based on Quaternius, a skirt, a dripstone cluster | The Lost Storm contributors | https://github.com/marginsystems/the-lost-storm |
+| Seal, Harp Seal Pup | Mint | https://mint.gg/free-3d-seal-models |
 
 ## MIT
 
