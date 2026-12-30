@@ -137,7 +137,7 @@ export function kresba(platno, { kvalita = 1 } = {}) {
     for (const [id, q] of lidi) if (id !== p.id && q.e?.visible && !q.ja) kruh(q.x, q.z, .17); for (const [x, z, r] of zvP) if (!(p.jede && Math.hypot(x - x0, z - z0) < .6)) kruh(x, z, r);
     return (x, z) => { let d = 9; for (const f of V) { const v = f(x, z); if (v < d) d = v; } return d; }; };
   /** Gejzír: pořád se z něj kouří a jednou za čas vystříkne sloup horké vody. */
-  const gejzir = (m, dym, cas) => { const Y = y(m.x, m.z), d = Math.hypot(m.x - K.x, m.z - K.z); dym(m.x, Y + .95, m.z, 6, 1.1); dym(m.x + 2, Y + .4, m.z + 1.15, 3, .55); dym(m.x - 1.9, Y + .3, m.z + 1.35, 3, .45); if (d > 110 || vid(m.x, m.z) < .5) return;
+  const gejzir = (m, dym, cas) => { const Y = y(m.x, m.z), d = Math.hypot(m.x - K.x, m.z - K.z); dym(m.x, Y + 1.25, m.z, 6, 1.1); dym(m.x + 1.6, Y + .4, m.z + 1.2, 3, .5); dym(m.x - 1.9, Y + .4, m.z + .5, 3, .45); if (d > 110 || vid(m.x, m.z) < .5) return;
     const t = K.gejzirT ?? (cas + m.x * 3) % 38, sila = mez(0, .7, t) * (1 - mez(4.2, 6.2, t)); if (sila < .02) return; const vy = 5.8 * sila;
     for (let i = 0; i < 46; i++) { const f = (cas * 1.15 + i * .6180339) % 1, h = vy * (1 - (1 - f) ** 2), r = .12 + f * f * (.35 + (i % 7) * .09), a = i * 2.399; kour.dej(m.x + Math.sin(a) * r + f * f * vitr * .5, Y + .9 + h, m.z + Math.cos(a) * r, (.72 + f * 1.05) * (.6 + .4 * sila), [0, 0, 1, 1], { c: [1.08, .85 * sila * (1 - f * .75), i * .37 % 1], dal: -1, dole: .1 }); }
     for (let i = 0; i < 26; i++) { const f = (cas * .8 + i * .381966) % 1, a = i * 2.399, r = .3 + f * (1 + (i % 5) * .28); kour.dej(m.x + Math.sin(a) * r, Y + 1 + vy * (.92 - f * f * 1.02), m.z + Math.cos(a) * r, .085 + (i % 3) * .03, 0, { c: [.80, .86, .86], svit: 3 }); } };
