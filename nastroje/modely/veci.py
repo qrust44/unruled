@@ -194,7 +194,7 @@ def jeskyne(s):
     L=[g]+[P(SKALA[i%4],x_,z_,-.3,ry=r.rand()*360,m=m,cil=300).barva('#c2c2bb') for i,(x_,z_,m) in enumerate([(-3.9,-1.0,1.0),(-3.6,-3.6,1.15),(-1.4,-5.4,1.2),(1.5,-5.5,1.1),(3.7,-3.8,1.2),(4.0,-1.3,.95),(-3.7,1.2,.6),(3.8,1.0,.62),(-2.7,2.0,.32),(2.8,2.1,.35)])]
     return spoj(L+[P('Fern_1',2.9,1.6,m=.5).natri('#5f6e3b',['leaves']),P('Fern_1',-3.0,1.7,m=.42).natri('#5f6e3b',['leaves'])])
 @r_
-def vrak(s): g=nasad(zjednodus(tw('world/stranded_skiff'),.4)); return spoj([g.t(ry=90).t(rz=14).t(0,-.12,0,m=[1.9,1.55,1.75]).barva('#a99c8e'),kmen([.3,.6,0],[2.2,2.6,.7],.2),tram([1.2,2.4,.1],[2.4,1.5,1.4],.1),plocha(([1.3,2.3,.2],[2.4,1.5,1.4],[2.5,.4,1.7],[1.6,.9,.4],lambda u,w1:np.array([.12*math.sin(u*7),0,.1*math.sin(w1*6)])),'#a8a394','plaster'),Tn('props/barrel_wreck',2.5,3.4,sir=1.3,cil=400) if os.path.exists(TW+'props/barrel_wreck.glb') else D('Barrel',2.5,3.4,vys=.8),Tn('props/plank_pile',3.0,-1.5,m=1.),D('Crate_Wooden',-1.6+.2,3.6,-.15,vys=.7,ry=33)])
+def vrak(s): g=nasad(zjednodus(tw('world/stranded_skiff'),.4)); return spoj([g.t(ry=90).t(rz=11).t(0,-.42,0,m=[1.9,1.55,1.75]).barva('#a99c8e'),kmen([.3,.6,0],[2.2,2.6,.7],.2),tram([1.2,2.4,.1],[2.4,1.5,1.4],.1),plocha(([1.3,2.3,.2],[2.4,1.5,1.4],[2.5,.4,1.7],[1.6,.9,.4],lambda u,w1:np.array([.12*math.sin(u*7),0,.1*math.sin(w1*6)])),'#a8a394','plaster'),Tn('props/barrel_wreck',2.5,3.4,sir=1.3,cil=400) if os.path.exists(TW+'props/barrel_wreck.glb') else D('Barrel',2.5,3.4,vys=.8),Tn('props/plank_pile',3.0,-1.5,m=1.),D('Crate_Wooden',-1.6+.2,3.6,-.15,vys=.7,ry=33)])
 @r_
 def ptaci(s):
     r=nah(s); L=[P('Rock_Big_1',0,-.2,-.3,vys=4.9,cil=1100,ry=s*50),P('Rock_Big_2',-1.2,.5,-.3,vys=2.9,cil=700,ry=90),P('Rock_Medium_1',1.5,.8,-.1,vys=1.4)]; L=[spoj(L).barva('#b4b5ad')]
@@ -269,6 +269,10 @@ def plot(s): g=zjed('Prop_WoodenFence_Single',90); a,b=g.rozmer(); return nasad(
 @r_
 def lavice(s): return spoj([D('Bench',0,.02,sir=1.55,cil=300)])
 @r_
+def stanek(s): return spoj([D('Stall_Empty',0,0,sir=2.3,cil=900),D('FarmCrate_Apple',-.62,.95,0,ry=12,vys=.42,cil=420),D('FarmCrate_Carrot',.05,1.0,0,ry=-6,vys=.42,cil=420),D('Barrel',1.25,.35,0,vys=.78,cil=260),D('Bag',1.1,.95,0,vys=.42,cil=200)])
+@r_
+def lampa(s): return spoj([tram([0,-.2,0],[.03,2.15,0],.12),tram([-.06,2.02,0],[.52,2.10,0],.08),tram([.02,1.72,0],[.34,2.05,0],.055),D('Lantern_Wall',.42,0,1.50,vys=.52,cil=300),kruhk(.20,.12,.10,s)])
+@r_
 def pochoden(s): return spoj([poch_(1.3,1.),kruhk(.17,.16,.16,s)])
 @r_
 def rozcestnik(s): r=nah(s); return spoj([tram([0,0,0],[0,2.0,0],.13)]+[deska(-.02,.22,.82,i).t(rz=-90).t(0,y,.09,ry=ry) for i,(y,ry) in enumerate(((1.75,20),(1.45,160),(1.15,-50)))]+[kruhk(.2,.2,.2,s)])
@@ -304,7 +308,7 @@ def tkalcovna(s): return spoj([strecha(3.4,3.2,1.0,2.15,s)]+[tram([x,0,z],[x,2.2
 def stav(): return spoj([tram([x,0,0],[x,1.8,-.22],.09) for x in (-.6,.6)]+[kmen([-.68,1.72,-.2],[.68,1.72,-.2],.10),tram([-.62,.75,.02],[.62,.75,.02],.06),plocha(([-.46,1.66,-.13],[.46,1.66,-.13],[.46,.95,.0],[-.46,.95,.0]),'#c9a08a','cloth',4,3,m=.9)]+[lan([[x,.95,0],[x,.18,.05]],.012,'#d8d0bc') for x in np.linspace(-.44,.44,10)]+[P('Pebble_Round_1',x,.05,.06,vys=.12,cil=40).natri('#b9a88e') for x in np.linspace(-.4,.4,5)])
 def pec(s): return spoj([kruhk(.72,.44,.55,s),kruhk(.68,.42,.5,s+1).t(0,.36,0),kruhk(.52,.4,.44,s+2).t(0,.68,0),kopec(.62,1.3,'pathrocks','#a08a78',s,4,12,4),kotouc_v(.17,.4,1.15,'#8b8078','rocks',9),kotouc(.24,'#1a100c',0).t(rx=90).t(0,.38,.86),kotouc(.17,'#d8642c',0,f=4).t(rx=90).t(0,.32,.87)])
 @r_
-def hrncirna(s): r=nah(s); return spoj([pec(s).t(-.75,0,-.5),D('Table_Large',1.05,-.55,ry=90,m=.42,cil=300),D('Stool',.35,.55,vys=.4),kotouc_v(.28,.06,.5,'#c9b8a4','wood').t(.95,0,.55),kotouc(.28,'#c9b8a4',.56,'wood',12).t(.95,0,.55),tram([.95,0,.55],[.95,.5,.55],.1),D('Vase_2',.95,.55,.56,vys=.3,cil=200).barva('#c08a6a')]+[D(['Vase_2','Vase_4','Pot_1'][i%3],1.05+(i%2-.5)*.3,-1.0+i*.24,.42,vys=.3,cil=180).barva('#c79a7c') for i in range(4)]+[D('Pot_1',-.1,.75,vys=.4,cil=220).barva('#c08a6a')])
+def hrncirna(s): r=nah(s); return spoj([pec(s).t(-.75,0,-.5),D('Table_Large',1.05,-.55,ry=90,m=.42,cil=300),D('Stool',.35,.55,vys=.4),kotouc_v(.28,.06,.5,'#c9b8a4','wood').t(.95,0,.55),kotouc(.28,'#c9b8a4',.56,'wood',12).t(.95,0,.55),tram([.95,0,.55],[.95,.5,.55],.1)]+[D(['Vase_2','Vase_4','Pot_1'][i%3],1.05+(i%2-.5)*.3,-1.0+i*.24,.42,vys=.3,cil=180).barva('#c79a7c') for i in range(4)])
 @r_
 def pristav(s):
     L=[]; r=nah(s)
@@ -476,8 +480,8 @@ def truhlaO(s):
 @r_
 def vchod(s):
     """Vchod do dolu: skála s výdřevou, lucernou a kolejemi."""
-    g=mint('mine-shaft-entrance',4600); g.C=np.clip(g.C**.62*1.3,0,1).astype(np.float32); g=g.t(m=3.25).t(0,-.18,-1.7); r=nah(s+9)
-    return spoj([g]+[P(SKALA[i%4],x_,z_,-.3,ry=r.rand()*360,m=m,cil=300).barva('#8f8d88') for i,(x_,z_,m) in enumerate([(-2.9,-2.3,1.1),(-2.1,-4.6,1.3),(.3,-5.1,1.35),(2.4,-4.4,1.25),(3.0,-2.2,1.05),(-3.2,-.3,.55),(3.3,-.2,.5)])])
+    g=mint('mine-shaft-entrance',4600); g.C=np.clip(g.C**.52*1.45,0,1).astype(np.float32); g=g.t(m=3.25).t(0,-.18,-1.7); r=nah(s+9)
+    return spoj([g]+[P(SKALA[i%4],x_,z_,-.3,ry=r.rand()*360,m=m,cil=300).barva('#b3b1aa') for i,(x_,z_,m) in enumerate([(-2.9,-2.3,1.1),(-2.1,-4.6,1.3),(.3,-5.1,1.35),(2.4,-4.4,1.25),(3.0,-2.2,1.05),(-3.2,-.3,.55),(3.3,-.2,.5)])])
 @r_
 def prastrom(s): g=nasad(zjednodus(n('TwistedTree_%d'%(1+s%5)),.45),0,-.4,0,m=[1.05,.62,1.05]); return spoj([g.natri('#6a7c46',['m_pine','m_birch','m_round','m_oval','m_small']).priz(1,['m_pine','m_birch','m_round','m_oval','m_small'])]+[P('Mushroom_Common',2*math.cos(a),1.8*math.sin(a),vys=.5,cil=160) for a in (1,2.4,4)])
 @r_

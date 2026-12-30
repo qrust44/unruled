@@ -1,7 +1,7 @@
 // Načítací obrazovka: obrázek brány a linka, která se plní podle toho, kolik souborů už dorazilo.
 // Obyčejný skript (ne modul), aby běžel dřív než hra. Klik na plochu něco načrtne.
 (() => {
-  const SOUBORU = 48, E = document.querySelector('#start'), P = E.querySelector('p'); let l = '', n = 0, i = Math.random() * 6 | 0;
+  const SOUBORU = 51, E = document.querySelector('#start'), P = E.querySelector('p'); let l = '', n = 0, i = Math.random() * 6 | 0;
   try { l = JSON.parse(localStorage.getItem('unruled:nastaveni') || '{}').jazyk || ''; } catch { /* bez úložiště */ }
   const cs = l ? l === 'cs' : /^(cs|sk)\b/i.test(navigator.language || ''), V = cs ? ['Nad pobřežím se zvedá mlha', 'Někdo rozdělává oheň', 'Ovce hledají cestu', 'Za kopcem nikdo z vás nebyl', 'Prší do otevřené lodi', 'Sousedé se už stihli pohádat'] : ['Fog is lifting off the shore', 'Someone is lighting a fire', 'The sheep are looking for the way', 'None of you has been beyond the hill', 'Rain is falling into the open boat', 'The neighbours have already had a fight'];
   document.documentElement.lang = cs ? 'cs' : 'en'; const dal = () => { P.textContent = V[i++ % V.length] + '…'; }; dal(); const ca = setInterval(() => { if (!E.isConnected) return clearInterval(ca); dal(); }, 2400);

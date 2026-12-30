@@ -1,5 +1,5 @@
 // Všechny texty rozhraní, rozhovorů a kroniky: [anglicky, česky]. Jména se neskloňují, {a} {b} {c} {d} jsou jména nebo čísla.
-import { textP, textM, MISTA } from './pribehy.js'; import { jmenoK } from './klavesy.js'; import { TX3 } from './texty3.js'; import { TX4 } from './texty4.js';
+import { textP, textM, MISTA } from './pribehy.js'; import { jmenoK } from './klavesy.js'; import { TX3 } from './texty3.js'; import { TX4 } from './texty4.js'; import { textC } from './pout.js';
 import { TX2 } from './texty2.js'; import { ZAHADY, textZ } from './zahady.js';
 export const TX = {
   // pohyb, výbava, skrýše, milníky, nová hra
@@ -84,5 +84,5 @@ Object.assign(TX, TX2, TX3, TX4);
 let jz = 1; export const jazyk = () => jz, nastavJazyk = (v) => { jz = v; };
 const dopln = (t, a) => t.replace(/\[\[(\w+)\]\]/g, (_, c) => jmenoK(c, jz)).replace(/\{([a-dj])\}/g, (_, c) => { const v = a[{ a: 0, b: 1, c: 2, d: 3, j: 3 }[c]] ?? ''; return typeof v === 'string' && v[0] === '@' ? T(v.slice(1)) : v; });
 /** Text podle klíče. Klíče p: a m: jsou výsledky příběhů a míst, nal_ jsou nálezy. */
-export function T(k, a = []) { const t = k.startsWith('p:') ? textP(k) : k.startsWith('m:') ? textM(k) : k.startsWith('z:') ? textZ(k) : k.startsWith('zah_') ? ZAHADY[k.slice(4)]?.jm : k.startsWith('nal_') ? [`Found: ${MISTA[k.slice(4)].jm[0]}`, `Objev: ${MISTA[k.slice(4)].jm[1]}`] : TX[k]; return t ? dopln(t[jz], a) : k; }
+export function T(k, a = []) { const t = k.startsWith('p:') ? textP(k) : k.startsWith('m:') ? textM(k) : k.startsWith('z:') ? textZ(k) : k.startsWith('c:') ? textC(k) : k.startsWith('zah_') ? ZAHADY[k.slice(4)]?.jm : k.startsWith('nal_') ? [`Found: ${MISTA[k.slice(4)].jm[0]}`, `Objev: ${MISTA[k.slice(4)].jm[1]}`] : TX[k]; return t ? dopln(t[jz], a) : k; }
 export const TT = (t, a = []) => dopln(t[jz], a);

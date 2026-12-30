@@ -4,7 +4,7 @@ Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lo
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.6.3, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.7.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -46,6 +46,9 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/zivot.js` | slavnosti, vyprávění u ohně, hvězdy, dopisy, pěšiny, škody po bouři, stárnutí a dědictví |
 | `js/zahady.js` | záhady: stopy, svědci a rozhodnutí |
 | `js/dila.js` | okna s malými hrami k předchozím souborům |
+| `js/divadlo.js` | malé hry přímo ve světě: kdo kde stojí, co se hýbe a odkud se dívá kamera |
+| `js/pout.js` | dlouhý příběh Osmá loď: kapitoly, místa ve světě, tři konce |
+| `js/osada.js` | osada, která roste podle činů hráče: cesty, lampy, stánek, lavice, záhony |
 | `js/kresba.js` | kreslení světa (three.js): krajina, mlha, světlo podle hodiny, kamera, počasí |
 | `js/latky.js` | shadery: země, voda, obloha, hory, oheň, mlha a závěrečný obraz |
 | `js/hlina.js` | modelování z hladkých objemů: slévání tvarů, povrch, stínění v záhybech, vazba na kosti |
