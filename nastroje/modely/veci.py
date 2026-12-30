@@ -165,8 +165,51 @@ def skalbr(w1,h,s,c='#b9b8b0'):
     L=[P('Rock_Big_1',-w1*.60,-.35,-.3,ry=20,vys=h*.92,cil=900),P('Rock_Big_2',w1*.58,-.35,-.3,ry=200,vys=h*.90,cil=900),P('Rock_Big_1',0,-.65,h*.55,ry=120,m=[w1*.27,h*.17,.46],cil=900)]
     return spoj(L).barva(c)
 def jicen(w1,h,z): return spoj([kotouc(1,'#08090a',0,'plaster',18).t(rx=90).t(0,h/2,z,m=[w1/2,h/2,1]),kotouc(1,'#08090a',0,'plaster',18).t(rx=-90,rz=0).t(0,h/2,z-.02,m=[w1/2,h/2,1])])
+def hrdlo(w1,h,z0,l,s=1,n_=14,m=7,c='#a5a29a'):
+    """Skutečná chodba do kopce: nerovné kamenné stěny, které se dozadu zužují, klesají a mizí ve tmě."""
+    X=[];U=[];C=[];I=[]; b=hexc(c)
+    for j in range(m+1):
+        t_=j/m; z=z0-l*t_; k=1-.30*t_; sv=max(0,1-t_*1.25)**1.7
+        for i in range(n_+1):
+            a=i/n_*math.pi; r=1+.07*math.sin(a*5+j*1.7+s)+.05*math.sin(a*9+j*2.9+s*2)
+            X.append([-math.cos(a)*w1/2*r*k+.25*math.sin(t_*2+s)*t_,math.sin(a)**.8*h*r*k-.5*t_ if 0<i<n_ else -.35-.5*t_,z]); U.append([i/n_*(w1+h)*.45,z*.45]); C.append(b*sv*(.62+.38*math.sin(a)))
+    for j in range(m):
+        for i in range(n_): q=j*(n_+1)+i; I+=[[q,q+1,q+n_+1],[q+1,q+n_+2,q+n_+1]]
+    o=len(X); X.append([.25*math.sin(2+s),h*.2,z0-l]); U.append([0,0]); C.append(b*0)
+    for i in range(n_): q=m*(n_+1)+i; I.append([q,q+1,o])
+    d=len(X)   # podlaha chodby
+    for j in range(m+1):
+        t_=j/m; k=1-.30*t_; sv=max(0,1-t_*1.25)**1.7
+        for e in (-1,1): X.append([e*w1/2*1.05*k+.25*math.sin(t_*2+s)*t_,.03-.5*t_,z0+(.5 if j==0 else 0)-l*t_]); U.append([e*w1*.25,-l*t_*.45]); C.append(b*sv*.62)
+    for j in range(m): q=d+j*2; I+=[[q,q+1,q+2],[q+1,q+3,q+2]]
+    X=np.array(X,np.float32); c_=len(X); I=np.array(I,np.int32); g=G(X,np.zeros_like(X),np.array(U,np.float32),np.full(c_,LAY.index('rocks'),np.int16),np.array(C,np.float32),np.zeros(c_,np.uint8),I)
+    # stěny se dívají dovnitř chodby
+    f=np.cross(X[I[:,1]]-X[I[:,0]],X[I[:,2]]-X[I[:,0]]); st=X[I].mean(1); os_=np.stack([np.zeros(len(I)),np.full(len(I),h*.4),st[:,2]],1); v_=(f*(os_-st)).sum(1)<0; g.I[v_]=g.I[v_][:,::-1]; return normaly(g)
+def pahorek(R,h,w1,hv,zc,ze,s,c='#c3c79c'):
+    """Travnatý pahorek s výřezem pro ústí chodby. Střed je v zc, ústí v ze."""
+    nr,na=14,48; X=[[0,h,0]];U=[[0,0]];I=[]; dl=np.zeros(na+1); pr=np.tile([0,h],(na+1,1)).astype(float)
+    for j in range(1,nr+1):
+        for i in range(na+1):
+            a=i/na*2*math.pi; q=j/nr; r=R*q*(1+.07*math.sin(a*3+s)+.04*math.sin(a*7+s)); y=h*(.5+.5*math.cos(math.pi*q**1.25))+.16*q*(1-q)*4*(math.sin(a*4+s*2+q*3)+.6*math.sin(a*9+s-q*5))-(1.1 if j==nr else 0)
+            dl[i]+=math.hypot(r-pr[i,0],y-pr[i,1]); pr[i]=(r,y); X.append([math.cos(a)*r,y,math.sin(a)*r]); U.append([math.cos(a)*dl[i]*.4,math.sin(a)*dl[i]*.4])
+    for i in range(na): I.append([0,i+2,i+1])
+    for j in range(nr-1):
+        for i in range(na): q=1+j*(na+1)+i; I+=[[q,q+1,q+na+1],[q+1,q+na+2,q+na+1]]
+    X=np.array(X,np.float32); n_=len(X); C=np.tile(hexc(c),(n_,1))*(.86+.14*np.sin(X[:,:1]*1.7+s)*np.cos(X[:,2:]*1.3)); g=normaly(G(X,np.zeros_like(X),np.array(U,np.float32),np.full(n_,LAY.index('moss'),np.int16),C.astype(np.float32),np.zeros(n_,np.uint8),np.array(I,np.int32))).t(0,0,zc)
+    q=g.P[g.I].mean(1); uv=(np.abs(q[:,0])/(w1*.60))**2+(np.maximum(q[:,1],0)/(hv*1.10))**2<1; g.I=g.I[~(uv&(q[:,2]>ze-2.4))]; return g
+def usti(w1,h,z,s,c='#b4b2a8'):
+    """Skála kolem ústí: nestejné opěry, překlad z velkých kamenů."""
+    r=nah(s+3); L=[]
+    def kam(k,x,y,z,vx,vy,vz,ry=0,rz=0,t_=1):
+        g=P(k,ry=ry,cil=420); a,b=g.rozmer(); g=g.t(*(-(np.array(a)+np.array(b))/2)).t(m=[vx/(b[0]-a[0]),vy/(b[1]-a[1]),vz/(b[2]-a[2])]); L.append(g.t(rz=rz).t(x,y,z).barva(np.ones(3)*t_))
+    H=w1/2
+    kam('Rock_Big_1',-H-.62,.75,z-.25,1.55,2.3,1.9,20,4,.95); kam('Rock_Medium_1',-H-.42,2.05,z-.35,1.35,1.25,1.5,70,-14,1.05)
+    kam('Rock_Big_2',H+.72,.95,z-.35,1.75,2.7,2.0,200,-5,1.0); kam('Rock_Medium_4',H+.30,2.45,z-.35,1.15,.95,1.4,130,18,.9)
+    kam('Rock_Big_1',-.28,h+.28,z-.35,2.5,.95,1.6,95,5,1.05); kam('Rock_Medium_2',.95,h+.10,z-.25,1.4,.9,1.4,30,-16,.95)
+    kam('Rock_Medium_3',-H-1.55,.35,z-.1,1.2,1.2,1.3,50,0,.9); kam('Rock_Medium_2',H+1.75,.35,z-.3,1.2,1.1,1.2,160,0,1.0)
+    return spoj(L)
 @r_
-def jeskyne(s): return spoj([skalbr(4.4,3.9,s),jicen(2.3,3.0,-.25),kamzed([(-2.6,1.4),(-1.3,1.7)],.6,s,.7),kamzed([(2.6,1.3),(1.4,1.7)],.5,s+1,.6),Tn('props/moss_bank_a',-1.9,1.4,0,m=1.2),P('Fern_1',2.3,1.6,m=.5).natri('#5f6e3b',['leaves'])])
+def jeskyne(s): return spoj([pahorek(5.4,4.5,2.7,2.9,-2.3,1.1,s),hrdlo(2.7,2.8,1.15,4.4,s),usti(2.7,2.75,1.2,s),kamzed([(-2.9,1.9),(-1.75,2.3)],.5,s,.6),kamzed([(2.8,1.7),(1.9,2.4)],.42,s+1,.5),P('Rock_Medium_1',-2.9,-1.2,2.2,ry=40,m=.5),P('Rock_Medium_3',2.2,-2.6,2.3,ry=10,m=.45),P('Fern_1',2.5,2.2,m=.5).natri('#5f6e3b',['leaves']),P('Fern_1',-2.3,2.4,m=.42).natri('#5f6e3b',['leaves']),trsy(lambda a,b:((a-.5)*5.4,3.55-abs(a-.5)*2.6,.2-b*2.2),16,s)])
 @r_
 def vrak(s): g=nasad(zjednodus(tw('world/stranded_skiff'),.4)); return spoj([g.t(ry=90).t(rz=14).t(0,-.12,0,m=[1.9,1.55,1.75]).barva('#a99c8e'),kmen([.3,.6,0],[2.2,2.6,.7],.2),tram([1.2,2.4,.1],[2.4,1.5,1.4],.1),plocha(([1.3,2.3,.2],[2.4,1.5,1.4],[2.5,.4,1.7],[1.6,.9,.4],lambda u,w1:np.array([.12*math.sin(u*7),0,.1*math.sin(w1*6)])),'#a8a394','plaster'),Tn('props/barrel_wreck',2.5,3.4,sir=1.3,cil=400) if os.path.exists(TW+'props/barrel_wreck.glb') else D('Barrel',2.5,3.4,vys=.8),Tn('props/plank_pile',3.0,-1.5,m=1.),D('Crate_Wooden',-1.6+.2,3.6,-.15,vys=.7,ry=33)])
 @r_
@@ -288,8 +331,58 @@ def pristav(s):
     L+=[tram([x,.42,-2.7],[x,.42,2.8],.16) for x in (-.9,.9)]+[lodka(.3).t(ry=90).t(-2.3,-.12,.2,m=[.8,.75,.78]).barva('#b8a18c'),D('Barrel',.65,-1.9,.55,vys=.8),D('Crate_Wooden',.6,-1.0,.55,vys=.55,ry=12),D('Rope_1',-.5,1.9,.56,m=.6),D('Lantern_Wall',1.05,2.6,1.05,vys=.42),lan([[-1.05,.95,1.2],[-1.75,.55,1.4]],.04,pr=.15),plocha(([1.25,1.5,-1.9],[1.25,1.5,-.2],[1.3,.55,-.2],[1.3,.55,-1.9]),'#8f8f7c','cloth',5,3),tram([1.2,.4,-2.0],[1.2,1.6,-2.0],.09),tram([1.2,.4,-.1],[1.2,1.6,-.1],.09)]
     return spoj(L)
 @r_
-def sopka(s): 
-    g=kopec(2.7,1.15,'pathrocks','#544f50',s,6,20,1.1); return spoj([g,kruhk(.85,.55,.55,s,'#6d6464').t(0,.75,0),kotouc(.72,'#e0702c',1.08,'pathrocks',14,f=4)]+[plocha(([math.cos(a)*.7,1.05,math.sin(a)*.7],[math.cos(a+.25)*.7,1.05,math.sin(a+.25)*.7],[math.cos(a+.2)*2.3,.22,math.sin(a+.2)*2.3],[math.cos(a+.05)*2.3,.22,math.sin(a+.05)*2.3],lambda u,w1:np.array([0,.10,0])),'#d8602a','pathrocks',2,5,f=4,oboje=False) for a in (.6,3.1)])
+def sopka(s):
+    """Kráter: strmý kužel ze ztuhlé lávy, uvnitř žhavé jezírko a dva praménky po svahu."""
+    R,h=3.3,2.5
+    def H(q,a):
+        n=(.16*math.sin(a*5+s)+.10*math.sin(a*11+q*4+s))*min(1,q*2)
+        if q<.24: return h*.62
+        if q<.36: return h*(.62+.38*((q-.24)/.12)**.7)+n*.6
+        return h*max(0,(1-(q-.36)/.64))**1.35+n*(1.25-q)-(2.0*max(0,q-.98)/.2)
+    Q=[.12,.24,.27,.31,.36,.42,.5,.6,.7,.8,.9,1.0,1.18]; na=40; X=[[0,H(0,0),0]];U=[[0,0]];C=[hexc('#2a2627')];I=[]; b=hexc('#6a6262')
+    for q in Q:
+        for i in range(na+1): a=i/na*2*math.pi; r=R*q*(1+.05*math.sin(a*3+s)); X.append([math.cos(a)*r,H(q,a),math.sin(a)*r]); U.append([a*R*.45,q*R*.6]); C.append(b*(.45 if q<.33 else .85+.25*math.sin(a*7+q*9+s)))
+    for i in range(na): I.append([0,i+2,i+1])
+    for j in range(len(Q)-1):
+        for i in range(na): k=1+j*(na+1)+i; I+=[[k,k+1,k+na+1],[k+1,k+na+2,k+na+1]]
+    X=np.array(X,np.float32); n_=len(X); g=normaly(G(X,np.zeros_like(X),np.array(U,np.float32),np.full(n_,LAY.index('rocks'),np.int16),np.array(C,np.float32),np.zeros(n_,np.uint8),np.array(I,np.int32)))
+    def pramen_(a0,do,w0):
+        X=[];U=[];C=[];I=[]; m=16
+        for j in range(m+1):
+            t_=j/m; q=.25+(do-.25)*t_; a=a0+.16*math.sin(t_*7+a0); w=(w0*(1-.55*t_))/(R*q)
+            for e in (-1,0,1): X.append([math.cos(a+e*w)*R*q*(1+.05*math.sin((a+e*w)*3+s)),H(q,a+e*w)+(.075 if e==0 else -.02),math.sin(a+e*w)*R*q*(1+.05*math.sin((a+e*w)*3+s))]); U.append([e*.2,t_*2]); C.append(np.array(hexc('#f0802c' if e==0 else '#8a2c14'))*(1-.45*t_))
+        for j in range(m):
+            for e in (0,1): k=j*3+e; I+=[[k,k+1,k+3],[k+1,k+4,k+3]]
+        X=np.array(X,np.float32); c_=len(X); g=normaly(G(X,np.zeros_like(X),np.array(U,np.float32),np.full(c_,LAY.index('plaster'),np.int16),np.array(C,np.float32),np.full(c_,4,np.uint8),np.array(I,np.int32)))
+        if g.N[:,1].mean()<0: g.I=g.I[:,::-1].copy(); g=normaly(g)
+        return g
+    r=nah(s); L=[g,kotouc(R*.285,'#e8742a',h*.68,'plaster',22,s,f=4),kotouc(R*.15,'#ffb04a',h*.68+.02,'plaster',14,s+2,f=4),pramen_(1.25,.95,.24),pramen_(2.7,.78,.17)]
+    for i in range(9): a=i/9*6.28+.3; q=.37+.02*r.rand(); L.append(P(SKALA[i%4],math.cos(a)*R*q,math.sin(a)*R*q,H(q,a)-.12,ry=r.rand()*360,m=.13+.10*r.rand(),cil=160).barva('#6f6868'))
+    for i in range(6): a=r.rand()*6.28; q=.85+.25*r.rand(); L.append(P(SKALA[i%4],math.cos(a)*R*q,math.sin(a)*R*q,-.2,ry=r.rand()*360,m=.3+.2*r.rand(),cil=160).barva('#6f6868'))
+    return spoj(L)
+def tulen(l,c,s,hl=1):
+    """Ležící tuleň: hladké vřetenovité tělo, zvednutá hlava, ploutve. Žádný volný model s vhodnou licencí se nenašel."""
+    # z podél těla: (z, y středu, šířka, výška)
+    T_=[(-1.02,.09,.03,.03),(-.96,.10,.10,.07),(-.80,.14,.17,.13),(-.55,.21,.26,.21),(-.25,.27,.335,.27),(.05,.29,.35,.29),(.32,.29+.02*hl,.31,.28),(.52,.31+.07*hl,.245,.24),(.67,.35+.14*hl,.19,.20),(.79,.38+.21*hl,.165,.175),(.90,.40+.24*hl,.155,.155),(1.00,.39+.245*hl,.125,.12),(1.08,.375+.24*hl,.088,.08),(1.13,.37+.235*hl,.035,.035)]
+    na=14; X=[];U=[];C=[];I=[]; b=np.array(hexc(c))
+    for z,y,w,h in T_:
+        for i in range(na): a=i/na*2*math.pi; X.append([math.cos(a)*w,max(.0,y+math.sin(a)*h),z]); U.append([i/na*1.5,z]); f=math.sin(a); C.append(b*(1.18 if f<-.2 else .92+.10*math.sin(a*6+z*13+s)*math.cos(z*17+a*3)))
+    for j in range(len(T_)-1):
+        for i in range(na): q=j*na+i; w=j*na+(i+1)%na; I+=[[q,w,q+na],[w,w+na,q+na]]
+    X=np.array(X,np.float32); n_=len(X); g=normaly(G(X,np.zeros_like(X),np.array(U,np.float32),np.full(n_,LAY.index('plaster'),np.int16),np.array(C,np.float32),np.zeros(n_,np.uint8),np.array(I,np.int32)))
+    if (g.N*(X-np.array([0,.28,0])))[:,:2].sum()<0: g.I=g.I[:,::-1].copy(); g=normaly(g)
+    def plout(p,sm,d,sir,c_):
+        p=np.array(p,float); sm=np.array(sm,float); sm/=np.linalg.norm(sm); bo=np.cross([0,1,0],sm); return plocha((p-bo*sir*.5,p+bo*sir*.5,p+sm*d+bo*sir*.30,p+sm*d-bo*sir*.42,lambda u,w:np.array([0,-.03*w+.035*math.sin(u*math.pi),0])),c_,'plaster',4,4)
+    tm='#%02x%02x%02x'%tuple(int(int(c[i:i+2],16)*.8) for i in (1,3,5)); e=1; y=T_[10][1]
+    L=[g]+[plout([x*.28,.13,.34],[x*1.0,-.12,-.55],.36,.20,tm) for x in (-1,1)]+[plout([x*.05,.10,-.94],[x*.42,-.02,-1],.30,.17,tm) for x in (-1,1)]
+    kul=lambda x,y,z,r,cc:P('Pebble_Round_1',x,z,y-r,sir=r*2,cil=60).natri(cc)
+    L+=[kul(x*.115,y+.075,.985,.024,'#0c0d0f') for x in (-1,1)]+[kul(0,y+.03,1.125,.028,'#141416')]
+    return spoj(L).t(m=l)
+@r_
+def tuleni(s):
+    r=nah(s); L=[tulen(*q[:4]).t(ry=q[4]).t(q[1+4],q[7],q[6]) for q in [(1.15,'#7d858a',1,1,-20,-1.7,.9,0),(1.35,'#5f666c',2,1.25,38,.5,1.3,0),(1.0,'#8f8a80',3,.15,100,2.0,-.4,0),(1.1,'#6e757a',4,.1,205,-.4,-1.3,0),(.62,'#c9c5ba',5,.9,10,2.4,1.5,0)]]
+    for i,(x,z,m) in enumerate([(-3.1,-.6,.62),(-2.5,-1.7,.45),(1.0,-2.3,.55),(3.3,.6,.4),(-1.0,2.6,.3),(3.0,-1.7,.5)]): L.append(P(SKALA[i%4],x,z,-.2,ry=i*70,m=m).barva('#a3a39c'))
+    return spoj(L)
 @r_
 def zahrada(s):
     r=nah(s); L=[]
@@ -391,7 +484,7 @@ IK={
 'p_postel':lambda s:(lambda g:nasad(g,m=[1.0/(g.rozmer()[1]-g.rozmer()[0])[0],1/1.9,1.85/(g.rozmer()[1]-g.rozmer()[0])[2]]))(w_('Bed_Twin1',900)),'p_truhla':lambda s:D('Chest_Wood',vys=.72,cil=600),
 'p_stul':lambda s:Zk(D('Table_Large',0,-.05,sir=1.35,cil=400).t(0,0,0,m=[.9,1.6,1.3]) if False else stul_(),D('Mug',.25,-.1,.74,vys=.13,cil=120),D('Table_Plate',-.2,0,.74,sir=.24,cil=100),D('Candle_1',0,-.2,.74,vys=.16,cil=90)),
 'p_police':lambda s:Zk(D('Shelf_Simple',0,0,.55,sir=1.0,cil=260),D('Shelf_Simple',0,0,1.25,sir=1.0,cil=260),D('BookGroup_Small_1',-.2,.03,1.45,vys=.22,cil=160),D('Pot_1',.25,.03,.75,vys=.22,cil=160),D('Bottle_1',.05,.03,.75,vys=.24,cil=120),D('Vase_2',.28,.03,1.45,vys=.22,cil=140)),
-'p_stav':lambda s:stav(),'p_koberec':lambda s:Zk(plocha(([-1,.03,-.6],[1,.03,-.6],[1,.03,.6],[-1,.03,.6]),'#b0847a','cloth',4,3,m=.7,oboje=False)),'p_lampa':lambda s:D('CandleStick_Stand',vys=1.7,cil=500),
+'p_stav':lambda s:stav(),'p_koberec':lambda s:Zk(plocha(([-1,.03,-.6],[1,.03,-.6],[1,.03,.6],[-1,.03,.6]),'#b0847a','cloth',4,3,m=.7,oboje=False)),'p_lampa':lambda s:Zk(tram([0,.03,0],[0,1.02,0],.075,'#8f7a66'),tram([-.20,.04,0],[.20,.04,0],.07,'#8f7a66'),tram([0,.045,-.20],[0,.045,.20],.07,'#8f7a66'),kotouc_v(.15,.045,1.0,'#8f7a66','wood',12),kotouc(.15,'#8f7a66',1.045,'wood',12),Tn('props/lantern',0,0,1.04,vys=.46,cil=420)),
 'p_krb':lambda s:krb_(s),
 'zila':lambda s:R['b_zila'](s),'svithouby':lambda s:R['b_svithouby'](s),'krystalB':lambda s:svitk(['#5fb8c4','#9a86c4','#6fb48c'][s%3],s,1.6,6,.62,False),'b_krystalB':lambda s:svitk('#5fb8c4',s,1.6,6,.62,False),
 'b_sloupek':lambda s:Tn('props/stalagmite_cluster_a',0,0,-.15,vys=2.6,cil=700).barva('#a9abad'),'sloupek':lambda s:Tn('props/stalagmite_cluster_a',0,0,-.15,vys=2.6,cil=700).barva('#a9abad'),
@@ -437,11 +530,15 @@ def mlyn_(s):
 def truhlaO(s):
     g=w_('Chest_Wood',600); a,b=g.rozmer(); k=.68/(b[1]-a[1]); return Zk(nasad(g,m=k).bez(lambda c:c[:,1]>.44),kotouc(1,'#1d1713',.40,n_=4).t(ry=45).t(m=[.40,1,.26]),nasad(g,m=k).bez(lambda c:c[:,1]<=.44).t(0,-.44,.24).t(rx=-75).t(0,.46,-.24))
 @r_
-def vchod(s): return spoj([skalbr(4.6,4.2,s),jicen(2.3,3.1,-.05),Tn('props/mine_support',0,.55,0,m=[.78,1.05,.5],cil=264),D('Lantern_Wall',-1.05,.95,1.9,vys=.5),kamzed([(-2.7,1.0),(-1.7,1.35)],.7,s,.7),kamzed([(2.7,.9),(1.8,1.35)],.6,s+1,.65),trsy(lambda a,b:((a-.5)*5.6,0,1.0+b*.4),9,s)])
+def vchod(s): return spoj([pahorek(5.4,4.4,2.5,2.9,-2.3,1.1,s+4),hrdlo(2.5,2.75,1.15,4.4,s+4),usti(2.6,2.75,1.0,s+4),Tn('props/mine_support',0,1.25,0,m=[.78,.98,.5],cil=264),D('Lantern_Wall',-1.0,1.65,1.75,vys=.5),kamzed([(-2.8,1.7),(-1.9,2.2)],.5,s,.6),kamzed([(2.7,1.7),(1.9,2.3)],.45,s+1,.55),trsy(lambda a,b:((a-.5)*5.6,3.5-abs(a-.5)*2.6,.2-b*2.2),12,s)])
 @r_
 def prastrom(s): g=nasad(zjednodus(n('TwistedTree_%d'%(1+s%5)),.45),0,-.4,0,m=[1.05,.62,1.05]); return spoj([g.natri('#6a7c46',['m_pine','m_birch','m_round','m_oval','m_small']).priz(1,['m_pine','m_birch','m_round','m_oval','m_small'])]+[P('Mushroom_Common',2*math.cos(a),1.8*math.sin(a),vys=.5,cil=160) for a in (1,2.4,4)])
 @r_
-def gejzir(s): return spoj([kopec(2.5,.5,'pathrocks','#b9ae9c',s,6,20,1.3),kruhk(.8,.42,.3,s,'#c9c2b4').t(0,.28,0),kotouc(.72,'#7fb4b8',.50),kotouc(1.35,'#8fb8b4',.36,n_=18).t(0,-.02,0)])
+def gejzir(s):
+    def misa(R,h,x,z,c,v_,s1):   # mísa z usazenin: kráter s okrajem, uvnitř voda
+        g=kopec(R,h,'plaster',c,s1,18,36,1.15); d=np.hypot(g.P[:,0],g.P[:,2])/R; k=np.clip((.47-d)/.10,0,1); y0=g.P[:,1:2].copy(); st=h/6; g.P[:,1]=np.where(d>.47,np.round(g.P[:,1]/st)*st*.7+g.P[:,1]*.3,g.P[:,1]); g.P[:,1]-=(k*h*.60).astype(np.float32); pr=.84+.16*np.sin(y0*34/h+s1)+.08*np.sin(g.P[:,:1]*7)*np.cos(g.P[:,2:]*6); g.C=(g.C*np.clip(pr,.6,1.1)).astype(np.float32); g.C[d<.44]*=.72; g=normaly(g); return spoj([g,kotouc(R*.42,v_,h*.47,'plaster',20,s1)]).t(x,0,z)
+    L=[misa(2.3,1.15,0,0,'#b9b3a6','#5f9aa0',s),misa(1.25,.52,2.0,1.15,'#b1a797','#6d9a96',s+2),misa(1.0,.36,-1.9,1.35,'#aaa08f','#7b978a',s+5),misa(.8,.28,1.1,2.35,'#aca290','#7d998c',s+7),kopec(3.7,.16,'pathrocks','#b7a68e',s,5,30,1.1)]
+    return spoj(L+[P('Rock_Medium_1',-2.3,-.9,-.2,ry=30,m=.55),P('Rock_Medium_2',2.5,-1.0,-.2,ry=80,m=.42),P('Rock_Medium_3',-.6,-2.3,-.2,ry=140,m=.5),P('Rock_Medium_4',-3.0,.6,-.1,ry=10,m=.3),P('Rock_Medium_3',3.1,.5,-.1,ry=60,m=.28)])
 IK.update({
 'v_stit':lambda s:stit_(),'v_zbroj':lambda s:zbroj_(),'v_mec':lambda s:vz(mec_(),1.9).t(rz=28),
 'v_n_kompas':lambda s:nasad(zjednodus(gt('compass_base'),.6),sir=1.3).t(rx=28),'v_n_cocka':lambda s:vz(gt('magnifying_glass'),1.8).t(rz=-24),'v_n_klic':lambda s:nasad(nastoj(gt('key_A')),vys=1.7).barva('#b0a090').t(rz=-24),
