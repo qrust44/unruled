@@ -25,7 +25,7 @@
 - **Jen pro počítač.** Telefon a tablet bez myši dostane lístek s odkazem, hlídá `test/telefon.cjs`. Nejužší zkoušené okno má 500 px.
 - Srozumitelnost pro člověka, který hry nehraje: běžná slova, na každé obrazovce jedno zřejmé tlačítko, pod mapkou vždy rada, co dál (`rada` v `js/app.js`).
 - Když přibude soubor v `js/` nebo v `modely/`, patří do `CORE` v `sw.js` a do počtu `SOUBORU` v `js/nacitani.js` (hlídá `nastroje/kontrola.mjs`).
-- Při změně zvednout verzi (viz README) a spustit `npm test`. Po změně oken a stylů `test/rozvrzeni.cjs` ve dvanácti velikostech (`z0` až `z11`, jdou souběžně) v Chromiu i ve WebKitu a `test/divoch.cjs` aspoň na čtyřech semínkách. `test/ovladani.cjs` má díly 0 až 3, `test/hra.cjs` 0 a 1, `test/pribylo.cjs` 0 až 2.
+- Při změně zvednout verzi (viz README) a spustit `npm test`. Po změně oken a stylů `test/rozvrzeni.cjs` ve dvanácti velikostech (`z0` až `z11`, jdou souběžně) v Chromiu i ve WebKitu a `test/divoch.cjs` aspoň na čtyřech semínkách. `test/ovladani.cjs` má díly 0 až 3, `test/hra.cjs` 0 až 2, `test/pribylo.cjs` 0 až 2.
 
 <!-- společná pravidla: začátek (zdroj je qrust44/hrot tools/rules/shared.md; měnit tam a zkopírovat do všech projektů) -->
 ## Společná pravidla všech Hrotových projektů

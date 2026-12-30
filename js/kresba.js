@@ -62,6 +62,8 @@ export function kresba(platno, { kvalita = 1 } = {}) {
   /** Roj věcí jednoho druhu; založí se, až když je poprvé potřeba. */
   const roj = (k, f, max, o = {}) => { let r = roje[k]; if (!r) { r = roje[k] = new Roj(f(), o.mat || ML, max, o); S.add(r.e); } return r; };
   const stromR = (d, v, dal) => roj(`s${d}${v}${dal ? 'd' : ''}`, () => stromT(d, v, dal), dal ? 1500 : 170, { mat: dal ? ML : MS, dm: DS, stin: !dal });
+  /** Pro testy: roje, které mají být vidět, ale kreslí nula nebo nesmysl trojúhelníků. */
+  K.prazdne = () => Object.entries(roje).filter(([, r]) => { const d = r.g.drawRange, n = r.g.attributes.position?.count || 0; return r.n > 0 && !(n > 0 && Number.isFinite(d.start) && (d.count === Infinity || d.count > 0)); }).map(([k]) => k); K.stromu = () => Object.entries(roje).reduce((q, [k, r]) => q + (k[0] === 's' ? r.n : 0), 0);
   const MS = latka(U, { dvoji: 1, pruhled: 2 }), MV = latka(U, { dvoji: 1 });
   /** Ťuknutí do věci: na okamžik se zachvěje. */
   K.zatres = (co, id) => { tres.set(co + id, { t: 0, co, id }); };
