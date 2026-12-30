@@ -1,5 +1,5 @@
 // Tvář hráče vlevo dole. Ukazuje, jak na tom je (zdraví, hlad, síla, dech), co dělá a co se právě stalo, a mezitím se rozhlíží a mrká.
-import { podobizna } from './figurka.js';
+import { podobizna } from './podoba.js';
 const KLID = { oci: 1, usmev: 1, pohled: 0, oboci: 0, zved: 0 };
 /** Krátké výrazy po nějaké události: [jak dlouho v sekundách, výraz, barva pozadí]. */
 const UDALOST = {
@@ -17,7 +17,7 @@ export function nalada(V, D = {}) {
   if (D.leze) Object.assign(v, { usta: 'zuby', oboci: -.9 }); else if (D.prace) Object.assign(v, { oboci: -.6, usmev: Math.min(v.usmev, .2) });
   if (V.dech < 45) Object.assign(v, { usta: 'dech', pot: true }); return v;
 }
-/** Vrátí { platno, stalo(co), kresli(cas, vzhled, V, D, pozadi) }; kreslí se dvanáctkrát za sekundu, víc není na papíru vidět. */
+/** Vrátí { platno, stalo(co), kresli(cas, vzhled, V, D, pozadi) }; kreslí se dvanáctkrát za sekundu, víc není vidět. */
 export function tvarHrace(klid = false) {
   const p = document.createElement('canvas'); p.width = p.height = 208; const c = p.getContext('2d'); let ud = null, nic = null, dalsi = 3, mrk = 2, zivl = 0, posl = -1, spal = false;
   return { platno: p, get vyraz() { return ud?.k || ''; }, stalo(k) { if (UDALOST[k] && !(ud && ud.k === 'au' && ud.zb > .4)) ud = { k, zb: UDALOST[k][0] }; },
@@ -27,5 +27,5 @@ export function tvarHrace(klid = false) {
       if (nic) v = { ...v, ...nic.v, usmev: Math.min(nic.v.usmev ?? v.usmev, v.usmev < 0 ? v.usmev : 9), usta: v.usta }; if (zivl > 0) { zivl -= dt; v = { ...v, usta: 'ziv', oci: 0, zved: 1.4 }; } if (mrk < 0) v.oci = 0; if (D.spi) { zivl = 0; spal = true; } else if (spal) { spal = false; zivl = 1.4; }
       if (ud) { v = { ...v, usta: undefined, mrka: 0, ...UDALOST[ud.k][1] }; poz = UDALOST[ud.k][2] || poz; } if (V.zdravi < 25 && !ud) poz = '#7d4a48';
       const ry = klid ? -.15 : -.15 + (v.pohled || 0) * .28 + (ud?.k === 'au' ? Math.sin(t * 30) * .12 : 0); podobizna(c, 208, 208, look, ry, { vek: D.vek, cas: t, vyraz: v, blizko: 1 }, poz);
-      if (D.spi) { c.fillStyle = '#e9dec5'; for (let i = 0; i < 3; i++) { const u = (t * .35 + i / 3) % 1; c.globalAlpha = Math.sin(u * Math.PI); c.font = `800 ${18 + u * 22}px Alegreya, serif`; c.fillText('z', 140 + u * 34, 78 - u * 44); } c.globalAlpha = 1; } } };
+      if (D.spi) { c.fillStyle = '#e9dec5'; for (let i = 0; i < 3; i++) { const u = (t * .35 + i / 3) % 1; c.globalAlpha = Math.sin(u * Math.PI); c.font = `600 ${18 + u * 22}px BC, sans-serif`; c.fillText('z', 140 + u * 34, 78 - u * 44); } c.globalAlpha = 1; } } };
 }

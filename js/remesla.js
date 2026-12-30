@@ -12,11 +12,14 @@ export function hotovoR(s, k, kv) { const p = ja(s); if (!Object.values(DILNY).s
 /** Z jednoho dřeva jsou dvě louče. */
 export function udelejLouc(s) { const p = ja(s); if (!p || p.ma.drevo < 1) return false; p.ma.drevo--; dej(p, 'louc', 2); return true; }
 /* ---------- kuchyně ---------- */
-export const SUROV = ['jidlo', 'ryba', 'houby', 'byliny', 'med'], HRNEC = 4;
+/** Ze dřeva a kamene jsou čtyři šípy. */
+export function udelejSipy(s) { const p = ja(s); if (!p || p.ma.drevo < 1 || p.ma.kamen < 1) return false; p.ma.drevo--; p.ma.kamen--; dej(p, 'sipy', 4); return true; }
+export const SUROV = ['jidlo', 'maso', 'ryba', 'houby', 'byliny', 'med'], HRNEC = 4;
 /** Recepty: suroviny podle abecedy, u účinek, n kolik je z toho porcí. */
 export const RECEPTY = {
   kase: { s: ['jidlo', 'jidlo'], u: 'nalada', n: 2 }, pecena: { s: ['ryba', 'ryba'], u: 'sila', n: 2 }, polevka: { s: ['byliny', 'ryba'], u: 'teplo', n: 2 }, houbova: { s: ['byliny', 'houby'], u: 'dech', n: 2 }, smazenice: { s: ['houby', 'jidlo'], u: 'nalada', n: 2 }, medove: { s: ['jidlo', 'med'], u: 'rychle', n: 2 }, caj: { s: ['byliny', 'med'], u: 'zdravi', n: 2 }, glazura: { s: ['med', 'ryba'], u: 'dech', n: 3 },
-  dusene: { s: ['byliny', 'houby', 'jidlo'], u: 'teplo', n: 4 }, naHreben: { s: ['byliny', 'ryba', 'ryba'], u: 'sila', n: 4 }, kolac: { s: ['jidlo', 'jidlo', 'med'], u: 'rychle', n: 4 }, nocni: { s: ['byliny', 'byliny', 'houby'], u: 'noc', n: 2 }, chowder: { s: ['houby', 'jidlo', 'ryba'], u: 'zdravi', n: 4 }, hostina: { s: ['byliny', 'houby', 'jidlo', 'ryba'], u: 'vse', n: 5 } };
+  dusene: { s: ['byliny', 'houby', 'jidlo'], u: 'teplo', n: 4 }, naHreben: { s: ['byliny', 'ryba', 'ryba'], u: 'sila', n: 4 }, kolac: { s: ['jidlo', 'jidlo', 'med'], u: 'rychle', n: 4 }, nocni: { s: ['byliny', 'byliny', 'houby'], u: 'noc', n: 2 }, chowder: { s: ['houby', 'jidlo', 'ryba'], u: 'zdravi', n: 4 }, hostina: { s: ['byliny', 'houby', 'jidlo', 'ryba'], u: 'vse', n: 5 },
+  steak: { s: ['maso', 'maso'], u: 'sila', n: 3 }, gulas: { s: ['byliny', 'houby', 'maso'], u: 'teplo', n: 5 }, masoMed: { s: ['maso', 'med'], u: 'rychle', n: 3 }, pasteka: { s: ['jidlo', 'maso'], u: 'zdravi', n: 3 } };
 const KLIC = Object.fromEntries(Object.entries(RECEPTY).map(([k, r]) => [r.s.join(), k]));
 export const recept = (S) => KLIC[[...S].sort().join()] || '';
 /** Účinky jídel: jak dlouho v herních minutách. */

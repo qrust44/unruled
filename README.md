@@ -1,10 +1,10 @@
 # Unruled
 
-Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lodi se sekerou a trochou jídla a je jeden z obyvatel, ne král: seznamuje se, staví si dům, prozkoumává neznámý kraj a rozhoduje v příbězích sousedů. Svět je inspirovaný středověkým Islandem a vybarvuje se tam, kam hráč dojde. Čím víc hráč zažije, tím víc se toho otevírá, i věci, které tam nepatří.
+Hra v prohlížeči o malém údolí, kde nikdo nevládne. Hráč vystoupí z lodi se sekerou a trochou jídla a je jeden z obyvatel, ne král: seznamuje se, staví si dům, prozkoumává neznámý kraj a rozhoduje v příbězích sousedů. Svět je inspirovaný středověkým Islandem: velké siluety v mlze, teplé světlo v dálce, a kam hráč nedošel, tam leží hustá mlha. Čím víc hráč zažije, tím víc se toho otevírá, i věci, které tam nepatří.
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 2.3.0. Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verze 2.0 jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.3.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -42,15 +42,18 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/zivot.js` | slavnosti, vyprávění u ohně, hvězdy, dopisy, pěšiny, škody po bouři, stárnutí a dědictví |
 | `js/zahady.js` | záhady: stopy, svědci a rozhodnutí |
 | `js/dila.js` | okna s malými hrami k předchozím souborům |
-| `js/kresba.js` | kreslení světa (three.js): vrstvy krajiny, objevování, voda, oheň a kouř, počasí, světlo |
-| `js/figurka.js`, `js/karty.js`, `js/papir.js` | postavy; stromy, rostliny a zvířata; štětec, listí, stíny a zrno |
+| `js/kresba.js` | kreslení světa (three.js): krajina, mlha, světlo podle hodiny, kamera, počasí |
+| `js/latky.js` | shadery: země, voda, obloha, hory, oheň, mlha a závěrečný obraz |
+| `js/telo.js`, `js/priroda.js` | postavy a zvířata z kostí; stromy, tráva a kameny |
+| `js/podoba.js` | podobizny, obrázky věcí a mlžné pozadí tvorby postavy |
+| `js/sceny.js`, `js/nastroje.js` | činnosti předvedené ve světě (šplhání, rituály); nástroje v ruce a skener |
 | `js/pokoje.js`, `js/veci.js` | vnitřky domů, nábytek a truhly; věci v inventáři a na liště |
 | `js/hrani.js`, `js/klavesy.js`, `js/zvuk.js` | práce vlastníma rukama; klávesy a jejich změna; zvuky |
 | `js/oblicej.js` | tvář hráče vlevo dole: nálada podle zdraví, hladu, síly a dechu, reakce na události |
-| `js/mapa.js`, `js/diorama.js` | mapa a náhledy krajin; krajina v úvodu a za postavou |
+| `js/mapa.js` | mapa a náhledy krajin |
 | `js/tvary.js`, `js/vzhledy.js` | tvary domů a staveb; oblečení a účesy |
 | `js/app.js` | okna a ovládání |
-| `js/texty.js`, `js/texty2.js` | texty `[anglicky, česky]` |
+| `js/texty.js`, `js/texty2.js`, `js/texty3.js` | texty `[anglicky, česky]` |
 | `js/ikony.js`, `js/nacitani.js` | znaky surovin a počasí; načítací obrazovka |
 | `js/three.js` | knihovna three.js, zmenšená z `nastroje/three-vstup.mjs` |
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
@@ -63,6 +66,6 @@ Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE
 
 ## Licence
 Vlastní kód, texty a obrázky: [MIT](LICENSE), © Hrot. Cizí části mají dál svou licenci:
-- písma Alegreya a Alegreya Sans v `pisma/`: SIL OFL
-- tvary písmen v logu podle IM Fell Double Pica (`nastroje/pismo/`): SIL OFL
+- písma Barlow Condensed a Barlow Semi Condensed v `pisma/`: SIL OFL
+- písmena loga z písma Spectral (`nastroje/pismo/`): SIL OFL
 - three.js (`js/three.js`): MIT, © three.js authors
