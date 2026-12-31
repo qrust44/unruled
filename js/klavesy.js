@@ -1,7 +1,7 @@
 // Klávesy, které si hráč může změnit. Celá hra pracuje s výchozími kódy; tady se zmáčknutá klávesa přeloží na výchozí kód té činnosti, kterou má na sobě.
 /** [skupina, výchozí kód, text] v pořadí, jak jsou v nastavení. */
 export const KLAVESY = [['chuze', 'KeyW', 'kl_nahoru'], ['chuze', 'KeyS', 'kl_dolu'], ['chuze', 'KeyA', 'kl_vlevo'], ['chuze', 'KeyD', 'kl_vpravo'], ['chuze', 'ShiftLeft', 'kl_beh'], ['chuze', 'Space', 'kl_skok'],
-  ['cin', 'KeyE', 'kl_akce'], ['cin', 'KeyF', 'kl_uder'], ['cin', 'Backquote', 'kl_uhyb'], ['cin', 'KeyT', 'kl_sken'], ['cin', 'KeyX', 'kl_jist'], ['cin', 'KeyG', 'kl_mavat'], ['cin', 'KeyZ', 'kl_sed'],
+  ['cin', 'KeyE', 'kl_akce'], ['cin', 'KeyF', 'kl_uder'], ['cin', 'Backquote', 'kl_uhyb'], ['cin', 'KeyO', 'kl_hroz'], ['cin', 'KeyY', 'kl_ustup'], ['cin', 'KeyT', 'kl_sken'], ['cin', 'KeyX', 'kl_jist'], ['cin', 'KeyG', 'kl_mavat'], ['cin', 'KeyZ', 'kl_sed'],
   ['okna', 'KeyI', 'bJa'], ['okna', 'KeyM', 'bMapa'], ['okna', 'KeyC', 'bVyroba'], ['okna', 'KeyB', 'bStavet'], ['okna', 'KeyK', 'bRozvoj'], ['okna', 'KeyL', 'bLide'], ['okna', 'KeyJ', 'bSaga'], ['okna', 'KeyH', 'napoveda'],
   ['pohled', 'KeyQ', 'kl_otL'], ['pohled', 'KeyR', 'kl_otP'], ['pohled', 'PageUp', 'kl_vys'], ['pohled', 'PageDown', 'kl_niz'], ['pohled', 'KeyV', 'kl_shora'], ['pohled', 'KeyN', 'kl_najdi'], ['pohled', 'KeyU', 'kl_foto'], ['pohled', 'Equal', 'kl_bliz'], ['pohled', 'Minus', 'kl_dal'],
   ['cas', 'KeyP', 'kl_pauza'], ['cas', 'Comma', 'kl_r1'], ['cas', 'Period', 'kl_r3'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ['pas', 'Digit' + i, 'kl_p' + i])];

@@ -96,7 +96,7 @@ button.zn{pointer-events:auto;translate:none!important}
 .zn.en{--zb:var(--p);color:var(--i);padding:.25em .75em .3em .45em;gap:.5em;box-shadow:none}.zn.en span{display:grid}.zn.en:hover{--zb:var(--p3)}.zn.en kbd{background:var(--rb);color:#fff6e4;border-color:var(--i);font-size:.95em}
 .zn.mys{flex-direction:column;gap:0;text-align:center}
 /* ---- co tu jde dělat ---- */
-#menu{position:fixed;z-index:12;color:var(--i);padding:12px 12px 14px;display:flex;flex-direction:column;align-items:stretch;min-width:12rem;max-width:min(20rem,calc(100vw - 16px));isolation:isolate}#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--p);}#menu>b{font:600 1.3rem/1.15 BC,sans-serif;padding:0 .4em}#menu>small{color:#c9bda1;padding:0 .5em 4px;font-size:.95rem}#menu button{color:var(--i);min-height:2.1em;padding:.32em .5em}#menu button:hover{--b:var(--rb)}#menu button.hl{color:#fff6e4}#menu button.zle{color:#f0a0b0}#menu button.tichy{color:#c9bda1}
+#menu{position:fixed;z-index:12;color:var(--i);padding:12px 12px 14px;display:flex;flex-direction:column;align-items:stretch;min-width:12rem;max-width:min(20rem,calc(100vw - 16px));isolation:isolate}#menu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--p);}#menu{overflow-y:auto}#menu>*{flex:none}#menu>b{font:600 1.3rem/1.15 BC,sans-serif;padding:0 .4em}#menu>small{color:#c9bda1;padding:0 .5em 4px;font-size:.95rem}#menu button{color:var(--i);min-height:2.1em;padding:.32em .5em}#menu button:hover{--b:var(--rb)}#menu button.hl{color:#fff6e4}#menu button.zle{color:#f0a0b0}#menu button.tichy{color:#c9bda1}
 .klav #menu button:focus{--b:var(--rb);outline:0}.klav #hovor .vol button:focus{--b:var(--p3);outline:0}.klav #hovor .vol button.hl:focus{--b:var(--rb2)}.klav #okno .telo button:focus{outline:3px solid var(--r)}
 .karta{display:flex;gap:16px;align-items:flex-start}.karta .por,.lid .por{border:3px solid var(--e)}.karta>div{flex:1;min-width:0;display:grid;gap:5px;justify-items:start}.karta button{margin-left:-.5em}
 .rada2{display:flex;flex-wrap:wrap;gap:6px}
@@ -203,6 +203,7 @@ canvas.dilo{width:100%;height:auto;aspect-ratio:720/340;border:3px solid var(--k
 .zna{color:var(--r);font-weight:700}.recky{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:6px}.recky button{width:100%}
 .mrv button::before{content:none}.cislo{font:600 1.5rem/1 BC,sans-serif;color:var(--r)}
 .zvO{display:flex;gap:16px;align-items:center}.zvO img{width:128px;height:128px;object-fit:contain}
+.mis.zvy>div{grid-template-columns:auto 1fr;column-gap:12px}.mis.zvy .iko{display:block;grid-row:1/4}.mis.zvy small{grid-column:2}
 .mis.sb{grid-template-columns:repeat(auto-fill,minmax(10rem,1fr))}.mis.sb>div{display:grid;gap:0}.mis.sb small{color:var(--s)}
 .vel3.tem small{display:block;font:500 .9rem BS,sans-serif}.mr.m1b{grid-column:1/-1}
 .zatmi{position:fixed;inset:0;z-index:8;background:#0f110c;pointer-events:none;animation:zatmi .9s ease-out forwards}@keyframes zatmi{0%{opacity:1}100%{opacity:0}}
@@ -241,6 +242,7 @@ button.hl,.bt.hl{color:#fff6e4}button[aria-pressed=true],button[aria-selected=tr
 #okno.o-smena{width:min(940px,calc(100vw - 32px));max-width:none}.o-smena .dva{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.o-smena .m8{width:auto;min-height:59px}.o-smena .vaha{max-width:none}
 .vaha .pr{width:100%;min-width:0;border:1.5px solid #4c4a39}
 #napis{top:10vh}#znacky{transition:opacity .25s}body:has(#napis div) #znacky{opacity:.3}
+@media (max-width:620px){#napis{top:auto;bottom:186px}}
 #cas b,#cas span,#rada>*{text-shadow:0 0 3px #000,0 0 7px #000d,0 0 13px #000b,0 1px 2px #000}
 .slot:not(.pr){background:radial-gradient(circle at 50% 46%,#59614c 0,#373d2d 52%,#1f2318 100%)}.slot:not(.pr) img{filter:drop-shadow(0 0 1px #d9dcc4aa) drop-shadow(0 1px 1px #0009)}button.slot:not(.pr):hover,.slot.vyb:not(.pr){background:radial-gradient(circle at 50% 46%,#6d785a 0,#454e37 52%,#262c1d 100%)}
 #okno.sv:not(.velke){inset:auto 0 12px 0;margin:0 auto;height:auto;width:min(37rem,calc(100vw - 28px))}#okno.sv>header{padding:7px 12px 0 20px;min-height:0}#okno.sv h2{font-size:1.25rem}#okno.sv>header button{height:1.8em;min-height:0}#okno.sv .telo{padding:2px 20px 12px;gap:6px}#okno.sv .telo>.ti{font-size:.98rem;margin:0}#okno.sv .rada2{margin:0}#okno.sv::before{opacity:.86}canvas.dilo.pas{aspect-ratio:720/118;border:0;outline:0;background:none}body:has(#okno.sv) :is(#znacky,#rada){visibility:hidden}

@@ -1,0 +1,41 @@
+// Výtvory, které mají lidé na sobě a doma: co kdo nosí, co kde visí nebo stojí a kdo si toho všimne. Bez grafiky.
+import { ja, kdo, dal, zmen, pam, hlas, saga, sance, omez, dosp, najdiB } from './sim.js';
+import { vLasce, vOdporu, nazevV, obrazV } from './touhy.js'; import { pokoj, doma, vDome } from './pokoje.js'; import { nahoda } from './svet.js';
+/** Kam na těle věc patří. */
+export const NOSIT = { maska: 'hlava', nahrdelnik: 'krk', amulet: 'krk' }, MISTA_T = ['hlava', 'krk'];
+/** Co se dá dát domů: na zeď, nebo na zem ke zdi či doprostřed. v = velikost, y = jak vysoko je spodek. */
+export const DOMU = { obraz: { zed: 1, v: .7, y: 1.12 }, vlajka: { zed: 1, v: 1, y: .92 }, maska: { zed: 1, v: .5, y: 1.22 }, koberec: { zem: 1, v: 1.5 }, vycpane: { v: .62 }, rezba: { v: .46 }, soska: { v: .46 }, lucerna: { v: .5 }, napis: { v: .85 }, hracka: { v: .42 }, kniha: { v: .34 }, kolac: { v: .36 }, jidloT: { v: .34 } };
+const z99 = (v) => omez(v, 0, 100);
+/** Co má člověk p právě na sobě: { hlava, krk }. */
+export function naSobe(p) { const o = {}; if (!p.nos || !p.vyt?.length) return o; for (const m of MISTA_T) { const v = p.nos[m] && p.vyt.find((x) => x.id === p.nos[m]); if (v && NOSIT[v.f] === m) o[m] = v; } return o; }
+/** Tvary toho, co má člověk na sobě, pro kreslení. */
+export const tvaryNa = (p) => { const N = naSobe(p); return N.hlava || N.krk ? { hlava: N.hlava ? obrazV(N.hlava) : '', krk: N.krk ? obrazV(N.krk) : '' } : null; };
+export function oblec(s, p, id) { const v = p.vyt?.find((x) => x.id === id), m = v && NOSIT[v.f]; if (!m) return false; delete v.doma; (p.nos ||= {})[m] = id; return true; }
+export const svlec = (p, id) => { if (!p.nos) return false; for (const m of MISTA_T) if (p.nos[m] === id) { p.nos[m] = 0; return true; } return false; };
+export const maNaSobe = (p, id) => MISTA_T.some((m) => p.nos?.[m] === id);
+/** Soused se rozhodne, co si vezme: co miluje, nosí pořád, masku jen někdo a co nesnáší, na sebe nedá. */
+export function vyberSi(s, p) { if (p.id === s.hrac || !p.vyt?.length) return; for (const m of MISTA_T) { const A = p.vyt.filter((v) => NOSIT[v.f] === m && !vOdporu(s, p, v.tm)), nej = A.find((v) => vLasce(s, p, v.tm)) || (m === 'krk' || p.o.zved > .35 ? A.at(-1) : null); (p.nos ||= {})[m] = nej ? nej.id : 0; } }
+/* ---------- doma ---------- */
+const PAM = new Map();
+/** Výtvory v domě d: [{ v, p, x, z, y, ry, zed }]. Soused vystaví, co nenosí a nesnáší; hráč to, co sám pověsí. */
+export function vyzdoba(s, d) {
+  const L = []; for (const p of s.lide) if (p.vyt?.length) for (const v of p.vyt) if (DOMU[v.f] && (p.id === s.hrac ? v.doma === d.id : p.dum === d.id && !maNaSobe(p, v.id) && !vOdporu(s, p, v.tm))) L.push([v, p]);
+  const kl = d.id + d.typ + d.seme + '|' + JSON.stringify(d.vyb || 0) + L.map(([v]) => v.id).join(); let R = PAM.get(kl); if (R && R.s === s.seed) return R.V; const V = rozmisti(d, L); if (PAM.size > 80) PAM.clear(); PAM.set(kl, { s: s.seed, V }); return V; }
+function rozmisti(d, L) {
+  const P = pokoj(d), { w, h } = P, stan = d.typ === 'stan', r = nahoda(d.seme * 13 + 5), V = [], VYS = ['krb', 'police', 'stav', 'lampa'], okna = stan ? [] : h > 2 ? [-.9] : [0], zed = [], zem = [];
+  const steny = [[(u) => [u, -h + .03], 0, w, (v) => Math.abs(v.z + h) < 1 && [v.x, v.a], w > 2 && !stan ? [[-w * .45 + .11, .24], [w * .5, .14]] : []], [(u) => [-w + .03, u], Math.PI / 2, h, (v) => Math.abs(v.x + w) < .8 && [v.z, v.b], okna.map((u) => [u, .34])], [(u) => [w - .03, u], -Math.PI / 2, h, (v) => Math.abs(v.x - w) < .8 && [v.z, v.b], okna.map((u) => [u, .34])]];
+  for (const [kde, ry, l, pr, plno] of steny) { const B = [...plno]; for (const v of P.veci) if (VYS.includes(v.k)) { const q = pr(v); if (q) B.push(q); } zed.push({ kde, ry, l, B }); }
+  for (const [v, p] of L) { const D = DOMU[v.f]; if (D.zem) { if (V.some((q) => q.v.f === v.f)) continue; V.push({ v, p: p.id, x: 0, z: .55, y: .008, ry: 0, m: D.v, a: 0 }); continue; }
+    if (D.zed) { const s2 = (v.f === 'maska' ? .3 : v.f === 'vlajka' ? .56 : .66) / 2 + .06; let hot = 0; for (const S of zed) { if (hot) break; for (let i = 0, n = Math.floor((S.l * 2 - .5) / .15); i < n && !hot; i++) { const j = i % 2 ? n - 1 - (i >> 1) : i >> 1, u = -S.l + .25 + s2 + j * .15; if (u + s2 > S.l - .12 || S.B.some(([c, a]) => Math.abs(c - u) < a + s2)) continue; const [x, z] = S.kde(u); S.B.push([u, s2]); V.push({ v, p: p.id, x, z, y: stan ? D.y - .28 : D.y, ry: S.ry, m: D.v, zed: 1, a: 0 }); hot = 1; } } continue; }
+    const a = D.v * .34; let nej = null; for (let i = 0; i < 40 && !nej; i++) { const st = Math.floor(r() * 3), u = r() * 2 - 1, o = a + .08, x = st === 0 ? u * (w - o) : (st === 1 ? -1 : 1) * (w - o), z = st === 0 ? -h + o : u * (h - o); if (Math.abs(x) < .8 && z > h - 1.2) continue; if (P.veci.some((q) => q.a && Math.abs(x - q.x) < q.a + a + .03 && Math.abs(z - q.z) < q.b + a + .03) || zem.some((q) => Math.hypot(q[0] - x, q[1] - z) < q[2] + a + .05)) continue; nej = [x, z]; } if (!nej) continue; zem.push([...nej, a]); V.push({ v, p: p.id, x: nej[0], z: nej[1], y: 0, ry: Math.atan2(-nej[0], -nej[1] * .7 + .4), m: D.v, a: a * .8 }); }
+  return V; }
+export const povesit = (s, id) => { const j = ja(s), d = vDome(s), v = j?.vyt?.find((x) => x.id === id); if (!v || !d || !DOMU[v.f] || d.pro !== j.id && j.dum !== d.id) return false; svlec(j, id); v.doma = d.id; if (!vyzdoba(s, d).some((q) => q.v.id === id)) { delete v.doma; return false; } return true; };
+export const sundat = (s, id) => { const v = ja(s)?.vyt?.find((x) => x.id === id); if (!v?.doma) return false; delete v.doma; return true; };
+/** Vezme cizí věc ze zdi. Kdo je doma vzhůru, vidí to. */
+export function vezmiZdi(s, id) { const j = ja(s), d = vDome(s), q = d && vyzdoba(s, d).find((x) => x.v.id === id), p = q && kdo(s, q.p); if (!p || p === j || (j.vyt || []).length >= 24) return null; p.vyt = p.vyt.filter((v) => v.id !== id); (j.vyt ||= []).push(q.v); const V = doma(s, d); for (const x of V) { zmen(x, j, x === p ? -20 : -12, 2); pam(s, x, 'krad', j.id); } if (V.length) { hlas(s, 'cH_mojeBylo', [V[0]], 'zle'); saga(s, 'ozKrad', [j, p, nazevV(q.v)], 'zle'); } return { vid: V.length, v: q.v }; }
+/* ---------- kdo si čeho všimne ---------- */
+/** První pohled na věc, kterou má q na sobě. Vrátí 'ma', 'ne', 'nic', nebo ''. */
+export function prvniPohled(s, p, q) { for (const v of Object.values(naSobe(q))) { const W = p.vsim ||= []; if (W.includes(v.id)) continue; W.push(v.id); if (W.length > 24) W.shift(); if (v.jm === p.jm) continue; const k = vLasce(s, p, v.tm) ? 'ma' : vOdporu(s, p, v.tm) ? 'ne' : 'nic'; zmen(p, q, k === 'ma' ? 6 : k === 'ne' ? -5 : v.q > 1 ? 2 : .5, 2); p.nalada = z99(p.nalada + (k === 'ma' ? 4 : k === 'ne' ? -3 : 0)); return { k, v }; } return null; }
+export function ozdobyMinuta(s) { if (s.t % 10) return; const j = ja(s); if (s.t % 120 === 0) for (const p of s.lide) vyberSi(s, p); if (!j) return;
+  for (const q of s.lide) { if (q.uvnitr || q.pryc || !q.nos || q === j && (s.jinde || j.vDome) || !Object.values(naSobe(q)).length) continue; for (const p of s.lide) if (p !== j && p !== q && !p.uvnitr && !p.pryc && p.vek >= 4 && s.hovor?.id !== p.id && dal(p, q) < 6 && sance(s, .3)) { const r = prvniPohled(s, p, q); if (!r) continue; if (!p.cesta.length && p.poza !== 'lez') p.kam = [q.x, q.z]; if (q === j) { if (r.k !== 'nic' || r.v.q > 1) hlas(s, 'ozVidi_' + (r.k === 'nic' ? 'ok' : r.k), [p, nazevV(r.v)], r.k === 'ne' ? 'lide' : 'dobre'); (s.vsimli ||= []).push([p.id, r.k]); if (s.vsimli.length > 6) s.vsimli.shift(); } else if (r.k !== 'nic' && dosp(p)) saga(s, 'ozSam_' + r.k, [p, q, nazevV(r.v)], 'lide'); } } }
+export function opravOzdoby(s) { const c = Number.isFinite; for (const p of s.lide) { if (p.nos !== undefined) { if (!p.nos || typeof p.nos !== 'object' || Array.isArray(p.nos)) delete p.nos; else for (const k in p.nos) if (!MISTA_T.includes(k) || !c(p.nos[k])) delete p.nos[k]; } if (p.vsim !== undefined && !Array.isArray(p.vsim)) delete p.vsim; if (p.vsim) p.vsim = p.vsim.filter(c).slice(-24); if (Array.isArray(p.vyt)) for (const v of p.vyt) if (v.doma !== undefined && !(c(v.doma) && najdiB(s, v.doma))) delete v.doma; } if (!Array.isArray(s.vsimli)) s.vsimli = []; else s.vsimli = s.vsimli.filter((q) => Array.isArray(q) && c(q[0]) && ['ma', 'ne', 'nic'].includes(q[1])); }

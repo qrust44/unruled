@@ -6,7 +6,7 @@ Je to čistý sandbox: hra nemá příběh, úkoly ani cíle a nikam hráče nep
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.9.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.10.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání
@@ -41,6 +41,9 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `js/svet.js` | krajina ze semínka: čtyři druhy, tři velikosti, místa, skrýše, hledání cesty |
 | `js/postup.js` | přímá chůze, běh a dech, dovednosti, výbava, truhly, deník, milníky |
 | `js/mluva.js` | rozhovory: co se dá říct a jak na to kdo zareaguje |
+| `js/ozdoby.js`, `js/nameti.js` | výtvory na lidech a v domech, námět vytvořený do věci |
+| `js/zvyky.js` | zvyky osady, které vznikají z opakování |
+| `js/spor.js`, `js/rec.js` | spory beze zbraní, řeč těla |
 | `js/touhy.js` | vnitřní život lidí: záliby, nálady a přání skládaná z volných dílů, výtvory z čehokoli |
 | `js/prani.js` | domluvy: kdo co po kom chce, co za to dá, odmítnutí, smlouvání, sliby splněné i porušené |
 | `js/nahoda.js` | náhodné události světa, skládané ze stejných dílů |
@@ -73,7 +76,7 @@ a otevřít `http://localhost:8123/`. Offline kopie se doma zapíná jen adresou
 | `nastroje/` | logo, ikona, náhled, kontrola před vydáním |
 
 ## Testy
-`npm test` zkontroluje stránku, texty, rozhovory, přání a domluvy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/prekazky.cjs` (do každé věci se dojde ze všech stran, nesmí se jí projít ani v ní uvíznout, díly 0 až 2), `test/pribylo.cjs` (zvířata, dílny, jeskyně, loď, slavnosti, přání, výtvory a dědictví, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
+`npm test` zkontroluje stránku, texty, rozhovory, přání a domluvy, simulaci (stejný běh po uložení a načtení), náhodné hraní a poškozené světy. V prohlížeči (Playwright, server na 8123): `test/hra.cjs` (nový život od úvodu po uložení), `test/ovladani.cjs` (všechno klávesnicí, díly 0 až 3), `test/prekazky.cjs` (do každé věci se dojde ze všech stran, nesmí se jí projít ani v ní uvíznout, díly 0 až 2), `test/zive.cjs` (věci na sobě a doma, zastrašení, ústup, zvyky, zarostlý dům), `test/pribylo.cjs` (zvířata, dílny, jeskyně, loď, slavnosti, přání, výtvory a dědictví, díly 0 až 2), `test/divoch.cjs` (zběsilé klikání), `test/poskozene.cjs`, `test/offline.cjs`, `test/telefon.cjs`, `test/rozvrzeni.cjs` (překryvy a uříznuté texty ve všech oknech, i v jádru Safari).
 
 ## Nová verze
 Změnit číslo ve `version.json`, `package.json`, `sw.js` a `js/app.js` (`VERZE`), případně `facts` ve `version.json`, a spustit `npm test`.
