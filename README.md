@@ -6,7 +6,7 @@ Je to čistý sandbox: hra nemá příběh, úkoly ani cíle a nikam hráče nep
 
 Hra nic neobhajuje a nemá skóre.
 
-**Stav:** verze 0.8.1, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
+**Stav:** verze 0.9.0, pre-alpha (dřívější čísla 1.x a 2.x patřila ranějším podobám hry). Pro jednoho hráče, jen na počítač, anglicky a česky. Bez účtu, bez sledování, svět zůstává v prohlížeči. Světy z verzí 2.x jdou otevřít, z verzí 1.x ne, ty se dají jen uložit do souboru.
 **Adresa:** https://unruled.hrot.org/
 
 ## Ovládání

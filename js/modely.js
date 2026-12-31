@@ -1,6 +1,6 @@
 // Hotové modely (volné sady, viz modely/LICENCE.md): načtení souborů, tvary pro svět a vrstvy textur.
 import * as T from './three.js';
-const SADY = ['domy', 'veci', 'priroda'], D = new Map(); let hotovo = null;
+const SADY = ['domy', 'veci', 'priroda', 'vytvory'], D = new Map(); let hotovo = null;
 let VRST = [];
 /** Obrázky světa a lidí jako vrstvy jedné textury; látky je čtou přes uTex a uTexL. */
 export const TEX = { value: null }, TEXL = { value: null };

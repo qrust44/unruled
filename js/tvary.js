@@ -208,4 +208,7 @@ Object.assign(TVARY, {
 const LIST1 = LIST;
 /** Otisky v zemi: S je seznam [x, z, směr], y vrací výšku země. */
 export function stopyT(S2, y) { const T = new Tvar(); S2.forEach(([x, q, a], i) => { const s = i % 2 ? .16 : -.16, X = x + Math.cos(a) * s, Z = q - Math.sin(a) * s; T.d(VA7, '#4b4038', X, y(X, Z) + .035, Z, { s: [.1, .02, .19], ry: a, l: BEZ }); }); return T.geo(); }
-export const tvar = (k, seme) => maTvar(k) ? tvarM(k, seme) : TVARY[k](nahoda(seme * 97 + 5)).geo();
+/** Postavička k námětu z jednoho kusu dřeva (rezba) nebo hlíny (soska); vycpané zvíře si barvy nechá. Klíč x_<podoba>_<námět>. */
+const TONV = { rezba: [.55, .43, .32], soska: [.58, .40, .33] };
+function zJednoho(k) { const [, f, t] = k.split('_'), g = tvarM('vt_' + t), c = g.attributes.color.array, T1 = TONV[f]; if (T1) for (let i = 0; i < c.length; i += 3) { const l = .55 + .75 * (c[i] * .3 + c[i + 1] * .59 + c[i + 2] * .11); for (let j = 0; j < 3; j++) c[i + j] = T1[j] * l; } return g; }
+export const tvar = (k, seme) => k.startsWith('x_') ? zJednoho(k) : maTvar(k) ? tvarM(k, seme) : TVARY[k](nahoda(seme * 97 + 5)).geo();
